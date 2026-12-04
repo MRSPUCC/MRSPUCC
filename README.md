@@ -1,114 +1,240 @@
-A responsive, single-page website for the **Mechatronics and Robotics Society of the Philippines — University of Caloocan City (MRSP-UCC)**.
+# MRSP-UCC Website
 
-The site introduces the organization, its vision and mission, areas of activity, membership process, team, projects, events, merchandise, and social channels. It is built with plain HTML, CSS, and JavaScript, so it can be hosted without a build system or framework.
+<div align="center">
+  <img src="mark.png" alt="MRSP-UCC organization mark" width="180">
+
+  **The official web presence of the Mechatronics and Robotics Society of the Philippines at the University of Caloocan City.**
+
+  [![Website](https://img.shields.io/badge/Website-Live-f1c232?style=for-the-badge)](https://s3nro.github.io/MRSP-UCC-Website/)
+  [![GitHub Pages](https://img.shields.io/badge/Hosted%20on-GitHub%20Pages-111111?style=for-the-badge&logo=github)](https://pages.github.com/)
+  [![HTML](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=ffffff)](https://developer.mozilla.org/docs/Web/HTML)
+  [![CSS](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=ffffff)](https://developer.mozilla.org/docs/Web/CSS)
+  [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=111111)](https://developer.mozilla.org/docs/Web/JavaScript)
+
+  [View the Website](https://s3nro.github.io/MRSP-UCC-Website/) · [Report an Issue](https://github.com/s3nro/MRSP-UCC-Website/issues) · [Request a Feature](https://github.com/s3nro/MRSP-UCC-Website/issues/new)
+</div>
+
+---
+
+## About the Project
+
+The MRSP-UCC website is a responsive organization portal for the University of Caloocan City College of Engineering. It presents the society's vision, mission, skills, membership process, projects, officers, events, merchandise, and official contact channels.
+
+The project uses only HTML, CSS, and vanilla JavaScript, making it lightweight, portable, and straightforward to maintain. No package installation or build process is required.
+
+## Live Website
+
+Visit the deployed website at:
+
+**https://s3nro.github.io/MRSP-UCC-Website/**
 
 ## Features
 
-- Responsive desktop and mobile navigation
-- Hash-based page routing, including Home, Projects, Team, Events, Merchandise, and Roadmap
-- Accessible FAQ accordions with keyboard support
-- Seasonal Christmas decoration activated automatically in December and early January
-- Optional manual seasonal control through the `season` URL parameter
-- Reduced-motion support
-- Membership application area ready for an external application link
-- Placeholder sections for projects, officers, events, and merchandise
-- Facebook, Instagram, and email links
+- Responsive navigation for desktop and mobile devices
+- Hash-based navigation with dedicated organization sections
+- Membership eligibility, application steps, commitments, and FAQ content
+- Accessible FAQ controls built with native HTML elements
+- Automatic Christmas theme from December through early January
+- Optional seasonal theme controls through URL parameters
+- Reduced-motion support for users who prefer minimal animation
+- Mobile-safe layouts and sticky navigation
+- External membership application support
+- Facebook, Instagram, and email contact links
 
-## Pages
+## Website Sections
 
-The navigation uses hash routes:
+| Section | Route | Purpose |
+| --- | --- | --- |
+| Home | `#home` | Organization overview, vision, mission, and areas of expertise |
+| Projects | `#projects` | Showcase of member and organization projects |
+| Team | `#team` | Officer and organization leadership profiles |
+| Events | `#events` | Workshops, build days, competitions, and activities |
+| Merchandise | `#merchandise` | Official organization apparel and gear |
+| Roadmap | `#roadmap` | Planned milestones and organizational progress |
+| Join | `#join` | Eligibility, application process, commitments, and FAQs |
 
-| Route | Section |
+## Technology Stack
+
+| Technology | Role |
 | --- | --- |
-| `#home` | Organization overview, vision, mission, and activities |
-| `#projects` | Member project listings |
-| `#team` | Officer profiles |
-| `#events` | Organization events |
-| `#merchandise` | Official organization gear |
-| `#roadmap` | Organization or membership roadmap |
-| `#join` | Eligibility, admission process, and FAQs |
+| HTML5 | Semantic page structure and content |
+| CSS3 | Responsive layouts, components, themes, and animations |
+| Vanilla JavaScript | Hash routing, mobile navigation, FAQ interactions, and configuration |
+| Google Fonts | Archivo and Hanken Grotesk typography |
+| GitHub Pages | Static website hosting |
 
 ## Getting Started
 
-No dependencies or installation steps are required.
+### Prerequisites
 
-1. Clone or download this repository.
-2. Open `index.html` directly in a browser, or serve the project through a local static server.
+No build tools or third-party packages are required. You only need a modern web browser.
 
-For a local server, run one of the following commands from the project directory:
+For local development with live reload, you may optionally use [Visual Studio Code Live Server](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer).
+
+### Run Locally
+
+Clone the repository:
+
+```bash
+git clone https://github.com/s3nro/MRSP-UCC-Website.git
+cd MRSP-UCC-Website
+```
+
+Start a local server:
 
 ```bash
 # Python 3
 python -m http.server 8000
 ```
 
-```bash
-# Node.js with npx
-npx serve .
+Open:
+
+```text
+http://localhost:8000
 ```
 
-Then visit `http://localhost:8000`.
+Alternatively, open `index.html` directly in a browser.
 
 ## Project Structure
 
 ```text
-.
-├── index.html          # Page markup and content
-├── styles.css          # Layout, components, themes, and responsive styles
-├── script.js           # Routing, navigation, application links, and FAQ behavior
+MRSP-UCC-Website/
+├── index.html          # Page markup, content, navigation, and footer
+├── styles.css          # Global styles, responsive layouts, and themes
+├── script.js           # Routing and interactive behavior
 ├── mark.png            # Organization mark
 ├── santa_sleigh.svg    # Seasonal illustration
 ├── favicon-32.png      # 32px favicon
 ├── favicon-48.png      # 48px favicon
-└── favicon-64.png      # 64px favicon
+├── favicon-64.png      # 64px favicon
+└── README.md           # Project documentation
 ```
 
-## Customization
+## Configuration
 
-### Membership application link
+### Membership Application
 
-Set the online application URL in `script.js`:
+Add the approved application form URL in `script.js`:
 
 ```js
 var LINKS = { apply: "https://example.com/application" };
 ```
 
-When `apply` is empty, the application button remains inactive.
+When the value is empty, the application control remains disabled so users are not sent to an invalid destination.
 
-### Page content
+### Organization Content
 
-Main page content is defined directly in `index.html`. Replace the placeholder project names, officer names, event details, and merchandise entries with official organization information.
+Update the placeholder content in `index.html` for:
 
-### Social links
+- Project names and descriptions
+- Officer names and roles
+- Event information
+- Merchandise listings
+- Roadmap milestones
 
-The Facebook, Instagram, and email links are in the footer of `index.html`. Update them when the official accounts or email address change.
+Publish member photos and names only with their consent.
 
-### Seasonal decoration
+### Social Links
 
-The seasonal theme is enabled automatically from December 1 through January 6. It can also be controlled by a query parameter:
+Official social profiles are configured in the footer of `index.html`:
 
-- `?season=christmas` enables the seasonal theme.
-- `?season=off` disables it.
+- Facebook: `https://www.facebook.com/mrspucc`
+- Instagram: `https://www.instagram.com/mrspucc`
+- Email: `mrspucc@gmail.com`
 
-For example:
+Update these values if the official organization accounts change.
+
+### Seasonal Theme
+
+The Christmas theme is enabled automatically during December and until January 6.
+
+It can also be controlled manually using the `season` URL parameter:
+
+| Parameter | Result |
+| --- | --- |
+| `?season=christmas` | Enables the seasonal theme |
+| `?season=off` | Disables the seasonal theme |
 
 ```text
-https://your-domain.example/?season=christmas#home
+https://s3nro.github.io/MRSP-UCC-Website/?season=christmas#home
 ```
 
 ## Deployment
 
-Because the site is fully static, it can be deployed to GitHub Pages, Netlify, Vercel, Cloudflare Pages, or any web server.
+The website is designed for static hosting and is currently deployed through GitHub Pages.
 
-To use GitHub Pages, place the repository files in the repository root or a configured publishing branch/folder, enable GitHub Pages in the repository settings, and select the appropriate source.
+To deploy a new version:
+
+1. Commit the changes to the repository.
+2. Push to the `main` branch.
+3. GitHub Pages will publish the update according to the repository's Pages configuration.
+
+The same files can also be hosted on Netlify, Vercel, Cloudflare Pages, or an existing web server.
 
 ## Accessibility
 
-- Semantic HTML elements are used for navigation, main content, and footer information.
-- Interactive controls include visible focus styles and appropriate ARIA attributes.
-- The FAQ section uses native `<details>` and `<summary>` elements.
-- `prefers-reduced-motion` is respected for animations and transitions.
+- Uses semantic navigation, main, section, article, and footer elements
+- Includes keyboard-visible focus states
+- Uses native `<details>` and `<summary>` elements for FAQ content
+- Provides descriptive alternative text and icon labels
+- Respects `prefers-reduced-motion`
+- Uses a responsive, touch-friendly mobile navigation menu
+
+## Browser Support
+
+The website is intended for current releases of:
+
+- Google Chrome
+- Microsoft Edge
+- Mozilla Firefox
+- Apple Safari
+
+## Contributing
+
+Contributions that improve accessibility, responsiveness, content accuracy, or maintenance are welcome.
+
+1. Fork the repository.
+2. Create a feature branch:
+
+   ```bash
+   git checkout -b feature/your-change
+   ```
+
+3. Commit the changes:
+
+   ```bash
+   git commit -m "Add your change"
+   ```
+
+4. Push the branch:
+
+   ```bash
+   git push origin feature/your-change
+   ```
+
+5. Open a pull request with a clear description of the update.
+
+Please test visual and navigation changes at common desktop and mobile viewport sizes before submitting.
+
+## Project Status
+
+The public website is available, while selected content areas remain placeholders until the organization provides final:
+
+- Officer and member information
+- Project records and photographs
+- Event schedules
+- Merchandise listings
+- Active application form URL
+
+## Contact
+
+- **Organization:** Mechatronics and Robotics Society of the Philippines – University of Caloocan City
+- **Campus:** College of Engineering, Bagong Silang Campus
+- **Email:** [mrspucc@gmail.com](mailto:mrspucc@gmail.com)
+- **Facebook:** [facebook.com/mrspucc](https://www.facebook.com/mrspucc)
+- **Instagram:** [instagram.com/mrspucc](https://www.instagram.com/mrspucc)
+- **Repository:** [github.com/s3nro/MRSP-UCC-Website](https://github.com/s3nro/MRSP-UCC-Website)
 
 ## License
 
-No license has been specified for this project. Add a license file if the repository is intended for reuse or redistribution.
+A software license has not yet been specified. The repository owner should add an appropriate `LICENSE` file before granting permission for reuse or redistribution.
