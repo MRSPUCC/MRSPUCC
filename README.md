@@ -69,14 +69,14 @@ Visit the deployed website at:
 
 No build tools or third-party packages are required. You only need a modern web browser.
 
-For local development with live reload, you may optionally use [Visual Studio Code Live Server](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer).
+For local development with live reload, you may optionally use [Visual Studio Code Live Server](https://marketplace.visualstudio.com/items?name=ritwickdey.LiveServer).
 
 ### Run Locally
 
 Clone the repository:
 
 ```bash
-git clone https://github.com/s3nro/MRSP-UCC-Website.git
+git clone [https://github.com/s3nro/MRSP-UCC-Website.git](https://github.com/s3nro/MRSP-UCC-Website.git)
 cd MRSP-UCC-Website
 ```
 
@@ -99,15 +99,22 @@ Alternatively, open `index.html` directly in a browser.
 
 ```text
 MRSP-UCC-Website/
-├── index.html          # Page markup, content, navigation, and footer
-├── styles.css          # Global styles, responsive layouts, and themes
-├── script.js           # Routing and interactive behavior
-├── mark.png            # Organization mark
-├── santa_sleigh.svg    # Seasonal illustration
-├── favicon-32.png      # 32px favicon
-├── favicon-48.png      # 48px favicon
-├── favicon-64.png      # 64px favicon
-└── README.md           # Project documentation
+├── assets/
+│   ├── css/
+│   │   └── styles.css           # Global styles, responsive layouts, and themes
+│   ├── images/
+│   │   ├── brand/
+│   │   │   └── mark.png         # Organization mark
+│   │   ├── icons/
+│   │   │   ├── favicon-32.png   # 32px favicon
+│   │   │   ├── favicon-48.png   # 48px favicon
+│   │   │   └── favicon-64.png   # 64px favicon
+│   │   └── theme/
+│   │       └── santa_sleigh.svg # Seasonal illustration
+│   └── js/
+│       └── script.js            # Routing and interactive behavior
+├── index.html                   # Page markup, content, navigation, and footer
+└── README.md                    # Project documentation
 ```
 
 ## Configuration
@@ -117,7 +124,7 @@ MRSP-UCC-Website/
 Add the approved application form URL in `script.js`:
 
 ```js
-var LINKS = { apply: "https://example.com/application" };
+var LINKS = { apply: "[https://example.com/application](https://example.com/application)" };
 ```
 
 When the value is empty, the application control remains disabled so users are not sent to an invalid destination.
@@ -156,7 +163,7 @@ It can also be controlled manually using the `season` URL parameter:
 | `?season=off` | Disables the seasonal theme |
 
 ```text
-https://s3nro.github.io/MRSP-UCC-Website/?season=christmas#home
+[https://s3nro.github.io/MRSP-UCC-Website/?season=christmas#home](https://s3nro.github.io/MRSP-UCC-Website/?season=christmas#home)
 ```
 
 ## Deployment
