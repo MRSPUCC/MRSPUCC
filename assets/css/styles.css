@@ -104,12 +104,27 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;backgroun
 .row .ph{aspect-ratio:1;border-radius:1rem;background:var(--gold);display:grid;place-items:center;font:800 1.3rem var(--head);color:#111}
 .row p{margin:.3rem 0 0;color:var(--muted)}
 .note{font-size:.95rem;color:var(--muted);border-left:4px solid var(--gold);padding-left:1rem;margin-top:2rem}
-.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:1rem;margin-top:2.2rem}
-.team div{background:var(--soft);border-radius:1.4rem;padding:1rem}
-.team .ph{aspect-ratio:1;border-radius:1rem;background:var(--gold);margin-bottom:.8rem}
-.team div:nth-child(2) .ph{background:var(--blue)}.team div:nth-child(3) .ph{background:var(--green)}.team div:nth-child(4) .ph{background:var(--coral)}
-.team b{display:block;font:700 1.05rem var(--head)}
-.team span{color:var(--muted);font-size:.95rem}
+.team{display:grid;gap:3rem;margin-top:2.8rem}
+.team-section{min-width:0}
+.team-section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:1rem}
+.team-kicker{margin:0 0 .45rem;color:var(--muted);font:800 .7rem var(--head);letter-spacing:.1em;text-transform:uppercase}
+.team-section-heading h2{font-size:clamp(1.7rem,3vw,2.35rem)}
+.team-section-count{flex:none;margin:0 0 .15rem;color:var(--muted);font-size:.82rem}
+.team-table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left}
+.team-table th,.team-table td{padding:.95rem 1rem}
+.team-table thead th{border-bottom:1px solid var(--line);color:var(--muted);font:800 .68rem var(--head);letter-spacing:.08em;text-transform:uppercase}
+.team-table tbody tr{border-bottom:1px solid rgb(17 17 17 / 8%)}
+.team-table tbody th{width:33%;font:700 .92rem var(--head);text-align:left}
+.team-table .team-name{width:50%;font-size:.94rem;font-weight:600;overflow-wrap:anywhere}
+.team-table .team-program{width:17%;color:var(--muted);font-size:.82rem;font-weight:700;white-space:nowrap}
+@media (max-width:600px){
+  .team{gap:2.3rem;margin-top:2rem}
+  .team-section-heading{align-items:flex-start;flex-direction:column;gap:.45rem}
+  .team-table th,.team-table td{padding:.72rem .45rem}
+  .team-table tbody th{font-size:.78rem}
+  .team-table .team-name{font-size:.82rem}
+  .team-table .team-program{font-size:.73rem}
+}
 .join-actions{margin-top:2.2rem}
 .join-actions>a{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;min-height:112px;padding:1.25rem 0;text-decoration:none}
 .join-actions>a:focus-visible{outline:3px solid var(--ink);outline-offset:6px}
