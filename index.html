@@ -1,338 +1,573 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MRSP-UCC | Mechatronics and Robotics Society of the Philippines</title>
-<meta name="description" content="MRSP-UCC is the robotics and engineering society at the University of Caloocan City, College of Engineering.">
-<meta name="theme-color" content="#F3F2EC">
-<meta property="og:title" content="MRSP-UCC">
-<meta property="og:description" content="Build the future of smart machines.">
-<meta property="og:image" content="https://YOURDOMAIN.org/og.png">
-<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
-<link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48">
-<link rel="icon" href="favicon-64.png" type="image/png" sizes="64x64">
-<link rel="apple-touch-icon" href="mark.png" sizes="500x500">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-<script>
-(function () {
-  var season = new URLSearchParams(location.search).get("season");
-  var date = new Date();
-  var inSeason = date.getMonth() === 11 || (date.getMonth() === 0 && date.getDate() <= 6);
-  if (season === "christmas" || (season !== "off" && inSeason)) {
-    document.documentElement.dataset.season = "christmas";
-  }
-})();
-</script>
-<link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MRSP-UCC | Mechatronics and Robotics Society of the Philippines</title>
+  <meta name="description"
+    content="MRSP-UCC is the robotics and engineering society at the University of Caloocan City, College of Engineering.">
+  <meta name="theme-color" content="#F3F2EC">
+  <meta property="og:title" content="MRSP-UCC">
+  <meta property="og:description" content="Build the future of smart machines.">
+  <meta property="og:image" content="https://YOURDOMAIN.org/og.png">
+  <link rel="icon" href="./assets/images/icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="./assets/images/icons/favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="icon" href="./assets/images/icons/favicon-64.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="./assets/images/brand/mark.png" sizes="500x500">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Hanken+Grotesk:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <script>
+    (function () {
+      var season = new URLSearchParams(location.search).get("season");
+      var date = new Date();
+      var inSeason = date.getMonth() === 11 || (date.getMonth() === 0 && date.getDate() <= 6);
+      if (season === "christmas" || (season !== "off" && inSeason)) {
+        document.documentElement.dataset.season = "christmas";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/styles.css">
 </head>
+
 <body>
-<div class="season-snow" aria-hidden="true">
-  <span>❄</span><span>❄</span><span>❄</span><span>❄</span><span>❄</span><span>❄</span><span>❄</span>
-  <span>❄</span><span>❄</span><span>❄</span><span>❄</span><span>❄</span><span>❄</span><span>❄</span>
-</div>
-<header class="top">
-  <div class="wrap bar">
-    <a class="brand" href="#home" aria-label="MRSP-UCC home">
-      <img class="brand-mark" src="mark.png" alt="" width="500" height="500">
-    </a>
-    <nav id="site-nav" aria-label="Main">
-      <a href="#home">Home</a>
-      <a href="#projects">Projects</a>
-      <a href="#team">Team</a>
-      <a href="#events">Events</a>
-      <a href="#merchandise">Merchandise</a>
-      <a href="#roadmap">Roadmap</a>
-    </nav>
-    <a class="cta" href="#join" aria-label="Join MRSP-UCC">
-      <span class="cta-label">Join</span>
-      <svg class="cta-icon" viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="9" cy="8" r="3"></circle>
-        <path d="M3.5 19v-1.2A5.8 5.8 0 0 1 9.3 12h-.6A5.8 5.8 0 0 0 3 17.8V19z"></path>
-        <path d="M18 8v6M15 11h6"></path>
-      </svg>
-    </a>
-    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
-      <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
-        <path class="menu-line menu-line-top" d="M4 8h16"></path>
-        <path class="menu-line menu-line-bottom" d="M4 16h16"></path>
-      </svg>
-    </button>
+  <div class="season-snow" aria-hidden="true">
+    <span>❄</span><span>❄</span><span>❄</span><span>❄</span><span>❄</span><span>❄</span><span>❄</span>
+    <span>❄</span><span>❄</span><span>❄</span><span>❄</span><span>❄</span><span>❄</span><span>❄</span>
   </div>
-  <div class="season-garland" aria-hidden="true">
-    <span class="lt-red"></span><span class="lt-gold"></span><span class="lt-green"></span>
-  </div>
-</header>
-
-<main>
-<!-- HOME -->
-<div class="view view-enter" id="v-home">
-  <div class="hero" data-hero="stack">
-    <div class="parol" aria-hidden="true">
-      <svg viewBox="0 0 120 196">
-        <defs>
-          <linearGradient id="capiz-shell" x1="0" y1="0" x2="1" y2="1">
-            <stop stop-color="#FFFDF2"/>
-            <stop offset=".48" stop-color="#F8E8B1" stop-opacity=".9"/>
-            <stop offset="1" stop-color="#E9C66D" stop-opacity=".78"/>
-          </linearGradient>
-          <radialGradient id="capiz-center">
-            <stop stop-color="#FFFCEB"/>
-            <stop offset=".68" stop-color="#FFE58A"/>
-            <stop offset="1" stop-color="#F1C232"/>
-          </radialGradient>
-        </defs>
-        <path d="M60 0v18" stroke="#0F3D2E" stroke-opacity=".62" stroke-width="1.5"/>
-        <polygon points="60,18 67.65,45.52 92.53,31.47 78.48,56.35 106,64 78.48,71.65 92.53,96.53 67.65,82.48 60,110 52.35,82.48 27.47,96.53 41.52,71.65 14,64 41.52,56.35 27.47,31.47 52.35,45.52" fill="url(#capiz-shell)" stroke="#F1C232" stroke-width="3" stroke-linejoin="round"/>
-        <path d="M60 20 60 52M91 33 70 58M104 64 72 64M91 95 69 70M60 108 60 76M29 95 51 70M16 64 48 64M29 33 50 58" fill="none" stroke="#fff" stroke-opacity=".82" stroke-width="1.5" stroke-linecap="round"/>
-        <circle cx="60" cy="64" r="12" fill="#C8102E" stroke="#F1C232" stroke-width="2"/>
-        <circle cx="60" cy="64" r="6" fill="url(#capiz-center)"/>
-        <g fill="none" stroke-linecap="round">
-          <path d="M60 110 C60 128 58 145 61 166" stroke="#F1C232" stroke-width="2.5"/>
-          <path d="M53 109 C50 129 43 145 37 163" stroke="#C8102E" stroke-width="2"/>
-          <path d="M67 109 C70 129 77 145 83 163" stroke="#C8102E" stroke-width="2"/>
-          <path d="M46 106 C38 122 30 139 25 154" stroke="#F1C232" stroke-width="1.8"/>
-          <path d="M74 106 C82 122 90 139 95 154" stroke="#F1C232" stroke-width="1.8"/>
-        </g>
-        <g stroke="#F1C232" stroke-width="1.5" stroke-linejoin="round">
-          <path d="m61 164 4 6-4 6-4-6z" fill="#FFFDF2"/>
-          <path d="m37 160 3 5-3 5-3-5z" fill="#C8102E"/>
-          <path d="m83 160 3 5-3 5-3-5z" fill="#C8102E"/>
-          <path d="m25 151 3 5-3 5-3-5z" fill="#FFFDF2"/>
-          <path d="m95 151 3 5-3 5-3-5z" fill="#FFFDF2"/>
-        </g>
-      </svg>
-    </div>
-    <div class="hero-sparks" aria-hidden="true">
-      <span></span><span></span><span></span><span></span>
-      <span></span><span></span><span></span><span></span>
-    </div>
-    <div class="wrap">
-      <div>
-        <h1>Build the future of smart machines.</h1>
-        <p>MRSP-UCC is the robotics and engineering society at the University of Caloocan City, College of Engineering.</p>
-        <div class="hero-cta">
-          <a class="btn gold" href="#join">Apply to join</a>
-          <a class="btn line" href="#projects">See our projects</a>
-        </div>
-      </div>
-      <div class="stage">
-        <svg class="hero-grid" viewBox="0 0 520 480" aria-hidden="true">
-          <g class="grid-lines">
-            <path d="M25 405H495M25 365H495M25 325H495M25 285H495M25 245H495M25 205H495M25 165H495M25 125H495"/>
-            <path d="M65 70V430M105 70V430M145 70V430M185 70V430M225 70V430M265 70V430M305 70V430M345 70V430M385 70V430M425 70V430M465 70V430"/>
-          </g>
-        </svg>
-        <img class="hero-mark" src="mark.png" width="500" height="500" fetchpriority="high" alt="MRSP-UCC organization mark">
-      </div>
-    </div>
-  </div>
-
-  <section class="sec" id="about">
-    <div class="wrap">
-      <h2>Theory, meet hardware.</h2>
-      <p class="sub">Established July 23, 2026 at the UCC College of Engineering, Bagong Silang Campus. We unite builders, coders, and creators who want to turn class lessons into real robotics and automated solutions.</p>
-      <div class="tiles">
-        <div class="tile k t4 big">
-          <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="12"/><circle cx="40" cy="40" r="30"/><path d="M40 6v10M40 64v10M6 40h10M64 40h10"/></svg>
-          <div><h3>Our vision</h3><p>A forward-thinking student community where minds across engineering, computing, and technology unite to build smart systems. We aim to be UCC’s premier launchpad for turning raw ideas into functional robotics.</p></div>
-        </div>
-        <div class="tile y t2 big">
-          <svg viewBox="0 0 80 80" aria-hidden="true"><path d="M10 60 30 40l12 12 28-32"/><path d="M56 20h14v14"/></svg>
-          <div><h3>Our mission</h3><p>Bridge abstract theory and hands-on creation, with teamwork, safety, and practical problem-solving.</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec sec-tight">
-    <div class="wrap">
-      <h2>What we do</h2>
-      <p class="sub">Four skills, one workshop.</p>
-      <div class="tiles">
-        <div class="tile t3"><svg viewBox="0 0 80 80" aria-hidden="true"><rect x="14" y="14" width="52" height="52" rx="8"/><circle cx="26" cy="26" r="3"/><circle cx="54" cy="26" r="3"/><circle cx="26" cy="54" r="3"/><circle cx="54" cy="54" r="3"/></svg><div><h3>Hardware design</h3><p>Plan and build frames, mounts, and moving mechanisms.</p></div></div>
-        <div class="tile y t3"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M8 20h24v20h16v20h24"/><circle cx="32" cy="20" r="4"/><circle cx="48" cy="60" r="4"/></svg><div><h3>Circuit building</h3><p>Wire, solder, and test the electronics behind every project.</p></div></div>
-        <div class="tile y t3"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M28 24 12 40l16 16M52 24l16 16-16 16M44 18 36 62"/></svg><div><h3>Software development</h3><p>Write code that reads sensors and drives motors.</p></div></div>
-        <div class="tile t3"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="16" cy="40" r="6"/><circle cx="40" cy="20" r="6"/><circle cx="40" cy="60" r="6"/><circle cx="64" cy="40" r="6"/><path d="M22 38 34 24M22 42l12 14M46 24l12 12M46 56l12-12"/></svg><div><h3>Intelligent computing</h3><p>Give machines the ability to make decisions on their own.</p></div></div>
-      </div>
-    </div>
-  </section>
-
-  <div class="band">
-    <img class="season-santa" src="santa_sleigh.svg" alt="" width="270" height="120">
-    <div class="wrap">
-      <div class="season-wreath" aria-hidden="true">
-        <svg viewBox="0 0 100 100"><circle cx='50' cy='50' r='29' fill='none' stroke='#145235' stroke-width='7'/><ellipse cx='50' cy='19' rx='4.6' ry='10' fill='#1B6B43' transform='rotate(0.0 50 50) rotate(28 50 19)'/><ellipse cx='50' cy='19' rx='4.6' ry='10' fill='#1B6B43' transform='rotate(22.5 50 50) rotate(28 50 19)'/><ellipse cx='50' cy='19' rx='4.6' ry='10' fill='#1B6B43' transform='rotate(45.0 50 50) rotate(28 50 19)'/><ellipse cx='50' cy='19' rx='4.6' ry='10' fill='#1B6B43' transform='rotate(67.5 50 50) rotate(28 50 19)'/><ellipse cx='50' cy='19' rx='4.6' ry='10' fill='#1B6B43' transform='rotate(90.0 50 50) rotate(28 50 19)'/><ellipse cx='50' cy='19' rx='4.6' ry='10' fill='#1B6B43' transform='rotate(112.5 50 50) rotate(28 50 19)'/><ellipse cx='50' cy='19' rx='4.6' ry='10' fill='#1B6B43' transform='rotate(135.0 50 50) rotate(28 50 19)'/><ellipse cx='50' cy='19' rx='4.6' ry='10' fill='#1B6B43' transform='rotate(157.5 50 50) rotate(28 50 19)'/><ellipse cx='50' cy='19' rx='4.6' ry='10' fill='#1B6B43' transform='rotate(180.0 50 50) rotate(28 50 19)'/><ellipse cx='50' cy='19' rx='4.6' ry='10' fill='#1B6B43' transform='rotate(202.5 50 50) rotate(28 50 19)'/><ellipse cx='50' cy='19' rx='4.6' ry='10' fill='#1B6B43' transform='rotate(225.0 50 50) rotate(28 50 19)'/><ellipse cx='50' cy='19' rx='4.6' ry='10' fill='#1B6B43' transform='rotate(247.5 50 50) rotate(28 50 19)'/><ellipse cx='50' cy='19' rx='4.6' ry='10' fill='#1B6B43' transform='rotate(270.0 50 50) rotate(28 50 19)'/><ellipse cx='50' cy='19' rx='4.6' ry='10' fill='#1B6B43' transform='rotate(292.5 50 50) rotate(28 50 19)'/><ellipse cx='50' cy='19' rx='4.6' ry='10' fill='#1B6B43' transform='rotate(315.0 50 50) rotate(28 50 19)'/><ellipse cx='50' cy='19' rx='4.6' ry='10' fill='#1B6B43' transform='rotate(337.5 50 50) rotate(28 50 19)'/><ellipse cx='50' cy='22' rx='4' ry='8.5' fill='#2F9E5B' transform='rotate(11.25 50 50) rotate(-28 50 22)'/><ellipse cx='50' cy='22' rx='4' ry='8.5' fill='#2F9E5B' transform='rotate(33.75 50 50) rotate(-28 50 22)'/><ellipse cx='50' cy='22' rx='4' ry='8.5' fill='#2F9E5B' transform='rotate(56.25 50 50) rotate(-28 50 22)'/><ellipse cx='50' cy='22' rx='4' ry='8.5' fill='#2F9E5B' transform='rotate(78.75 50 50) rotate(-28 50 22)'/><ellipse cx='50' cy='22' rx='4' ry='8.5' fill='#2F9E5B' transform='rotate(101.25 50 50) rotate(-28 50 22)'/><ellipse cx='50' cy='22' rx='4' ry='8.5' fill='#2F9E5B' transform='rotate(123.75 50 50) rotate(-28 50 22)'/><ellipse cx='50' cy='22' rx='4' ry='8.5' fill='#2F9E5B' transform='rotate(146.25 50 50) rotate(-28 50 22)'/><ellipse cx='50' cy='22' rx='4' ry='8.5' fill='#2F9E5B' transform='rotate(168.75 50 50) rotate(-28 50 22)'/><ellipse cx='50' cy='22' rx='4' ry='8.5' fill='#2F9E5B' transform='rotate(191.25 50 50) rotate(-28 50 22)'/><ellipse cx='50' cy='22' rx='4' ry='8.5' fill='#2F9E5B' transform='rotate(213.75 50 50) rotate(-28 50 22)'/><ellipse cx='50' cy='22' rx='4' ry='8.5' fill='#2F9E5B' transform='rotate(236.25 50 50) rotate(-28 50 22)'/><ellipse cx='50' cy='22' rx='4' ry='8.5' fill='#2F9E5B' transform='rotate(258.75 50 50) rotate(-28 50 22)'/><ellipse cx='50' cy='22' rx='4' ry='8.5' fill='#2F9E5B' transform='rotate(281.25 50 50) rotate(-28 50 22)'/><ellipse cx='50' cy='22' rx='4' ry='8.5' fill='#2F9E5B' transform='rotate(303.75 50 50) rotate(-28 50 22)'/><ellipse cx='50' cy='22' rx='4' ry='8.5' fill='#2F9E5B' transform='rotate(326.25 50 50) rotate(-28 50 22)'/><ellipse cx='50' cy='22' rx='4' ry='8.5' fill='#2F9E5B' transform='rotate(348.75 50 50) rotate(-28 50 22)'/><g transform='rotate(35 50 50)' fill='#D7263D' stroke='#8E0A1E' stroke-width='.6'><circle cx='50' cy='20' r='2.8'/><circle cx='55' cy='23' r='2.6'/><circle cx='46' cy='24' r='2.4'/></g><g transform='rotate(100 50 50)' fill='#D7263D' stroke='#8E0A1E' stroke-width='.6'><circle cx='50' cy='20' r='2.8'/><circle cx='55' cy='23' r='2.6'/><circle cx='46' cy='24' r='2.4'/></g><g transform='rotate(275 50 50)' fill='#D7263D' stroke='#8E0A1E' stroke-width='.6'><circle cx='50' cy='20' r='2.8'/><circle cx='55' cy='23' r='2.6'/><circle cx='46' cy='24' r='2.4'/></g><g transform='rotate(325 50 50)' fill='#D7263D' stroke='#8E0A1E' stroke-width='.6'><circle cx='50' cy='20' r='2.8'/><circle cx='55' cy='23' r='2.6'/><circle cx='46' cy='24' r='2.4'/></g><g fill='#F1C232' stroke='#C99A0A' stroke-width='1' stroke-linejoin='round'><path d='M49 82 40 98l6-3 5-11z'/><path d='M51 82 60 98l-6-3-5-11z'/><path d='M50 80C40 70 28 72 30 82c2 8 14 4 20-2z'/><path d='M50 80c10-10 22-8 20 2-2 8-14 4-20-2z'/><circle cx='50' cy='81' r='3.6' fill='#E3AE12'/></g></svg>
-      </div>
-      <h2>Ready to build something?</h2>
-      <a class="btn dark" href="#join">Join MRSP-UCC</a>
-    </div>
-  </div>
-</div>
-
-<!-- PROJECTS -->
-<div class="view page" id="v-projects" hidden>
-  <div class="wrap">
-    <h1>Projects</h1>
-    <p class="sub">What our members are building.</p>
-    <div class="rows">
-      <div class="row"><div class="ph">Photo</div><div><h3>Project name</h3><p>A short description of the project and what it does.</p></div></div>
-      <div class="row"><div class="ph">Photo</div><div><h3>Project name</h3><p>A short description of the project and what it does.</p></div></div>
-      <div class="row"><div class="ph">Photo</div><div><h3>Project name</h3><p>A short description of the project and what it does.</p></div></div>
-    </div>
-    <p class="note">Placeholder content. Add your real projects and photos here.</p>
-  </div>
-</div>
-
-<!-- TEAM -->
-<div class="view page" id="v-team" hidden>
-  <div class="wrap">
-    <h1>Team</h1>
-    <p class="sub">The officers behind MRSP-UCC.</p>
-    <div class="team">
-      <div><div class="ph"></div><b>Name</b><span>President</span></div>
-      <div><div class="ph"></div><b>Name</b><span>Vice President</span></div>
-      <div><div class="ph"></div><b>Name</b><span>Secretary</span></div>
-      <div><div class="ph"></div><b>Name</b><span>Treasurer</span></div>
-    </div>
-    <p class="note">Placeholder roles. Only publish names and photos with each member’s consent.</p>
-  </div>
-</div>
-
-<!-- EVENTS -->
-<div class="view page" id="v-events" hidden>
-  <div class="wrap">
-    <h1>Events</h1>
-    <p class="sub">Workshops, build days, and competitions.</p>
-    <div class="rows">
-      <div class="row"><div class="ph">Date</div><div><h3>Event name</h3><p>Where it is, who it’s for, and what to bring.</p></div></div>
-      <div class="row"><div class="ph">Date</div><div><h3>Event name</h3><p>Where it is, who it’s for, and what to bring.</p></div></div>
-    </div>
-    <p class="note">Placeholder content. Replace with your real events.</p>
-  </div>
-</div>
-
-<!-- JOIN -->
-<div class="view page" id="v-join" hidden>
-  <div class="wrap">
-    <h1>Join us</h1>
-    <p class="sub">Applications are open to eligible UCC College of Engineering students.</p>
-
-    <div class="join-actions" role="group" aria-label="Membership application">
-      <a id="apply" class="join-application" href="#join" aria-disabled="true" tabindex="-1">
-        <b>Application</b>
-        <span class="go"><span>Apply now</span><span class="go-arrow" aria-hidden="true">→</span></span>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="#home" aria-label="MRSP-UCC home">
+        <img class="brand-mark" src="./assets/images/brand/mark.png" alt="" width="500" height="500">
       </a>
+      <nav id="site-nav" aria-label="Main">
+        <a href="#home">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="#team">Team</a>
+        <a href="#events">Events</a>
+        <a href="#merchandise">Merchandise</a>
+        <a href="#roadmap">Roadmap</a>
+      </nav>
+      <a class="cta" href="#join" aria-label="Join MRSP-UCC">
+        <span class="cta-label">Join</span>
+        <svg class="cta-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="9" cy="8" r="3"></circle>
+          <path d="M3.5 19v-1.2A5.8 5.8 0 0 1 9.3 12h-.6A5.8 5.8 0 0 0 3 17.8V19z"></path>
+          <path d="M18 8v6M15 11h6"></path>
+        </svg>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+        <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path class="menu-line menu-line-top" d="M4 8h16"></path>
+          <path class="menu-line menu-line-bottom" d="M4 16h16"></path>
+        </svg>
+      </button>
     </div>
+    <div class="season-garland" aria-hidden="true">
+      <span class="lt-red"></span><span class="lt-gold"></span><span class="lt-green"></span>
+    </div>
+  </header>
 
-    <section class="join-info" aria-labelledby="eligibility-title">
-      <h2 id="eligibility-title">Eligibility &amp; How to Apply</h2>
-
-      <div class="join-grid">
-        <article class="join-panel eligibility-panel">
-          <span class="join-kicker">Who can apply</span>
-          <ul class="eligibility-list">
-            <li>Open exclusively to currently enrolled students of the University of Caloocan City College of Engineering, Bagong Silang Campus, with no grave disciplinary record.</li>
-            <li>Must have a genuine interest in robotics, mechatronics, automation, or allied engineering fields.</li>
-            <li>Willingness to collaborate on hands-on projects and contribute to team activities.</li>
-          </ul>
-        </article>
-
-        <article class="join-panel process-panel">
-          <span class="join-kicker">4-step admission process</span>
-          <ol class="process-list">
-            <li><span>1</span><div><b>Submit the Online Application Form</b><p>Fill out your demographic information and robotics or mechatronics background.</p><div class="step-tags"><span>Online</span><span>5 mins</span></div></div></li>
-            <li><span>2</span><div><b>Take the Screening Exam</b><p>Complete the compatibility assessment prepared by the screening committee.</p><div class="step-tags"><span>Online</span><span>30 mins</span></div></div></li>
-            <li><span>3</span><div><b>Attend the Panel Interview</b><p>Meet the officers for your applicant interview and evaluation.</p><div class="step-tags"><span>In-person</span></div></div></li>
-            <li><span>4</span><div><b>Get the Final Sign-Off</b><p>Obtain approval from your interviewer and the designated adviser.</p><div class="step-tags"><span>Adviser</span></div></div></li>
-          </ol>
-        </article>
+  <main>
+    <!-- HOME -->
+    <div class="view view-enter" id="v-home">
+      <div class="hero" data-hero="stack">
+        <div class="parol" aria-hidden="true">
+          <svg viewBox="0 0 120 196">
+            <defs>
+              <linearGradient id="capiz-shell" x1="0" y1="0" x2="1" y2="1">
+                <stop stop-color="#FFFDF2" />
+                <stop offset=".48" stop-color="#F8E8B1" stop-opacity=".9" />
+                <stop offset="1" stop-color="#E9C66D" stop-opacity=".78" />
+              </linearGradient>
+              <radialGradient id="capiz-center">
+                <stop stop-color="#FFFCEB" />
+                <stop offset=".68" stop-color="#FFE58A" />
+                <stop offset="1" stop-color="#F1C232" />
+              </radialGradient>
+            </defs>
+            <path d="M60 0v18" stroke="#0F3D2E" stroke-opacity=".62" stroke-width="1.5" />
+            <polygon
+              points="60,18 67.65,45.52 92.53,31.47 78.48,56.35 106,64 78.48,71.65 92.53,96.53 67.65,82.48 60,110 52.35,82.48 27.47,96.53 41.52,71.65 14,64 41.52,56.35 27.47,31.47 52.35,45.52"
+              fill="url(#capiz-shell)" stroke="#F1C232" stroke-width="3" stroke-linejoin="round" />
+            <path d="M60 20 60 52M91 33 70 58M104 64 72 64M91 95 69 70M60 108 60 76M29 95 51 70M16 64 48 64M29 33 50 58"
+              fill="none" stroke="#fff" stroke-opacity=".82" stroke-width="1.5" stroke-linecap="round" />
+            <circle cx="60" cy="64" r="12" fill="#C8102E" stroke="#F1C232" stroke-width="2" />
+            <circle cx="60" cy="64" r="6" fill="url(#capiz-center)" />
+            <g fill="none" stroke-linecap="round">
+              <path d="M60 110 C60 128 58 145 61 166" stroke="#F1C232" stroke-width="2.5" />
+              <path d="M53 109 C50 129 43 145 37 163" stroke="#C8102E" stroke-width="2" />
+              <path d="M67 109 C70 129 77 145 83 163" stroke="#C8102E" stroke-width="2" />
+              <path d="M46 106 C38 122 30 139 25 154" stroke="#F1C232" stroke-width="1.8" />
+              <path d="M74 106 C82 122 90 139 95 154" stroke="#F1C232" stroke-width="1.8" />
+            </g>
+            <g stroke="#F1C232" stroke-width="1.5" stroke-linejoin="round">
+              <path d="m61 164 4 6-4 6-4-6z" fill="#FFFDF2" />
+              <path d="m37 160 3 5-3 5-3-5z" fill="#C8102E" />
+              <path d="m83 160 3 5-3 5-3-5z" fill="#C8102E" />
+              <path d="m25 151 3 5-3 5-3-5z" fill="#FFFDF2" />
+              <path d="m95 151 3 5-3 5-3-5z" fill="#FFFDF2" />
+            </g>
+          </svg>
+        </div>
+        <div class="hero-sparks" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="wrap">
+          <div>
+            <h1>Build the future of smart machines.</h1>
+            <p>MRSP-UCC is the robotics and engineering society at the University of Caloocan City, College of
+              Engineering.</p>
+            <div class="hero-cta">
+              <a class="btn gold" href="#join">Apply to join</a>
+              <a class="btn line" href="#projects">See our projects</a>
+            </div>
+          </div>
+          <div class="stage">
+            <svg class="hero-grid" viewBox="0 0 520 480" aria-hidden="true">
+              <g class="grid-lines">
+                <path d="M25 405H495M25 365H495M25 325H495M25 285H495M25 245H495M25 205H495M25 165H495M25 125H495" />
+                <path
+                  d="M65 70V430M105 70V430M145 70V430M185 70V430M225 70V430M265 70V430M305 70V430M345 70V430M385 70V430M425 70V430M465 70V430" />
+              </g>
+            </svg>
+            <img class="hero-mark" src="./assets/images/brand/mark.png" width="500" height="500" fetchpriority="high"
+              alt="MRSP-UCC organization mark">
+          </div>
+        </div>
       </div>
 
-      <section class="commitment-panel" aria-labelledby="commit-title">
-        <div>
-          <span class="join-kicker">Member commitment</span>
-          <h3 id="commit-title">Stay active. Stay involved.</h3>
+      <section class="sec" id="about">
+        <div class="wrap">
+          <h2>Theory, meet hardware.</h2>
+          <p class="sub">Established July 23, 2026 at the UCC College of Engineering, Bagong Silang Campus. We unite
+            builders, coders, and creators who want to turn class lessons into real robotics and automated solutions.
+          </p>
+          <div class="tiles">
+            <div class="tile k t4 big">
+              <svg viewBox="0 0 80 80" aria-hidden="true">
+                <circle cx="40" cy="40" r="12" />
+                <circle cx="40" cy="40" r="30" />
+                <path d="M40 6v10M40 64v10M6 40h10M64 40h10" />
+              </svg>
+              <div>
+                <h3>Our vision</h3>
+                <p>A forward-thinking student community where minds across engineering, computing, and technology unite
+                  to build smart systems. We aim to be UCC’s premier launchpad for turning raw ideas into functional
+                  robotics.</p>
+              </div>
+            </div>
+            <div class="tile y t2 big">
+              <svg viewBox="0 0 80 80" aria-hidden="true">
+                <path d="M10 60 30 40l12 12 28-32" />
+                <path d="M56 20h14v14" />
+              </svg>
+              <div>
+                <h3>Our mission</h3>
+                <p>Bridge abstract theory and hands-on creation, with teamwork, safety, and practical problem-solving.
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
-        <p>Official members must maintain at least <strong>80% attendance</strong> across general organizational activities and events.</p>
       </section>
 
-      <section class="join-faq" aria-labelledby="faq-title">
-        <div class="faq-heading">
-          <span class="join-kicker">Questions</span>
-          <h2 id="faq-title">Frequently Asked Questions</h2>
-        </div>
-        <div class="faq-list">
-          <details>
-            <summary>Do I need robotics experience to apply?<span aria-hidden="true">+</span></summary>
-            <p>No. Curiosity, willingness to learn, and a genuine interest in robotics or allied fields are the most important starting points.</p>
-          </details>
-          <details>
-            <summary>Can students outside the College of Engineering apply?<span aria-hidden="true">+</span></summary>
-            <p>Membership is open exclusively to currently enrolled UCC College of Engineering students on the Bagong Silang Campus.</p>
-          </details>
-          <details>
-            <summary>Are there membership fees or required equipment?<span aria-hidden="true">+</span></summary>
-            <p>Application and project requirements will be confirmed before an application period opens. Members will receive details before committing to any fee or purchase.</p>
-          </details>
-          <details>
-            <summary>What happens after I submit the application?<span aria-hidden="true">+</span></summary>
-            <p>Your application proceeds through the screening exam, panel interview, and final adviser sign-off.</p>
-          </details>
+      <section class="sec sec-tight">
+        <div class="wrap">
+          <h2>What we do</h2>
+          <p class="sub">Four skills, one workshop.</p>
+          <div class="tiles">
+            <div class="tile t3"><svg viewBox="0 0 80 80" aria-hidden="true">
+                <rect x="14" y="14" width="52" height="52" rx="8" />
+                <circle cx="26" cy="26" r="3" />
+                <circle cx="54" cy="26" r="3" />
+                <circle cx="26" cy="54" r="3" />
+                <circle cx="54" cy="54" r="3" />
+              </svg>
+              <div>
+                <h3>Hardware design</h3>
+                <p>Plan and build frames, mounts, and moving mechanisms.</p>
+              </div>
+            </div>
+            <div class="tile y t3"><svg viewBox="0 0 80 80" aria-hidden="true">
+                <path d="M8 20h24v20h16v20h24" />
+                <circle cx="32" cy="20" r="4" />
+                <circle cx="48" cy="60" r="4" />
+              </svg>
+              <div>
+                <h3>Circuit building</h3>
+                <p>Wire, solder, and test the electronics behind every project.</p>
+              </div>
+            </div>
+            <div class="tile y t3"><svg viewBox="0 0 80 80" aria-hidden="true">
+                <path d="M28 24 12 40l16 16M52 24l16 16-16 16M44 18 36 62" />
+              </svg>
+              <div>
+                <h3>Software development</h3>
+                <p>Write code that reads sensors and drives motors.</p>
+              </div>
+            </div>
+            <div class="tile t3"><svg viewBox="0 0 80 80" aria-hidden="true">
+                <circle cx="16" cy="40" r="6" />
+                <circle cx="40" cy="20" r="6" />
+                <circle cx="40" cy="60" r="6" />
+                <circle cx="64" cy="40" r="6" />
+                <path d="M22 38 34 24M22 42l12 14M46 24l12 12M46 56l12-12" />
+              </svg>
+              <div>
+                <h3>Intelligent computing</h3>
+                <p>Give machines the ability to make decisions on their own.</p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
-    </section>
-  </div>
-</div>
 
-<!-- ROADMAP -->
-<div class="view page" id="v-roadmap" hidden>
-  <div class="wrap">
-    <h1>Roadmap</h1>
-    <p class="sub">A look at the milestones for joining MRSP-UCC.</p>
-  </div>
-</div>
-
-<!-- MERCHANDISE -->
-<div class="view page" id="v-merchandise" hidden>
-  <div class="wrap">
-    <h1>Merchandise</h1>
-    <p class="sub">Official MRSP-UCC gear and apparel.</p>
-    <div class="rows">
-      <div class="row"><div class="ph">Gear</div><div><h3>Official MRSP-UCC merchandise</h3><p>Polo shirts, lanyards, and other organization gear will be listed here.</p></div></div>
+      <div class="band">
+        <img class="season-santa" src="./assets/images/theme/santa_sleigh.svg" alt="" width="270" height="120">
+        <div class="wrap">
+          <div class="season-wreath" aria-hidden="true">
+            <svg viewBox="0 0 100 100">
+              <circle cx='50' cy='50' r='29' fill='none' stroke='#145235' stroke-width='7' />
+              <ellipse cx='50' cy='19' rx='4.6' ry='10' fill='#1B6B43' transform='rotate(0.0 50 50) rotate(28 50 19)' />
+              <ellipse cx='50' cy='19' rx='4.6' ry='10' fill='#1B6B43'
+                transform='rotate(22.5 50 50) rotate(28 50 19)' />
+              <ellipse cx='50' cy='19' rx='4.6' ry='10' fill='#1B6B43'
+                transform='rotate(45.0 50 50) rotate(28 50 19)' />
+              <ellipse cx='50' cy='19' rx='4.6' ry='10' fill='#1B6B43'
+                transform='rotate(67.5 50 50) rotate(28 50 19)' />
+              <ellipse cx='50' cy='19' rx='4.6' ry='10' fill='#1B6B43'
+                transform='rotate(90.0 50 50) rotate(28 50 19)' />
+              <ellipse cx='50' cy='19' rx='4.6' ry='10' fill='#1B6B43'
+                transform='rotate(112.5 50 50) rotate(28 50 19)' />
+              <ellipse cx='50' cy='19' rx='4.6' ry='10' fill='#1B6B43'
+                transform='rotate(135.0 50 50) rotate(28 50 19)' />
+              <ellipse cx='50' cy='19' rx='4.6' ry='10' fill='#1B6B43'
+                transform='rotate(157.5 50 50) rotate(28 50 19)' />
+              <ellipse cx='50' cy='19' rx='4.6' ry='10' fill='#1B6B43'
+                transform='rotate(180.0 50 50) rotate(28 50 19)' />
+              <ellipse cx='50' cy='19' rx='4.6' ry='10' fill='#1B6B43'
+                transform='rotate(202.5 50 50) rotate(28 50 19)' />
+              <ellipse cx='50' cy='19' rx='4.6' ry='10' fill='#1B6B43'
+                transform='rotate(225.0 50 50) rotate(28 50 19)' />
+              <ellipse cx='50' cy='19' rx='4.6' ry='10' fill='#1B6B43'
+                transform='rotate(247.5 50 50) rotate(28 50 19)' />
+              <ellipse cx='50' cy='19' rx='4.6' ry='10' fill='#1B6B43'
+                transform='rotate(270.0 50 50) rotate(28 50 19)' />
+              <ellipse cx='50' cy='19' rx='4.6' ry='10' fill='#1B6B43'
+                transform='rotate(292.5 50 50) rotate(28 50 19)' />
+              <ellipse cx='50' cy='19' rx='4.6' ry='10' fill='#1B6B43'
+                transform='rotate(315.0 50 50) rotate(28 50 19)' />
+              <ellipse cx='50' cy='19' rx='4.6' ry='10' fill='#1B6B43'
+                transform='rotate(337.5 50 50) rotate(28 50 19)' />
+              <ellipse cx='50' cy='22' rx='4' ry='8.5' fill='#2F9E5B'
+                transform='rotate(11.25 50 50) rotate(-28 50 22)' />
+              <ellipse cx='50' cy='22' rx='4' ry='8.5' fill='#2F9E5B'
+                transform='rotate(33.75 50 50) rotate(-28 50 22)' />
+              <ellipse cx='50' cy='22' rx='4' ry='8.5' fill='#2F9E5B'
+                transform='rotate(56.25 50 50) rotate(-28 50 22)' />
+              <ellipse cx='50' cy='22' rx='4' ry='8.5' fill='#2F9E5B'
+                transform='rotate(78.75 50 50) rotate(-28 50 22)' />
+              <ellipse cx='50' cy='22' rx='4' ry='8.5' fill='#2F9E5B'
+                transform='rotate(101.25 50 50) rotate(-28 50 22)' />
+              <ellipse cx='50' cy='22' rx='4' ry='8.5' fill='#2F9E5B'
+                transform='rotate(123.75 50 50) rotate(-28 50 22)' />
+              <ellipse cx='50' cy='22' rx='4' ry='8.5' fill='#2F9E5B'
+                transform='rotate(146.25 50 50) rotate(-28 50 22)' />
+              <ellipse cx='50' cy='22' rx='4' ry='8.5' fill='#2F9E5B'
+                transform='rotate(168.75 50 50) rotate(-28 50 22)' />
+              <ellipse cx='50' cy='22' rx='4' ry='8.5' fill='#2F9E5B'
+                transform='rotate(191.25 50 50) rotate(-28 50 22)' />
+              <ellipse cx='50' cy='22' rx='4' ry='8.5' fill='#2F9E5B'
+                transform='rotate(213.75 50 50) rotate(-28 50 22)' />
+              <ellipse cx='50' cy='22' rx='4' ry='8.5' fill='#2F9E5B'
+                transform='rotate(236.25 50 50) rotate(-28 50 22)' />
+              <ellipse cx='50' cy='22' rx='4' ry='8.5' fill='#2F9E5B'
+                transform='rotate(258.75 50 50) rotate(-28 50 22)' />
+              <ellipse cx='50' cy='22' rx='4' ry='8.5' fill='#2F9E5B'
+                transform='rotate(281.25 50 50) rotate(-28 50 22)' />
+              <ellipse cx='50' cy='22' rx='4' ry='8.5' fill='#2F9E5B'
+                transform='rotate(303.75 50 50) rotate(-28 50 22)' />
+              <ellipse cx='50' cy='22' rx='4' ry='8.5' fill='#2F9E5B'
+                transform='rotate(326.25 50 50) rotate(-28 50 22)' />
+              <ellipse cx='50' cy='22' rx='4' ry='8.5' fill='#2F9E5B'
+                transform='rotate(348.75 50 50) rotate(-28 50 22)' />
+              <g transform='rotate(35 50 50)' fill='#D7263D' stroke='#8E0A1E' stroke-width='.6'>
+                <circle cx='50' cy='20' r='2.8' />
+                <circle cx='55' cy='23' r='2.6' />
+                <circle cx='46' cy='24' r='2.4' />
+              </g>
+              <g transform='rotate(100 50 50)' fill='#D7263D' stroke='#8E0A1E' stroke-width='.6'>
+                <circle cx='50' cy='20' r='2.8' />
+                <circle cx='55' cy='23' r='2.6' />
+                <circle cx='46' cy='24' r='2.4' />
+              </g>
+              <g transform='rotate(275 50 50)' fill='#D7263D' stroke='#8E0A1E' stroke-width='.6'>
+                <circle cx='50' cy='20' r='2.8' />
+                <circle cx='55' cy='23' r='2.6' />
+                <circle cx='46' cy='24' r='2.4' />
+              </g>
+              <g transform='rotate(325 50 50)' fill='#D7263D' stroke='#8E0A1E' stroke-width='.6'>
+                <circle cx='50' cy='20' r='2.8' />
+                <circle cx='55' cy='23' r='2.6' />
+                <circle cx='46' cy='24' r='2.4' />
+              </g>
+              <g fill='#F1C232' stroke='#C99A0A' stroke-width='1' stroke-linejoin='round'>
+                <path d='M49 82 40 98l6-3 5-11z' />
+                <path d='M51 82 60 98l-6-3-5-11z' />
+                <path d='M50 80C40 70 28 72 30 82c2 8 14 4 20-2z' />
+                <path d='M50 80c10-10 22-8 20 2-2 8-14 4-20-2z' />
+                <circle cx='50' cy='81' r='3.6' fill='#E3AE12' />
+              </g>
+            </svg>
+          </div>
+          <h2>Ready to build something?</h2>
+          <a class="btn dark" href="#join">Join MRSP-UCC</a>
+        </div>
+      </div>
     </div>
-  </div>
-</div>
-</main>
 
-<footer>
-  <div class="wrap">
-    <div>Mechatronics and Robotics Society of the Philippines – University of Caloocan City<br>College of Engineering, Bagong Silang Campus</div>
-    <nav class="social-links" aria-label="MRSP-UCC social media">
-      <a href="https://www.facebook.com/mrspucc" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
-        <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M14 8.5V6.8c0-.8.5-1 1.2-1H17V3h-2.5C11.8 3 10 4.7 10 7.2v1.3H7.5V12H10v9h4v-9h2.7l.4-3.5H14z"></path>
-        </svg>
-      </a>
-      <a href="https://www.instagram.com/mrspucc" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
-        <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <rect x="3" y="3" width="18" height="18" rx="5"></rect>
-          <circle cx="12" cy="12" r="4"></circle>
-          <circle cx="17.4" cy="6.6" r="1"></circle>
-        </svg>
-      </a>
-      <a href="mailto:mrspucc@gmail.com" aria-label="Email" title="Email">
-        <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-          <path d="m4 7 8 6 8-6"></path>
-        </svg>
-      </a>
-    </nav>
-  </div>
-</footer>
+    <!-- PROJECTS -->
+    <div class="view page" id="v-projects" hidden>
+      <div class="wrap">
+        <h1>Projects</h1>
+        <p class="sub">What our members are building.</p>
+        <div class="rows">
+          <div class="row">
+            <div class="ph">Photo</div>
+            <div>
+              <h3>Project name</h3>
+              <p>A short description of the project and what it does.</p>
+            </div>
+          </div>
+          <div class="row">
+            <div class="ph">Photo</div>
+            <div>
+              <h3>Project name</h3>
+              <p>A short description of the project and what it does.</p>
+            </div>
+          </div>
+          <div class="row">
+            <div class="ph">Photo</div>
+            <div>
+              <h3>Project name</h3>
+              <p>A short description of the project and what it does.</p>
+            </div>
+          </div>
+        </div>
+        <p class="note">Placeholder content. Add your real projects and photos here.</p>
+      </div>
+    </div>
 
-<script src="script.js" defer></script>
+    <!-- TEAM -->
+    <div class="view page" id="v-team" hidden>
+      <div class="wrap">
+        <h1>Team</h1>
+        <p class="sub">The officers behind MRSP-UCC.</p>
+        <div class="team">
+          <div>
+            <div class="ph"></div><b>Name</b><span>President</span>
+          </div>
+          <div>
+            <div class="ph"></div><b>Name</b><span>Vice President</span>
+          </div>
+          <div>
+            <div class="ph"></div><b>Name</b><span>Secretary</span>
+          </div>
+          <div>
+            <div class="ph"></div><b>Name</b><span>Treasurer</span>
+          </div>
+        </div>
+        <p class="note">Placeholder roles. Only publish names and photos with each member’s consent.</p>
+      </div>
+    </div>
+
+    <!-- EVENTS -->
+    <div class="view page" id="v-events" hidden>
+      <div class="wrap">
+        <h1>Events</h1>
+        <p class="sub">Workshops, build days, and competitions.</p>
+        <div class="rows">
+          <div class="row">
+            <div class="ph">Date</div>
+            <div>
+              <h3>Event name</h3>
+              <p>Where it is, who it’s for, and what to bring.</p>
+            </div>
+          </div>
+          <div class="row">
+            <div class="ph">Date</div>
+            <div>
+              <h3>Event name</h3>
+              <p>Where it is, who it’s for, and what to bring.</p>
+            </div>
+          </div>
+        </div>
+        <p class="note">Placeholder content. Replace with your real events.</p>
+      </div>
+    </div>
+
+    <!-- JOIN -->
+    <div class="view page" id="v-join" hidden>
+      <div class="wrap">
+        <h1>Join us</h1>
+        <p class="sub">Applications are open to eligible UCC College of Engineering students.</p>
+
+        <div class="join-actions" role="group" aria-label="Membership application">
+          <a id="apply" class="join-application" href="#join" aria-disabled="true" tabindex="-1">
+            <b>Application</b>
+            <span class="go"><span>Apply now</span><span class="go-arrow" aria-hidden="true">→</span></span>
+          </a>
+        </div>
+
+        <section class="join-info" aria-labelledby="eligibility-title">
+          <h2 id="eligibility-title">Eligibility &amp; How to Apply</h2>
+
+          <div class="join-grid">
+            <article class="join-panel eligibility-panel">
+              <span class="join-kicker">Who can apply</span>
+              <ul class="eligibility-list">
+                <li>Open exclusively to currently enrolled students of the University of Caloocan City College of
+                  Engineering, Bagong Silang Campus, with no grave disciplinary record.</li>
+                <li>Must have a genuine interest in robotics, mechatronics, automation, or allied engineering fields.
+                </li>
+                <li>Willingness to collaborate on hands-on projects and contribute to team activities.</li>
+              </ul>
+            </article>
+
+            <article class="join-panel process-panel">
+              <span class="join-kicker">4-step admission process</span>
+              <ol class="process-list">
+                <li><span>1</span>
+                  <div><b>Submit the Online Application Form</b>
+                    <p>Fill out your demographic information and robotics or mechatronics background.</p>
+                    <div class="step-tags"><span>Online</span><span>5 mins</span></div>
+                  </div>
+                </li>
+                <li><span>2</span>
+                  <div><b>Take the Screening Exam</b>
+                    <p>Complete the compatibility assessment prepared by the screening committee.</p>
+                    <div class="step-tags"><span>Online</span><span>30 mins</span></div>
+                  </div>
+                </li>
+                <li><span>3</span>
+                  <div><b>Attend the Panel Interview</b>
+                    <p>Meet the officers for your applicant interview and evaluation.</p>
+                    <div class="step-tags"><span>In-person</span></div>
+                  </div>
+                </li>
+                <li><span>4</span>
+                  <div><b>Get the Final Sign-Off</b>
+                    <p>Obtain approval from your interviewer and the designated adviser.</p>
+                    <div class="step-tags"><span>Adviser</span></div>
+                  </div>
+                </li>
+              </ol>
+            </article>
+          </div>
+
+          <section class="commitment-panel" aria-labelledby="commit-title">
+            <div>
+              <span class="join-kicker">Member commitment</span>
+              <h3 id="commit-title">Stay active. Stay involved.</h3>
+            </div>
+            <p>Official members must maintain at least <strong>80% attendance</strong> across general organizational
+              activities and events.</p>
+          </section>
+
+          <section class="join-faq" aria-labelledby="faq-title">
+            <div class="faq-heading">
+              <span class="join-kicker">Questions</span>
+              <h2 id="faq-title">Frequently Asked Questions</h2>
+            </div>
+            <div class="faq-list">
+              <details>
+                <summary>Do I need robotics experience to apply?<span aria-hidden="true">+</span></summary>
+                <p>No. Curiosity, willingness to learn, and a genuine interest in robotics or allied fields are the most
+                  important starting points.</p>
+              </details>
+              <details>
+                <summary>Can students outside the College of Engineering apply?<span aria-hidden="true">+</span>
+                </summary>
+                <p>Membership is open exclusively to currently enrolled UCC College of Engineering students on the
+                  Bagong Silang Campus.</p>
+              </details>
+              <details>
+                <summary>Are there membership fees or required equipment?<span aria-hidden="true">+</span></summary>
+                <p>Application and project requirements will be confirmed before an application period opens. Members
+                  will receive details before committing to any fee or purchase.</p>
+              </details>
+              <details>
+                <summary>What happens after I submit the application?<span aria-hidden="true">+</span></summary>
+                <p>Your application proceeds through the screening exam, panel interview, and final adviser sign-off.
+                </p>
+              </details>
+            </div>
+          </section>
+        </section>
+      </div>
+    </div>
+
+    <!-- ROADMAP -->
+    <div class="view page" id="v-roadmap" hidden>
+      <div class="wrap">
+        <h1>Roadmap</h1>
+        <p class="sub">A look at the milestones for joining MRSP-UCC.</p>
+      </div>
+    </div>
+
+    <!-- MERCHANDISE -->
+    <div class="view page" id="v-merchandise" hidden>
+      <div class="wrap">
+        <h1>Merchandise</h1>
+        <p class="sub">Official MRSP-UCC gear and apparel.</p>
+        <div class="rows">
+          <div class="row">
+            <div class="ph">Gear</div>
+            <div>
+              <h3>Official MRSP-UCC merchandise</h3>
+              <p>Polo shirts, lanyards, and other organization gear will be listed here.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>Mechatronics and Robotics Society of the Philippines – University of Caloocan City<br>College of Engineering,
+        Bagong Silang Campus</div>
+      <nav class="social-links" aria-label="MRSP-UCC social media">
+        <a href="https://www.facebook.com/mrspucc" target="_blank" rel="noopener noreferrer" aria-label="Facebook"
+          title="Facebook">
+          <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M14 8.5V6.8c0-.8.5-1 1.2-1H17V3h-2.5C11.8 3 10 4.7 10 7.2v1.3H7.5V12H10v9h4v-9h2.7l.4-3.5H14z">
+            </path>
+          </svg>
+        </a>
+        <a href="https://www.instagram.com/mrspucc" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+          title="Instagram">
+          <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+            <circle cx="12" cy="12" r="4"></circle>
+            <circle cx="17.4" cy="6.6" r="1"></circle>
+          </svg>
+        </a>
+        <a href="mailto:mrspucc@gmail.com" aria-label="Email" title="Email">
+          <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+            <path d="m4 7 8 6 8-6"></path>
+          </svg>
+        </a>
+      </nav>
+    </div>
+  </footer>
+  <script src="assets/js/script.js" defer></script>
 </body>
+
 </html>

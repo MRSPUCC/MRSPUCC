@@ -99,15 +99,22 @@ Alternatively, open `index.html` directly in a browser.
 
 ```text
 MRSP-UCC-Website/
-├── index.html          # Page markup, content, navigation, and footer
-├── styles.css          # Global styles, responsive layouts, and themes
-├── script.js           # Routing and interactive behavior
-├── mark.png            # Organization mark
-├── santa_sleigh.svg    # Seasonal illustration
-├── favicon-32.png      # 32px favicon
-├── favicon-48.png      # 48px favicon
-├── favicon-64.png      # 64px favicon
-└── README.md           # Project documentation
+├── assets/
+│   ├── css/
+│   │   └── styles.css           # Global styles, responsive layouts, and themes
+│   ├── images/
+│   │   ├── brand/
+│   │   │   └── mark.png         # Organization mark
+│   │   ├── icons/
+│   │   │   ├── favicon-32.png   # 32px favicon
+│   │   │   ├── favicon-48.png   # 48px favicon
+│   │   │   └── favicon-64.png   # 64px favicon
+│   │   └── theme/
+│   │       └── santa_sleigh.svg # Seasonal illustration
+│   └── js/
+│       └── script.js            # Routing and interactive behavior
+├── index.html                   # Page markup, content, navigation, and footer
+└── README.md                    # Project documentation
 ```
 
 ## Configuration
