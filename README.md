@@ -38,6 +38,9 @@ Visit the deployed website at:
 - Optional seasonal theme controls through URL parameters
 - Reduced-motion support for users who prefer minimal animation
 - Mobile-safe layouts and sticky navigation
+- Self-paced robotics courses with searchable, level-filtered course cards
+- Course outlines, lesson readers, previous/next navigation, and completion tracking
+- Lesson progress saved locally in the visitor's browser
 - External membership application support
 - Facebook, Instagram, and email contact links
 
@@ -50,7 +53,7 @@ Visit the deployed website at:
 | Team | `#team` | Officer and organization leadership profiles |
 | Events | `#events` | Workshops, build days, competitions, and activities |
 | Merchandise | `#merchandise` | Official organization apparel and gear |
-| Roadmap | `#roadmap` | Planned milestones and organizational progress |
+| Roadmap | `#roadmap` | Robotics courses, modules, lesson guides, and learning progress |
 | Join | `#join` | Eligibility, application process, commitments, and FAQs |
 
 ## Technology Stack
@@ -137,7 +140,7 @@ Update the placeholder content in `index.html` for:
 - Officer names and roles
 - Event information
 - Merchandise listings
-- Roadmap milestones
+- Course and lesson content in `assets/js/script.js`
 
 Publish member photos and names only with their consent.
 
@@ -230,7 +233,7 @@ The public website is available, while selected content areas remain placeholder
 - Officer and member information
 - Project records and photographs
 - Event schedules
-- Merchandise listings
+- Merchandise listings and resource links for roadmap courses
 - Active application form URL
 
 ## Contact

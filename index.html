@@ -513,10 +513,109 @@
     </div>
 
     <!-- ROADMAP -->
-    <div class="view page" id="v-roadmap" hidden>
-      <div class="wrap">
-        <h1>Roadmap</h1>
-        <p class="sub">A look at the milestones for joining MRSP-UCC.</p>
+    <div class="view page roadmap-page" id="v-roadmap" hidden>
+      <div class="wrap roadmap">
+        <header class="roadmap-heading">
+          <div>
+            <p class="roadmap-eyebrow">Learn by building</p>
+            <h1>Roadmap</h1>
+            <p class="sub">Self-paced robotics courses and hands-on modules for MRSP-UCC builders. Choose a course, work through its lessons, and track your progress.</p>
+          </div>
+          <p class="roadmap-overall" aria-live="polite">
+            <span class="roadmap-dot" aria-hidden="true"></span>
+            <span id="roadmap-overall-stats">0 / 0 lessons completed</span>
+          </p>
+        </header>
+
+        <section id="roadmap-catalog-view" aria-label="Course catalog">
+          <div class="roadmap-toolbar">
+            <label class="roadmap-search">
+              <span class="sr-only">Search courses</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg>
+              <input id="roadmap-search" type="search" placeholder="Search courses..." autocomplete="off">
+            </label>
+            <div class="roadmap-controls">
+              <div class="roadmap-level-filter" role="group" aria-label="Filter courses by level">
+                <button type="button" data-roadmap-level="all" aria-pressed="true">All</button>
+                <button type="button" data-roadmap-level="Beginner" aria-pressed="false">Beginner</button>
+                <button type="button" data-roadmap-level="Intermediate" aria-pressed="false">Intermediate</button>
+              </div>
+              <div class="roadmap-view-toggle" role="group" aria-label="Course layout">
+                <button id="roadmap-grid-button" type="button" aria-label="Grid view" title="Grid view" aria-pressed="true">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
+                </button>
+                <button id="roadmap-list-button" type="button" aria-label="List view" title="List view" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12"></path><path d="M4 5h.01M4 12h.01M4 19h.01"></path></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <p id="roadmap-empty-state" class="roadmap-empty" hidden>No courses match your search. Try another term or level.</p>
+          <div id="roadmap-courses" class="roadmap-courses"></div>
+        </section>
+
+        <section id="roadmap-course-view" class="roadmap-course-view" aria-label="Course details" hidden>
+          <div class="roadmap-course-heading">
+            <div>
+              <button id="roadmap-back-button" class="roadmap-back" type="button">
+                <span aria-hidden="true">←</span> All courses
+              </button>
+              <div class="roadmap-course-title">
+                <h2 id="roadmap-course-title" tabindex="-1"></h2>
+                <span id="roadmap-course-level" class="roadmap-badge"></span>
+                <span id="roadmap-course-version" class="roadmap-badge roadmap-version"></span>
+              </div>
+            </div>
+            <div class="roadmap-course-progress">
+              <span id="roadmap-course-progress-label"></span>
+              <span class="roadmap-progress-track"><span id="roadmap-course-progress-bar"></span></span>
+            </div>
+          </div>
+
+          <div class="roadmap-detail-grid">
+            <aside class="roadmap-sidebar">
+              <button id="roadmap-mobile-sidebar-toggle" class="roadmap-mobile-sidebar-toggle" type="button" aria-expanded="true" aria-controls="roadmap-sidebar-content">
+                Course outline &amp; resources
+                <span aria-hidden="true">⌄</span>
+              </button>
+              <div id="roadmap-sidebar-content">
+                <div class="roadmap-tabs" role="group" aria-label="Course information">
+                  <button id="roadmap-outline-tab" type="button" aria-pressed="true" aria-controls="roadmap-outline-panel">Course outline</button>
+                  <button id="roadmap-resources-tab" type="button" aria-pressed="false" aria-controls="roadmap-resources-panel">Resources</button>
+                </div>
+                <div id="roadmap-outline-panel" class="roadmap-tab-panel" role="region" aria-labelledby="roadmap-outline-tab">
+                  <label class="sr-only" for="roadmap-outline-search">Search lessons in this course</label>
+                  <input id="roadmap-outline-search" class="roadmap-outline-search" type="search" placeholder="Search lessons..." autocomplete="off">
+                  <div id="roadmap-modules" class="roadmap-modules"></div>
+                </div>
+                <div id="roadmap-resources-panel" class="roadmap-tab-panel" role="region" aria-labelledby="roadmap-resources-tab" hidden>
+                  <p class="roadmap-resource-note">Suggested tools and references for this course.</p>
+                  <div id="roadmap-resources" class="roadmap-resources"></div>
+                </div>
+              </div>
+            </aside>
+
+            <article class="roadmap-lesson">
+              <button id="roadmap-mobile-outline-open" class="roadmap-mobile-outline-open" type="button" aria-expanded="false" aria-controls="roadmap-sidebar-content">
+                ← Course outline
+              </button>
+              <p id="roadmap-lesson-module" class="roadmap-lesson-module"></p>
+              <div class="roadmap-lesson-heading">
+                <div class="roadmap-lesson-title-block">
+                  <p id="roadmap-lesson-code" class="roadmap-lesson-code-label"></p>
+                  <h3 id="roadmap-lesson-title" tabindex="-1"></h3>
+                </div>
+                <button id="roadmap-complete-button" class="roadmap-complete" type="button"></button>
+              </div>
+              <div id="roadmap-lesson-content" class="roadmap-lesson-content"></div>
+              <div class="roadmap-lesson-nav">
+                <button id="roadmap-previous-button" type="button">← Previous</button>
+                <button id="roadmap-next-button" type="button">Next lesson →</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <p id="roadmap-status" class="roadmap-status" role="status" aria-live="polite"></p>
       </div>
     </div>
 
