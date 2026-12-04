@@ -110,6 +110,8 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;backgroun
 .team-kicker{margin:0 0 .45rem;color:var(--muted);font:800 .7rem var(--head);letter-spacing:.1em;text-transform:uppercase}
 .team-section-heading h2{font-size:clamp(1.7rem,3vw,2.35rem)}
 .team-section-count{flex:none;margin:0 0 .15rem;color:var(--muted);font-size:.82rem}
+.team-subsections{display:grid;gap:1.8rem;margin-top:1.5rem}
+.team-subsection h3{font:800 1.15rem var(--head);margin-bottom:.55rem}
 .team-table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left}
 .team-table th,.team-table td{padding:.95rem 1rem}
 .team-table thead th{border-bottom:1px solid var(--line);color:var(--muted);font:800 .68rem var(--head);letter-spacing:.08em;text-transform:uppercase}
@@ -119,6 +121,7 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;backgroun
 .team-table .team-program{width:17%;color:var(--muted);font-size:.82rem;font-weight:700;white-space:nowrap}
 @media (max-width:600px){
   .team{gap:2.3rem;margin-top:2rem}
+  .team-subsections{gap:1.5rem;margin-top:1.2rem}
   .team-section-heading{align-items:flex-start;flex-direction:column;gap:.45rem}
   .team-table th,.team-table td{padding:.72rem .45rem}
   .team-table tbody th{font-size:.78rem}
