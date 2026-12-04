@@ -1,7 +1,7 @@
 # MRSP-UCC Website
 
 <div align="center">
-  <img src="mark.png" alt="MRSP-UCC organization mark" width="180">
+  <img src="assets/images/brand/mark.png" alt="MRSP-UCC organization mark" width="180">
 
   **The official web presence of the Mechatronics and Robotics Society of the Philippines at the University of Caloocan City.**
 
