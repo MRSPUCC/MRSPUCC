@@ -798,7 +798,7 @@ function renderRoadmapLesson(course, animate) {
 
   var lessonContent = "<p>" + roadmapEscape(lesson.summary) + "</p>";
   if (lesson.tip) {
-    lessonContent += '<aside class="roadmap-tip"><strong>Beginner tip</strong><p>' +
+    lessonContent += '<aside class="roadmap-tip"><strong>Beginners tip</strong><p>' +
       roadmapEscape(lesson.tip) + "</p></aside>";
   }
   if (lesson.codeSnippet) {
