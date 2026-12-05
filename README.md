@@ -5,13 +5,13 @@
 
   **The official web presence of the Mechatronics and Robotics Society of the Philippines at the University of Caloocan City.**
 
-  [![Website](https://img.shields.io/badge/Website-Live-f1c232?style=for-the-badge)](https://s3nro.github.io/MRSP-UCC-Website/)
+  [![Website](https://img.shields.io/badge/Website-Live-f1c232?style=for-the-badge)](https://mrspucc.github.io/MRSPUCC/)
   [![GitHub Pages](https://img.shields.io/badge/Hosted%20on-GitHub%20Pages-111111?style=for-the-badge&logo=github)](https://pages.github.com/)
   [![HTML](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=ffffff)](https://developer.mozilla.org/docs/Web/HTML)
   [![CSS](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=ffffff)](https://developer.mozilla.org/docs/Web/CSS)
   [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=111111)](https://developer.mozilla.org/docs/Web/JavaScript)
 
-  [View the Website](https://s3nro.github.io/MRSP-UCC-Website/) · [Report an Issue](https://github.com/s3nro/MRSP-UCC-Website/issues) · [Request a Feature](https://github.com/s3nro/MRSP-UCC-Website/issues/new)
+  [View the Website](https://mrspucc.github.io/MRSPUCC/) · [Report an Issue](https://github.com/MRSPUCC/MRSPUCC/issues) · [Request a Feature](https://github.com/MRSPUCC/MRSPUCC/issues/new)
 </div>
 
 ---
@@ -26,7 +26,7 @@ The project uses only HTML, CSS, and vanilla JavaScript, making it lightweight, 
 
 Visit the deployed website at:
 
-**https://s3nro.github.io/MRSP-UCC-Website/**
+**https://mrspucc.github.io/MRSPUCC/**
 
 ## Features
 
@@ -79,8 +79,8 @@ For local development with live reload, you may optionally use [Visual Studio Co
 Clone the repository:
 
 ```bash
-git clone https://github.com/s3nro/MRSP-UCC-Website.git
-cd MRSP-UCC-Website
+git clone https://github.com/MRSPUCC/MRSPUCC.git
+cd MRSPUCC
 ```
 
 Start a local server:
@@ -101,7 +101,7 @@ Alternatively, open `index.html` directly in a browser.
 ## Project Structure
 
 ```text
-MRSP-UCC-Website/
+MRSPUCC/
 ├── assets/
 │   ├── css/
 │   │   └── styles.css           # Global styles, responsive layouts, and themes
@@ -166,7 +166,7 @@ It can also be controlled manually using the `season` URL parameter:
 | `?season=off` | Disables the seasonal theme |
 
 ```text
-https://s3nro.github.io/MRSP-UCC-Website/?season=christmas#home
+https://mrspucc.github.io/MRSPUCC/?season=christmas#home
 ```
 
 ## Deployment
@@ -243,7 +243,7 @@ The public website is available, while selected content areas remain placeholder
 - **Email:** [mrspucc@gmail.com](mailto:mrspucc@gmail.com)
 - **Facebook:** [facebook.com/mrspucc](https://www.facebook.com/mrspucc)
 - **Instagram:** [instagram.com/mrspucc](https://www.instagram.com/mrspucc)
-- **Repository:** [github.com/s3nro/MRSP-UCC-Website](https://github.com/s3nro/MRSP-UCC-Website)
+- **Repository:** [github.com/MRSPUCC/MRSPUCC](https://github.com/MRSPUCC/MRSPUCC)
 
 ## License
 
