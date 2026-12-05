@@ -240,11 +240,11 @@ var ROADMAP_COURSES = [
                     <div class="rounded-2xl bg-white border border-stone-200 p-4">
                       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
                         <div class="rounded-xl overflow-hidden border border-stone-200 bg-cream p-2 text-center">
-                          <img src="assets/images/Components/breadboard.jpg" alt="Solderless Breadboard" class="w-full h-36 object-contain mx-auto rounded-lg" loading="lazy" decoding="async">
+                          <img src="assets/components/breadboard.jpg" alt="Solderless Breadboard" class="w-full h-36 object-contain mx-auto rounded-lg" loading="lazy" decoding="async">
                           <p class="text-[11px] font-bold text-ink mt-1.5">Solderless Breadboard</p>
                         </div>
                         <div class="rounded-xl overflow-hidden border border-stone-200 bg-cream p-2 text-center">
-                          <img src="assets/images/Components/jumper-wires.jpg" alt="Jumper Wires M-M M-F F-F" class="w-full h-36 object-contain mx-auto rounded-lg" loading="lazy" decoding="async">
+                          <img src="assets/components/jumper-wires.jpg" alt="Jumper Wires M-M M-F F-F" class="w-full h-36 object-contain mx-auto rounded-lg" loading="lazy" decoding="async">
                           <p class="text-[11px] font-bold text-ink mt-1.5">Jumper Wires (M-M / M-F / F-F)</p>
                         </div>
                       </div>
@@ -322,15 +322,15 @@ var ROADMAP_COURSES = [
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       <div class="rounded-xl overflow-hidden border border-stone-200 bg-cream p-2.5 text-center">
-                        <img src="assets/images/Components/arduino-uno.png" alt="Arduino Uno" class="w-full h-28 object-contain mx-auto" loading="lazy" decoding="async">
+                        <img src="assets/components/arduino-uno.png" alt="Arduino Uno" class="w-full h-28 object-contain mx-auto" loading="lazy" decoding="async">
                         <p class="text-[11px] font-bold text-ink mt-1.5">Arduino Uno (MCU)</p>
                       </div>
                       <div class="rounded-xl overflow-hidden border border-stone-200 bg-cream p-2.5 text-center">
-                        <img src="assets/images/Components/esp32.jpg" alt="ESP32 Board" class="w-full h-28 object-contain mx-auto" loading="lazy" decoding="async">
+                        <img src="assets/components/esp32.jpg" alt="ESP32 Board" class="w-full h-28 object-contain mx-auto" loading="lazy" decoding="async">
                         <p class="text-[11px] font-bold text-ink mt-1.5">ESP32 Wi-Fi/BT (MCU)</p>
                       </div>
                       <div class="rounded-xl overflow-hidden border border-stone-200 bg-cream p-2.5 text-center">
-                        <img src="assets/images/Components/raspberry-pi.jpg" alt="Raspberry Pi" class="w-full h-28 object-contain mx-auto" loading="lazy" decoding="async">
+                        <img src="assets/components/raspberry-pi.jpg" alt="Raspberry Pi" class="w-full h-28 object-contain mx-auto" loading="lazy" decoding="async">
                         <p class="text-[11px] font-bold text-ink mt-1.5">Raspberry Pi (SBC)</p>
                       </div>
                     </div>
@@ -1869,7 +1869,7 @@ function renderRoadmapComponent(component) {
       roadmapEscape(pin[1]) + '</td><td>' + roadmapEscape(pin[2]) + '</td></tr>';
   }).join("");
   return '<section class="roadmap-component">' +
-    '<div class="roadmap-component-intro"><img src="assets/images/Components/' + roadmapEscape(component.photo) +
+    '<div class="roadmap-component-intro"><img src="assets/components/' + roadmapEscape(component.photo) +
     '" alt="' + name + '" loading="lazy" decoding="async"><div><h5>' + name +
     '</h5><p>' + roadmapEscape(component.description) + '</p></div></div>' +
     '<div class="roadmap-pin-table"><table><caption class="sr-only">' + name + ' Arduino Uno wiring</caption>' +
@@ -1920,9 +1920,19 @@ function renderRoadmapModule(course) {
   var nextButton = document.getElementById("roadmap-next-button");
   document.getElementById("roadmap-module-title").textContent =
     module ? module.title : "No modules are available yet.";
-  document.getElementById("roadmap-module-content").innerHTML = module && module.lessons.length
+  var content = document.getElementById("roadmap-module-content");
+  content.innerHTML = module && module.lessons.length
     ? module.lessons.map(renderRoadmapLesson).join("")
     : "<p>No lessons are available yet.</p>";
+  content.querySelectorAll("img").forEach(function (image) {
+    var zoom = document.createElement("button");
+    zoom.type = "button";
+    zoom.className = "roadmap-image-zoom";
+    zoom.setAttribute("aria-haspopup", "dialog");
+    zoom.setAttribute("aria-label", image.alt ? "Enlarge " + image.alt : "Enlarge image");
+    image.before(zoom);
+    zoom.appendChild(image);
+  });
   document.getElementById("roadmap-previous-button").disabled = activeIndex <= 0;
   nextButton.disabled = !module;
   nextButton.classList.toggle("is-course-complete", finalModule);
@@ -2106,48 +2116,44 @@ function initializeRoadmapComplete() {
   });
 }
 
+function initializeRoadmapImageLightbox() {
+  var lightbox = document.createElement("dialog");
+  lightbox.id = "roadmap-image-lightbox";
+  lightbox.className = "roadmap-image-lightbox";
+  lightbox.setAttribute("aria-label", "Image preview");
+  lightbox.innerHTML = '<div class="roadmap-image-lightbox-panel">' +
+    '<button class="roadmap-image-lightbox-close" type="button" aria-label="Close image preview" autofocus>×</button>' +
+    '<figure><img alt=""><figcaption></figcaption></figure></div>';
+  document.body.appendChild(lightbox);
 
-function initializeRoadmapLightbox() {
-  var box = document.createElement("div");
-  box.id = "roadmap-lightbox";
-  box.className = "roadmap-lightbox";
-  box.hidden = true;
-  box.setAttribute("role", "dialog");
-  box.setAttribute("aria-modal", "true");
-  box.setAttribute("aria-label", "Enlarged component image");
-  box.innerHTML =
-    '<div class="roadmap-lightbox-inner">' +
-    '<button type="button" class="roadmap-lightbox-close" aria-label="Close image">×</button>' +
-    '<img id="roadmap-lightbox-img" src="" alt="">' +
-    '<p id="roadmap-lightbox-caption" class="roadmap-lightbox-caption"></p>' +
-    "</div>";
-  document.body.appendChild(box);
-
-  var imgEl = document.getElementById("roadmap-lightbox-img");
-  var capEl = document.getElementById("roadmap-lightbox-caption");
-  var closeBtn = box.querySelector(".roadmap-lightbox-close");
-
-  function closeLightbox() {
-    box.hidden = true;
-    imgEl.src = "";
-  }
-
+  var preview = lightbox.querySelector("img");
+  var caption = lightbox.querySelector("figcaption");
+  var trigger = null;
   document.getElementById("roadmap-module-content").addEventListener("click", function (event) {
-    var clickedImg = event.target.closest ? event.target.closest("img") : null;
-    if (!clickedImg) return;
-    imgEl.src = clickedImg.src;
-    imgEl.alt = clickedImg.alt || "Component image";
-    capEl.textContent = clickedImg.alt || "";
-    box.hidden = false;
-    closeBtn.focus();
-  });
+    var button = event.target.closest(".roadmap-image-zoom");
+    if (!button) return;
+    var image = button.querySelector("img");
+    var source = image.currentSrc || image.src;
+    if (!source) return;
 
-  closeBtn.addEventListener("click", closeLightbox);
-  box.addEventListener("click", function (event) {
-    if (event.target === box) closeLightbox();
+    trigger = button;
+    preview.src = source;
+    preview.alt = image.alt;
+    caption.textContent = image.alt;
+    caption.hidden = !image.alt;
+    lightbox.showModal();
   });
-  document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape" && !box.hidden) closeLightbox();
+  lightbox.querySelector("button").addEventListener("click", function () {
+    lightbox.close();
+  });
+  lightbox.addEventListener("click", function (event) {
+    if (event.target === lightbox) lightbox.close();
+  });
+  lightbox.addEventListener("close", function () {
+    if (lightbox.open) return;
+    preview.removeAttribute("src");
+    if (trigger && trigger.getClientRects().length) trigger.focus({ preventScroll: true });
+    trigger = null;
   });
 }
 
@@ -2243,15 +2249,17 @@ function initializeRoadmap() {
     if (option) handleRoadmapQuizClick(option);
   });
   initializeRoadmapComplete();
-  initializeRoadmapLightbox();
+  initializeRoadmapImageLightbox();
   renderRoadmapCatalog();
 }
 
 function route() {
   var h = (location.hash || "#home").slice(1);
   if (!document.getElementById("v-" + h)) h = "home";
-  if (h !== "roadmap" && !document.getElementById("roadmap-complete-modal").hidden) {
-    closeRoadmapComplete(false);
+  if (h !== "roadmap") {
+    if (!document.getElementById("roadmap-complete-modal").hidden) closeRoadmapComplete(false);
+    var lightbox = document.getElementById("roadmap-image-lightbox");
+    if (lightbox.open) lightbox.close();
   }
   document.querySelectorAll(".view").forEach(function (v) { v.hidden = v.id !== "v-" + h; });
   var activeView = document.getElementById("v-" + h);

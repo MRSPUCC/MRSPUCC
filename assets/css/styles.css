@@ -611,13 +611,8 @@ body:has(#v-roadmap.course-open:not([hidden])) > #site-footer{display:none}
   display:grid;
   grid-template-columns:minmax(0,240px) minmax(0,1fr);
   align-items:center;
-  gap:1.15rem;
+  gap:1rem;
   margin-bottom:1rem;
-}
-.roadmap-component-intro img,
-#roadmap-module-content img{
-  cursor:zoom-in;
-  transition:transform .16s ease,border-color .16s ease;
 }
 .roadmap-component-intro img{
   width:100%;
@@ -627,11 +622,6 @@ body:has(#v-roadmap.course-open:not([hidden])) > #site-footer{display:none}
   border-radius:.6rem;
   background:var(--soft);
   object-fit:contain;
-}
-.roadmap-component-intro img:hover,
-#roadmap-module-content img:hover{
-  transform:scale(1.02);
-  border-color:var(--gold2);
 }
 .roadmap-component-intro h5{
   margin:0 0 .45rem;
@@ -653,9 +643,68 @@ body:has(#v-roadmap.course-open:not([hidden])) > #site-footer{display:none}
 .roadmap-pin-table tbody tr:last-child > *{border-bottom:0}
 @media (max-width:520px){
   .roadmap-component-intro{grid-template-columns:1fr}
-  .roadmap-component-intro img{max-width:220px}
+  .roadmap-component-intro .roadmap-image-zoom{margin-inline:0}
   .roadmap-pin-table th,.roadmap-pin-table td{padding:.4rem .35rem}
   .roadmap-pin-table th:first-child{width:27%}
+}
+
+#roadmap-module-content img{cursor:zoom-in}
+.roadmap-image-zoom{
+  display:block;
+  width:min(100%,240px);
+  margin-inline:auto;
+  padding:0;
+  border:0;
+  border-radius:.6rem;
+  background:transparent;
+  cursor:zoom-in;
+}
+#roadmap-module-content .roadmap-image-zoom > img{
+  width:100%;
+  height:190px;
+  object-fit:contain;
+}
+.roadmap-image-lightbox{
+  width:max-content;
+  max-width:min(94vw,72rem);
+  max-height:calc(100dvh - 2rem);
+  padding:0;
+  border:0;
+  border-radius:.9rem;
+  background:#fff;
+  color:var(--ink);
+  box-shadow:0 20px 56px rgb(17 17 17 / 42%);
+}
+.roadmap-image-lightbox::backdrop{background:rgb(17 17 17 / 78%)}
+.roadmap-image-lightbox-panel{padding:.6rem clamp(.7rem,2.5vw,1.25rem) 1rem}
+.roadmap-image-lightbox-close{
+  display:grid;
+  width:44px;
+  height:44px;
+  margin:0 0 .35rem auto;
+  padding:0;
+  place-items:center;
+  border:0;
+  border-radius:50%;
+  background:var(--soft);
+  color:var(--ink);
+  font:1.6rem/1 var(--body);
+  cursor:pointer;
+}
+.roadmap-image-lightbox-close:hover{background:#eee9dc}
+.roadmap-image-lightbox figure{min-width:min(64vw,14rem);margin:0}
+.roadmap-image-lightbox img{
+  display:block;
+  max-width:100%;
+  max-height:min(76vh,calc(100dvh - 8rem));
+  margin-inline:auto;
+  object-fit:contain;
+}
+.roadmap-image-lightbox figcaption{
+  margin:.6rem 0 0;
+  font:600 .92rem/1.4 var(--body);
+  text-align:center;
+  overflow-wrap:anywhere;
 }
 
 /* Lesson content utilities (scoped; replaces the Tailwind classes used in lesson markup) */
@@ -818,12 +867,3 @@ a.roadmap-resource:hover,button.roadmap-resource:hover{background:#fff7d9}
 .roadmap-modal-primary:hover{background:var(--gold2)}
 .roadmap-modal-secondary{border:1px solid var(--ink);background:transparent;color:var(--ink)}
 .roadmap-modal-secondary:hover{background:#f0eee7}
-
-/* Component Image Lightbox */
-.roadmap-lightbox{position:fixed;inset:0;z-index:1100;display:flex;align-items:center;justify-content:center;padding:1.5rem;background:rgb(17 17 17 / 82%);backdrop-filter:blur(5px)}
-.roadmap-lightbox[hidden]{display:none}
-.roadmap-lightbox-inner{position:relative;max-width:min(92vw,920px);max-height:90vh;background:#fff;border-radius:1.25rem;padding:1.25rem;box-shadow:0 24px 60px rgb(0 0 0 / 45%);display:flex;flex-direction:column;align-items:center;gap:.75rem}
-.roadmap-lightbox-inner img{max-width:100%;max-height:74vh;object-fit:contain;border-radius:.75rem;background:var(--soft)}
-.roadmap-lightbox-caption{margin:0;color:var(--ink);font:700 1rem var(--head);text-align:center}
-.roadmap-lightbox-close{position:absolute;top:.65rem;right:.65rem;width:2.3rem;height:2.3rem;border:0;border-radius:999px;background:#111;color:#fff;font-size:1.35rem;line-height:1;cursor:pointer;display:grid;place-items:center}
-.roadmap-lightbox-close:hover{background:var(--gold);color:#111}
