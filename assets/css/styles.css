@@ -528,3 +528,164 @@ html[data-season="christmas"] .band{
   animation:roadmap-course-item-enter 420ms cubic-bezier(.22,.78,.24,1) 140ms both;
 }
 @keyframes roadmap-course-item-enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+/* Lesson content utilities (scoped; replaces the Tailwind classes used in lesson markup) */
+.roadmap-lesson-content h4{margin:0;font-family:var(--head)}
+.roadmap-lesson-content :is([class*="space-y-"]) p{margin-bottom:0}
+.roadmap-lesson-content ul,.roadmap-lesson-content ol{margin:0}
+.roadmap-lesson-content table{border-collapse:collapse}
+.roadmap-lesson-content th{font-weight:700}
+.roadmap-lesson-content img{display:block;max-width:100%}
+.roadmap-lesson-content a{color:inherit}
+.roadmap-lesson-content summary{cursor:pointer}
+.roadmap-lesson-content code{font-family:Consolas,Monaco,'Courier New',monospace}
+.roadmap-lesson-content pre code{font-size:inherit}
+.roadmap-lesson-content .bg-cream{background-color:#FAF9F5}
+.roadmap-lesson-content .bg-gold{background-color:var(--gold)}
+.roadmap-lesson-content .bg-gold\/15{background-color:rgb(241 194 50 / 15%)}
+.roadmap-lesson-content .bg-ink{background-color:#141619}
+.roadmap-lesson-content .bg-stone-100{background-color:#f5f5f4}
+.roadmap-lesson-content .bg-white{background-color:#fff}
+.roadmap-lesson-content .border{border-width:1px;border-style:solid;border-color:#e7e5e4}
+.roadmap-lesson-content .border-b{border-bottom-width:1px;border-bottom-style:solid;border-color:#e7e5e4}
+.roadmap-lesson-content .border-gold\/40{border-color:rgb(241 194 50 / 40%)}
+.roadmap-lesson-content .border-stone-200{border-color:#e7e5e4}
+.roadmap-lesson-content .border-stone-200\/80{border-color:rgb(231 229 228 / 80%)}
+.roadmap-lesson-content .cursor-pointer{cursor:pointer}
+.roadmap-lesson-content .divide-y>:not([hidden])~:not([hidden]){border-top-width:1px;border-top-style:solid}
+.roadmap-lesson-content .divide-stone-200>:not([hidden])~:not([hidden]){border-color:#e7e5e4}
+.roadmap-lesson-content .flex{display:flex}
+.roadmap-lesson-content .grid{display:grid}
+.roadmap-lesson-content .font-bold{font-weight:700}
+.roadmap-lesson-content .font-extrabold{font-weight:800}
+.roadmap-lesson-content .font-semibold{font-weight:600}
+.roadmap-lesson-content .font-mono{font-family:Consolas,Monaco,'Courier New',monospace}
+.roadmap-lesson-content .gap-2{gap:.5rem}
+.roadmap-lesson-content .gap-2\.5{gap:.625rem}
+.roadmap-lesson-content .gap-3{gap:.75rem}
+.roadmap-lesson-content .gap-3\.5{gap:.875rem}
+.roadmap-lesson-content .gap-4{gap:1rem}
+.roadmap-lesson-content .grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}
+.roadmap-lesson-content .grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.roadmap-lesson-content .h-24{height:6rem}
+.roadmap-lesson-content .h-28{height:7rem}
+.roadmap-lesson-content .h-32{height:8rem}
+.roadmap-lesson-content .h-36{height:9rem}
+.roadmap-lesson-content .h-auto{height:auto}
+.roadmap-lesson-content .items-center{align-items:center}
+.roadmap-lesson-content .leading-relaxed{line-height:1.625}
+.roadmap-lesson-content .list-decimal{list-style-type:decimal}
+.roadmap-lesson-content .list-disc{list-style-type:disc}
+.roadmap-lesson-content .mb-3{margin-bottom:.75rem}
+.roadmap-lesson-content .mb-4{margin-bottom:1rem}
+.roadmap-lesson-content .mt-1{margin-top:.25rem}
+.roadmap-lesson-content .mt-1\.5{margin-top:.375rem}
+.roadmap-lesson-content .mt-3{margin-top:.75rem}
+.roadmap-lesson-content .mx-auto{margin-left:auto;margin-right:auto}
+.roadmap-lesson-content .object-contain{object-fit:contain}
+.roadmap-lesson-content .overflow-hidden{overflow:hidden}
+.roadmap-lesson-content .overflow-x-auto{overflow-x:auto}
+.roadmap-lesson-content .p-2{padding:.5rem}
+.roadmap-lesson-content .p-2\.5{padding:.625rem}
+.roadmap-lesson-content .p-3{padding:.75rem}
+.roadmap-lesson-content .p-3\.5{padding:.875rem}
+.roadmap-lesson-content .p-4{padding:1rem}
+.roadmap-lesson-content .p-5{padding:1.25rem}
+.roadmap-lesson-content .pl-5{padding-left:1.25rem}
+.roadmap-lesson-content .pt-1{padding-top:.25rem}
+.roadmap-lesson-content .px-1{padding-left:.25rem;padding-right:.25rem}
+.roadmap-lesson-content .px-1\.5{padding-left:.375rem;padding-right:.375rem}
+.roadmap-lesson-content .px-3{padding-left:.75rem;padding-right:.75rem}
+.roadmap-lesson-content .px-4{padding-left:1rem;padding-right:1rem}
+.roadmap-lesson-content .py-0\.5{padding-top:.125rem;padding-bottom:.125rem}
+.roadmap-lesson-content .py-2{padding-top:.5rem;padding-bottom:.5rem}
+.roadmap-lesson-content .py-2\.5{padding-top:.625rem;padding-bottom:.625rem}
+.roadmap-lesson-content .py-3{padding-top:.75rem;padding-bottom:.75rem}
+.roadmap-lesson-content .rounded{border-radius:.25rem}
+.roadmap-lesson-content .rounded-lg{border-radius:.5rem}
+.roadmap-lesson-content .rounded-xl{border-radius:.75rem}
+.roadmap-lesson-content .rounded-2xl{border-radius:1rem}
+.roadmap-lesson-content .space-y-1>:not([hidden])~:not([hidden]){margin-top:.25rem}
+.roadmap-lesson-content .space-y-1\.5>:not([hidden])~:not([hidden]){margin-top:.375rem}
+.roadmap-lesson-content .space-y-2>:not([hidden])~:not([hidden]){margin-top:.5rem}
+.roadmap-lesson-content .space-y-2\.5>:not([hidden])~:not([hidden]){margin-top:.625rem}
+.roadmap-lesson-content .space-y-3>:not([hidden])~:not([hidden]){margin-top:.75rem}
+.roadmap-lesson-content .space-y-4>:not([hidden])~:not([hidden]){margin-top:1rem}
+.roadmap-lesson-content .space-y-5>:not([hidden])~:not([hidden]){margin-top:1.25rem}
+.roadmap-lesson-content .text-\[11px\]{font-size:11px;line-height:1rem}
+.roadmap-lesson-content .text-xs{font-size:.75rem;line-height:1rem}
+.roadmap-lesson-content .text-sm{font-size:.875rem;line-height:1.25rem}
+.roadmap-lesson-content .text-base{font-size:1rem;line-height:1.5rem}
+.roadmap-lesson-content .text-center{text-align:center}
+.roadmap-lesson-content .text-left{text-align:left}
+.roadmap-lesson-content .text-gold{color:var(--gold)}
+.roadmap-lesson-content .text-ink{color:#141619}
+.roadmap-lesson-content .text-white{color:#fff}
+.roadmap-lesson-content .text-stone-100{color:#f5f5f4}
+.roadmap-lesson-content .text-stone-300{color:#d6d3d1}
+.roadmap-lesson-content .text-stone-500{color:#78716c}
+.roadmap-lesson-content .text-stone-600{color:#57534e}
+.roadmap-lesson-content .text-stone-700{color:#44403c}
+.roadmap-lesson-content .tracking-wider{letter-spacing:.05em}
+.roadmap-lesson-content .transition-colors{transition:color .15s,background-color .15s,border-color .15s}
+.roadmap-lesson-content .underline{text-decoration-line:underline}
+.roadmap-lesson-content .uppercase{text-transform:uppercase}
+.roadmap-lesson-content .w-full{width:100%}
+.roadmap-lesson-content .accent-amber-500{accent-color:#f59e0b}
+.roadmap-lesson-content .hover\:bg-gold\/15:hover{background-color:rgb(241 194 50 / 15%)}
+@media (min-width:640px){
+  .roadmap-lesson-content .sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .roadmap-lesson-content .sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .roadmap-lesson-content .sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .roadmap-lesson-content .sm\:p-5{padding:1.25rem}
+  .roadmap-lesson-content .sm\:text-sm{font-size:.875rem;line-height:1.25rem}
+}
+@media (min-width:768px){
+  .roadmap-lesson-content .md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .roadmap-lesson-content .md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+/* Quiz */
+.roadmap-quiz{display:grid;gap:.8rem;margin-top:1.2rem}
+.roadmap-quiz-item{padding:1rem;border:1px solid var(--line);border-radius:1rem;background:#fff}
+.roadmap-quiz-question{margin:0 0 .6rem;color:var(--ink);font-weight:700;font-size:.9rem}
+.roadmap-quiz-options{display:grid;gap:.4rem}
+.roadmap-quiz-option{width:100%;padding:.55rem .85rem;border:1px solid var(--line);border-radius:.75rem;background:var(--soft);color:var(--ink);font:500 .88rem var(--body);text-align:left;cursor:pointer;transition:border-color .15s,background-color .15s}
+.roadmap-quiz-option:hover{border-color:var(--gold2)}
+.roadmap-quiz-option.is-correct{border-color:#10b981;background:#ecfdf5;color:#064e3b;font-weight:700}
+.roadmap-quiz-option.is-wrong{border-color:#fb7185;background:#fff1f2;color:#881337;font-weight:700}
+.roadmap-quiz-feedback{margin:.6rem 0 0;font-size:.82rem;font-weight:700}
+.roadmap-quiz-feedback[hidden]{display:none}
+.roadmap-quiz-feedback.is-correct{color:#047857}
+.roadmap-quiz-feedback.is-wrong{color:#be123c}
+/* Resource links + creator */
+a.roadmap-resource,button.roadmap-resource{width:100%;color:inherit;font-family:inherit;text-align:left;text-decoration:none;cursor:pointer}
+a.roadmap-resource:hover,button.roadmap-resource:hover{background:#fff7d9}
+.roadmap-creator{color:var(--muted);font-size:.85rem;font-weight:600}
+.roadmap-creator:empty{display:none}
+/* Course complete + survey popup */
+.roadmap-modal{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgb(17 17 17 / 60%);backdrop-filter:blur(4px)}
+.roadmap-modal[hidden]{display:none}
+.roadmap-modal-card{position:relative;width:100%;max-width:28rem;max-height:calc(100dvh - 2rem);overflow:auto;padding:1.75rem;border-radius:1.5rem;background:var(--soft);box-shadow:0 24px 60px rgb(17 17 17 / 30%)}
+.roadmap-modal-step{display:grid;gap:.9rem}
+.roadmap-modal-step[hidden]{display:none}
+.roadmap-modal-step h2{margin:0;font-size:1.5rem}
+.roadmap-modal-step p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.55}
+.roadmap-modal-step>.roadmap-eyebrow{color:var(--green)}
+.roadmap-modal-icon{display:grid;width:3.5rem;height:3.5rem;place-items:center;border-radius:50%;background:rgb(241 194 50 / 28%);color:#745300;font-size:1.6rem;font-weight:800}
+.roadmap-modal-close{position:absolute;top:.8rem;right:.8rem;display:grid;width:2.2rem;height:2.2rem;place-items:center;border:0;border-radius:.6rem;background:transparent;color:var(--muted);font-size:1.4rem;line-height:1;cursor:pointer}
+.roadmap-modal-close:hover{background:#f0eee7;color:var(--ink)}
+.roadmap-modal-label{color:var(--ink)!important;font-weight:700;font-size:.84rem!important}
+.roadmap-rating{display:flex;gap:.45rem}
+.roadmap-rating button{flex:1;min-height:42px;border:1px solid var(--line);border-radius:.75rem;background:#fff;color:var(--ink);font:700 .85rem var(--head);cursor:pointer}
+.roadmap-rating button:hover{border-color:var(--gold2)}
+.roadmap-rating button[aria-pressed="true"]{border-color:var(--gold2);background:var(--gold)}
+.roadmap-modal-step textarea{width:100%;padding:.7rem;border:1px solid var(--line);border-radius:.75rem;background:#fff;color:var(--ink);font:400 .88rem var(--body);resize:vertical}
+.roadmap-modal-step textarea:focus{outline:2px solid var(--gold2);outline-offset:1px}
+.roadmap-modal-error{color:#be123c!important;font-weight:700}
+.roadmap-modal-error[hidden]{display:none}
+.roadmap-modal-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.6rem;padding-top:.3rem}
+.roadmap-modal-actions button{min-height:42px;padding:.55rem 1.1rem;border-radius:999px;font:700 .82rem var(--head);cursor:pointer}
+.roadmap-modal-primary{border:0;background:var(--gold);color:#111}
+.roadmap-modal-primary:hover{background:var(--gold2)}
+.roadmap-modal-secondary{border:1px solid var(--ink);background:transparent;color:var(--ink)}
+.roadmap-modal-secondary:hover{background:#f0eee7}
