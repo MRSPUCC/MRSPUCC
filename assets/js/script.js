@@ -704,7 +704,7 @@ function renderRoadmapOutline(course) {
           '" aria-pressed="',
           String(!!completed),
           '" aria-label="',
-          completed ? "Mark " + roadmapEscape(lesson.title) + " incomplete" : "Mark " + roadmapEscape(lesson.title) + " complete",
+          "Mark complete: " + roadmapEscape(lesson.title),
           '">',
           completed ? "✓" : "",
           "</button></div>"
@@ -745,14 +745,9 @@ function renderRoadmapCourseProgress(course) {
     moduleElement.querySelector(".roadmap-module-progress > span").style.width = modulePercent + "%";
     moduleElement.querySelectorAll("[data-complete-lesson]").forEach(function (button) {
       var lessonId = button.getAttribute("data-complete-lesson");
-      var lesson = module.lessons.find(function (item) { return item.id === lessonId; });
       var completed = roadmapProgress[lessonId] === true;
       button.classList.toggle("is-complete", completed);
       button.setAttribute("aria-pressed", String(completed));
-      button.setAttribute(
-        "aria-label",
-        completed ? "Mark " + lesson.title + " incomplete" : "Mark " + lesson.title + " complete"
-      );
       button.textContent = completed ? "✓" : "";
     });
   });
