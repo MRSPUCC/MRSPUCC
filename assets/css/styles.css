@@ -609,19 +609,29 @@ body:has(#v-roadmap.course-open:not([hidden])) > #site-footer{display:none}
 }
 .roadmap-component-intro{
   display:grid;
-  grid-template-columns:minmax(0,180px) minmax(0,1fr);
+  grid-template-columns:minmax(0,240px) minmax(0,1fr);
   align-items:center;
-  gap:1rem;
+  gap:1.15rem;
   margin-bottom:1rem;
+}
+.roadmap-component-intro img,
+#roadmap-module-content img{
+  cursor:zoom-in;
+  transition:transform .16s ease,border-color .16s ease;
 }
 .roadmap-component-intro img{
   width:100%;
-  height:145px;
+  height:190px;
   padding:.5rem;
   border:1px solid var(--line);
   border-radius:.6rem;
   background:var(--soft);
   object-fit:contain;
+}
+.roadmap-component-intro img:hover,
+#roadmap-module-content img:hover{
+  transform:scale(1.02);
+  border-color:var(--gold2);
 }
 .roadmap-component-intro h5{
   margin:0 0 .45rem;
@@ -808,3 +818,12 @@ a.roadmap-resource:hover,button.roadmap-resource:hover{background:#fff7d9}
 .roadmap-modal-primary:hover{background:var(--gold2)}
 .roadmap-modal-secondary{border:1px solid var(--ink);background:transparent;color:var(--ink)}
 .roadmap-modal-secondary:hover{background:#f0eee7}
+
+/* Component Image Lightbox */
+.roadmap-lightbox{position:fixed;inset:0;z-index:1100;display:flex;align-items:center;justify-content:center;padding:1.5rem;background:rgb(17 17 17 / 82%);backdrop-filter:blur(5px)}
+.roadmap-lightbox[hidden]{display:none}
+.roadmap-lightbox-inner{position:relative;max-width:min(92vw,920px);max-height:90vh;background:#fff;border-radius:1.25rem;padding:1.25rem;box-shadow:0 24px 60px rgb(0 0 0 / 45%);display:flex;flex-direction:column;align-items:center;gap:.75rem}
+.roadmap-lightbox-inner img{max-width:100%;max-height:74vh;object-fit:contain;border-radius:.75rem;background:var(--soft)}
+.roadmap-lightbox-caption{margin:0;color:var(--ink);font:700 1rem var(--head);text-align:center}
+.roadmap-lightbox-close{position:absolute;top:.65rem;right:.65rem;width:2.3rem;height:2.3rem;border:0;border-radius:999px;background:#111;color:#fff;font-size:1.35rem;line-height:1;cursor:pointer;display:grid;place-items:center}
+.roadmap-lightbox-close:hover{background:var(--gold);color:#111}
