@@ -74,7 +74,7 @@ var ROADMAP_COURSES = [
       {"label":"GeeksforGeeks: Hardware vs Software","type":"Article","url":"https://www.geeksforgeeks.org/computer-organization-architecture/difference-between-hardware-and-software/"},
       {"label":"Origin-IC: Electronics Safety for Beginners","type":"Safety","url":"https://www.origin-ic.com/blog/electronics-safety-for-beginners/47596#heading-6"},
       {"label":"Seeed Studio: How to Use a Breadboard","type":"Tutorial","url":"https://www.seeedstudio.com/blog/2020/01/06/how-to-use-a-breadboard-wiring-circuit-and-arduino-interfacing/"},
-      {"label":"Starter Kit Parts Inventory Checklist","type":"Checklist","jumpLessonId":"gs-4-2"},
+      {"label":"Starter Kit Parts Inventory Checklist","type":"Checklist","jumpLessonId":"gs-3-2"},
       {"label":"Wokwi Free Arduino Simulator (No Kit Needed)","type":"Web Tool","url":"https://wokwi.com/"}
     ],
     modules: [
@@ -240,11 +240,11 @@ var ROADMAP_COURSES = [
                     <div class="rounded-2xl bg-white border border-stone-200 p-4">
                       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
                         <div class="rounded-xl overflow-hidden border border-stone-200 bg-cream p-2 text-center">
-                          <img src="assets/components/breadboard.jpg" alt="Solderless Breadboard" class="w-full h-36 object-contain mx-auto rounded-lg" onerror="this.parentElement.style.display='none'">
+                          <img src="assets/components/breadboard.jpg" alt="Solderless Breadboard" class="w-full h-36 object-contain mx-auto rounded-lg" loading="lazy" decoding="async">
                           <p class="text-[11px] font-bold text-ink mt-1.5">Solderless Breadboard</p>
                         </div>
                         <div class="rounded-xl overflow-hidden border border-stone-200 bg-cream p-2 text-center">
-                          <img src="assets/components/jumper-wires.jpg" alt="Jumper Wires M-M M-F F-F" class="w-full h-36 object-contain mx-auto rounded-lg" onerror="this.parentElement.style.display='none'">
+                          <img src="assets/components/jumper-wires.jpg" alt="Jumper Wires M-M M-F F-F" class="w-full h-36 object-contain mx-auto rounded-lg" loading="lazy" decoding="async">
                           <p class="text-[11px] font-bold text-ink mt-1.5">Jumper Wires (M-M / M-F / F-F)</p>
                         </div>
                       </div>
@@ -322,15 +322,15 @@ var ROADMAP_COURSES = [
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       <div class="rounded-xl overflow-hidden border border-stone-200 bg-cream p-2.5 text-center">
-                        <img src="assets/components/arduino-uno.png" alt="Arduino Uno" class="w-full h-28 object-contain mx-auto" onerror="this.parentElement.style.display='none'">
+                        <img src="assets/components/arduino-uno.png" alt="Arduino Uno" class="w-full h-28 object-contain mx-auto" loading="lazy" decoding="async">
                         <p class="text-[11px] font-bold text-ink mt-1.5">Arduino Uno (MCU)</p>
                       </div>
                       <div class="rounded-xl overflow-hidden border border-stone-200 bg-cream p-2.5 text-center">
-                        <img src="assets/components/esp32.jpg" alt="ESP32 Board" class="w-full h-28 object-contain mx-auto" onerror="this.parentElement.style.display='none'">
+                        <img src="assets/components/esp32.jpg" alt="ESP32 Board" class="w-full h-28 object-contain mx-auto" loading="lazy" decoding="async">
                         <p class="text-[11px] font-bold text-ink mt-1.5">ESP32 Wi-Fi/BT (MCU)</p>
                       </div>
                       <div class="rounded-xl overflow-hidden border border-stone-200 bg-cream p-2.5 text-center">
-                        <img src="assets/components/raspberry-pi.jpg" alt="Raspberry Pi" class="w-full h-28 object-contain mx-auto" onerror="this.parentElement.style.display='none'">
+                        <img src="assets/components/raspberry-pi.jpg" alt="Raspberry Pi" class="w-full h-28 object-contain mx-auto" loading="lazy" decoding="async">
                         <p class="text-[11px] font-bold text-ink mt-1.5">Raspberry Pi (SBC)</p>
                       </div>
                     </div>
@@ -406,191 +406,144 @@ var ROADMAP_COURSES = [
         lessons: [
           {
             id: "gs-4-0",
-            code: "4.0",
-            title: "Output Parts: LEDs, 220Ω Resistors & Buzzers",
-            visualHtml: `
-                  <div class="space-y-4 text-stone-700 leading-relaxed">
-                    <p>Before wiring circuits in C++ or Python, it helps to recognize the most common parts in your MRSP-UCC kit by sight and know what each pin does.</p>
-
-                    <div class="rounded-2xl bg-white border border-stone-200 p-4">
-                      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
-                        <div class="rounded-xl border border-stone-200 bg-cream p-2 text-center">
-                          <img src="assets/components/led.png" alt="LED" class="w-full h-24 object-contain mx-auto" onerror="this.parentElement.style.display='none'">
-                          <p class="text-[11px] font-bold text-ink mt-1">LED</p>
-                        </div>
-                        <div class="rounded-xl border border-stone-200 bg-cream p-2 text-center">
-                          <img src="assets/components/resistor.jpg" alt="220 Ohm Resistor" class="w-full h-24 object-contain mx-auto" onerror="this.parentElement.style.display='none'">
-                          <p class="text-[11px] font-bold text-ink mt-1">220Ω Resistor</p>
-                        </div>
-                        <div class="rounded-xl border border-stone-200 bg-cream p-2 text-center">
-                          <img src="assets/components/buzzer.jpg" alt="Buzzer" class="w-full h-24 object-contain mx-auto" onerror="this.parentElement.style.display='none'">
-                          <p class="text-[11px] font-bold text-ink mt-1">Buzzer</p>
-                        </div>
-                        <div class="rounded-xl border border-stone-200 bg-cream p-2 text-center">
-                          <img src="assets/components/pushbutton.png" alt="Pushbutton" class="w-full h-24 object-contain mx-auto" onerror="this.parentElement.style.display='none'">
-                          <p class="text-[11px] font-bold text-ink mt-1">Pushbutton</p>
-                        </div>
-                      </div>
-                      <p class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-3">Visual Guide: LED, 220Ω Resistor &amp; Buzzer</p>
-                      <svg viewBox="0 0 640 140" class="w-full h-auto" role="img" aria-label="LED resistor and buzzer component diagram">
-                        <!-- LED -->
-                        <rect x="10" y="10" width="190" height="120" rx="12" fill="#FAF9F5" stroke="#E7E5E4"/>
-                        <text x="105" y="30" text-anchor="middle" fill="#141619" font-size="12" font-weight="800">LED (Light Output)</text>
-                        <path d="M90 62 C90 42, 120 42, 120 62 L120 72 L90 72 Z" fill="#EF4444"/>
-                        <line x1="97" y1="72" x2="97" y2="108" stroke="#141619" stroke-width="3"/>
-                        <line x1="113" y1="72" x2="113" y2="96" stroke="#78716C" stroke-width="3"/>
-                        <text x="72" y="106" fill="#DC2626" font-size="9" font-weight="700">+ Long</text>
-                        <text x="122" y="96" fill="#57534E" font-size="9" font-weight="700">- Short</text>
-                        <text x="105" y="122" text-anchor="middle" fill="#57534E" font-size="9">Long -> Pin | Short -> GND</text>
-
-                        <!-- Resistor -->
-                        <rect x="220" y="10" width="200" height="120" rx="12" fill="#FAF9F5" stroke="#E7E5E4"/>
-                        <text x="320" y="30" text-anchor="middle" fill="#141619" font-size="12" font-weight="800">220Ω Resistor</text>
-                        <line x1="250" y1="72" x2="390" y2="72" stroke="#78716C" stroke-width="3"/>
-                        <rect x="285" y="58" width="70" height="28" rx="8" fill="#E7D3B0" stroke="#B49A70"/>
-                        <rect x="296" y="58" width="7" height="28" fill="#DC2626"/>
-                        <rect x="311" y="58" width="7" height="28" fill="#DC2626"/>
-                        <rect x="326" y="58" width="7" height="28" fill="#78350F"/>
-                        <rect x="342" y="58" width="5" height="28" fill="#D97706"/>
-                        <text x="320" y="106" text-anchor="middle" fill="#57534E" font-size="9">No polarity (either way works)</text>
-                        <text x="320" y="120" text-anchor="middle" fill="#57534E" font-size="9">Protects LEDs from burning out</text>
-
-                        <!-- Buzzer -->
-                        <rect x="440" y="10" width="190" height="120" rx="12" fill="#141619"/>
-                        <text x="535" y="30" text-anchor="middle" fill="#F4C424" font-size="12" font-weight="800">Buzzer (Sound)</text>
-                        <circle cx="535" cy="70" r="24" fill="#27272A" stroke="#52525B" stroke-width="2"/>
-                        <circle cx="535" cy="70" r="6" fill="#141619"/>
-                        <text x="520" y="58" fill="#F4C424" font-size="11" font-weight="800">+</text>
-                        <text x="535" y="110" text-anchor="middle" fill="#E7E5E4" font-size="9">Active: 5V = Beep</text>
-                        <text x="535" y="122" text-anchor="middle" fill="#A8A29E" font-size="9">Passive: tone() plays notes</text>
-                      </svg>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
-                      <div class="rounded-xl bg-cream border border-stone-200 p-3.5">
-                        <p class="font-bold text-ink">Active vs. Passive Buzzer</p>
-                        <p class="text-stone-600 mt-1">An <strong>Active Buzzer</strong> beeps as soon as you send <code class="font-mono">HIGH</code> (5V). A <strong>Passive Buzzer</strong> needs Arduino's <code class="font-mono">tone(pin, freq)</code> command and can play melodies.</p>
-                      </div>
-                      <div class="rounded-xl bg-cream border border-stone-200 p-3.5">
-                        <p class="font-bold text-ink">Pushbutton (4-Leg Tactile Switch)</p>
-                        <p class="text-stone-600 mt-1">Connect two diagonal legs: one to an Arduino digital pin (<code class="font-mono">INPUT_PULLUP</code>) and the other to <code class="font-mono">GND</code>.</p>
-                      </div>
-                    </div>
-                  </div>
-                `
+            code: "3.0",
+            title: "Output Parts: LEDs, Resistors, Buzzers & Pushbuttons",
+            summary: "Use LEDs and buzzers to tell people what your robot is doing. A resistor protects the LED, and a pushbutton lets a person send a command to the robot. The connections below are examples for one component circuit at a time on an Arduino Uno R3.",
+            components: [
+              {
+                name: "LED (Light-Emitting Diode)",
+                photo: "led.png",
+                description: "An LED is a tiny light you can turn on from your code. A robot might light one to show it is ready. The LED lights only when current flows in the right direction.",
+                pins: [
+                  ["Anode (+), usually the long leg", "Lets current enter the LED.", "D8 through a 220 Ω resistor."],
+                  ["Cathode (−), usually the short leg", "Lets current leave the LED. The flat edge of the case usually marks this side.", "GND."]
+                ],
+                note: "Always put the 220 Ω resistor in the same single path as the LED. It limits current that could otherwise damage the LED or the Arduino output pin."
+              },
+              {
+                name: "220 Ω Resistor",
+                photo: "resistor.jpg",
+                description: "A resistor limits the amount of electrical current that can flow. Think of it as narrowing a hose to reduce the flow. A 220 Ω resistor is a common choice when lighting a small indicator LED from an Uno.",
+                pins: [
+                  ["Lead 1 (either end)", "One end of the current-limiting path.", "D8 in the LED circuit above."],
+                  ["Lead 2 (opposite end)", "Other end of the same path.", "The LED anode. The LED cathode then goes to Uno GND."]
+                ],
+                note: "The resistor works in either direction. Put its leads on different connected strips of the breadboard so current has to travel through the resistor."
+              },
+              {
+                name: "Active and Passive Buzzers",
+                photo: "buzzer.jpg",
+                description: "A buzzer lets your robot make a sound, like a warning beep. An active buzzer has a built-in sound circuit and beeps at a fixed pitch when powered. A passive buzzer needs a rapidly changing signal. Use Arduino’s tone() function with a suitable passive piezo buzzer to pick the pitch.",
+                pins: [
+                  ["Active +", "Receives steady power while the buzzer should sound.", "For a 5 V model, use a switched 5 V supply through a suitable transistor driver controlled by D8."],
+                  ["Active −", "Returns current to ground when switched on.", "The transistor’s switched side for a low-side driver. Tie driver ground to Uno GND."],
+                  ["Passive + / signal", "Receives the repeating signal that sets the pitch.", "D8 with tone() for a low-current piezo element that the GPIO can drive. Use a suitable driver for a higher-current part."],
+                  ["Passive − / return", "Ground reference in the direct-drive piezo example.", "GND for direct drive. For a driven buzzer, follow the driver wiring."]
+                ],
+                note: "Check the buzzer’s markings, voltage and current rating first. A board with three pins may have separate VCC, GND and signal pins. Follow the labels and specifications on your module."
+              },
+              {
+                name: "4-Leg Pushbutton",
+                photo: "pushbutton.png",
+                description: "A pushbutton is a switch that stays closed only while you hold it down. A robot could use one to start a program. The four legs form two pairs, and pressing the button joins the two pairs.",
+                pins: [
+                  ["A1 (one leg of pair A)", "Reads the switch state. INPUT_PULLUP keeps it HIGH while the switch is open.", "D2, configured as INPUT_PULLUP."],
+                  ["A2 (other leg of pair A)", "Always connected internally to A1.", "Leave free, or use this leg instead of A1."],
+                  ["B1 (one leg of pair B)", "Brings the input to LOW when the button is pressed.", "GND."],
+                  ["B2 (other leg of pair B)", "Always connected internally to B1.", "Leave free, or use this leg instead of B1."]
+                ],
+                note: "With power off, use a multimeter in continuity mode to find the two pairs. Put the button across the breadboard’s center gap and wire one leg from each pair. Wiring both leads to the same pair gives a constant LOW."
+              }
+            ]
           },
           {
             id: "gs-4-1",
-            code: "4.1",
+            code: "3.1",
             title: "Sensors: HC-SR04 Ultrasonic & IR Line Sensor",
-            visualHtml: `
-                  <div class="space-y-4 text-stone-700 leading-relaxed">
-                    <p>Sensors are your robot's eyes. Here are the two most common sensors you will use in MRSP-UCC workshops and competitions:</p>
-
-                    <div class="rounded-2xl bg-white border border-stone-200 p-4">
-                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
-                        <div class="rounded-xl border border-stone-200 bg-cream p-2.5 text-center">
-                          <img src="assets/components/hc-sr04.png" alt="HC-SR04 Ultrasonic Sensor" class="w-full h-32 object-contain mx-auto" onerror="this.parentElement.style.display='none'">
-                          <p class="text-[11px] font-bold text-ink mt-1">HC-SR04 Ultrasonic Sensor</p>
-                        </div>
-                        <div class="rounded-xl border border-stone-200 bg-cream p-2.5 text-center">
-                          <img src="assets/components/ir-sensor.jpg" alt="IR Line / Obstacle Sensor" class="w-full h-32 object-contain mx-auto" onerror="this.parentElement.style.display='none'">
-                          <p class="text-[11px] font-bold text-ink mt-1">IR Line / Obstacle Sensor</p>
-                        </div>
-                      </div>
-                      <p class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-3">Visual Guide: HC-SR04 &amp; IR Sensor Pinouts</p>
-                      <svg viewBox="0 0 640 155" class="w-full h-auto" role="img" aria-label="HC-SR04 ultrasonic and IR line sensor pinout diagrams">
-                        <!-- HC-SR04 -->
-                        <rect x="10" y="10" width="300" height="135" rx="12" fill="#FAF9F5" stroke="#E7E5E4"/>
-                        <text x="160" y="30" text-anchor="middle" fill="#141619" font-size="12" font-weight="800">HC-SR04 Ultrasonic Sensor</text>
-                        <rect x="65" y="42" width="190" height="64" rx="8" fill="#1D4ED8"/>
-                        <circle cx="110" cy="74" r="22" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="2"/>
-                        <circle cx="110" cy="74" r="14" fill="#374151"/>
-                        <circle cx="210" cy="74" r="22" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="2"/>
-                        <circle cx="210" cy="74" r="14" fill="#374151"/>
-                        <!-- 4 pins -->
-                        <g fill="#F4C424" font-size="9" font-weight="700" text-anchor="middle">
-                          <rect x="128" y="106" width="4" height="14" fill="#A8A29E"/><text x="130" y="132" fill="#141619">VCC</text>
-                          <rect x="148" y="106" width="4" height="14" fill="#A8A29E"/><text x="150" y="132" fill="#141619">TRIG</text>
-                          <rect x="168" y="106" width="4" height="14" fill="#A8A29E"/><text x="170" y="132" fill="#141619">ECHO</text>
-                          <rect x="188" y="106" width="4" height="14" fill="#A8A29E"/><text x="190" y="132" fill="#141619">GND</text>
-                        </g>
-
-                        <!-- IR Sensor -->
-                        <rect x="330" y="10" width="300" height="135" rx="12" fill="#141619"/>
-                        <text x="480" y="30" text-anchor="middle" fill="#F4C424" font-size="12" font-weight="800">IR Obstacle / Line Sensor</text>
-                        <rect x="395" y="45" width="170" height="52" rx="8" fill="#1E293B" stroke="#475569"/>
-                        <!-- IR LEDs -->
-                        <circle cx="412" cy="62" r="7" fill="#E5E7EB"/>
-                        <circle cx="412" cy="80" r="7" fill="#111827" stroke="#6B7280"/>
-                        <!-- Blue potentiometer -->
-                        <rect x="465" y="58" width="24" height="24" rx="4" fill="#2563EB"/>
-                        <circle cx="477" cy="70" r="7" fill="#93C5FD"/>
-                        <text x="477" y="114" text-anchor="middle" fill="#D6D3D1" font-size="9">Turn blue knob to adjust range</text>
-                        <text x="480" y="130" text-anchor="middle" fill="#F4C424" font-size="9" font-weight="700">Pins: VCC (5V) | GND | OUT (D0)</text>
-                      </svg>
-                    </div>
-
-                    <div class="overflow-x-auto rounded-2xl border border-stone-200">
-                      <table class="w-full text-left text-xs sm:text-sm">
-                        <thead class="bg-cream text-ink border-b border-stone-200">
-                          <tr><th class="px-4 py-2.5 font-bold">Sensor</th><th class="px-4 py-2.5 font-bold">Purpose</th><th class="px-4 py-2.5 font-bold">Key Pins</th></tr>
-                        </thead>
-                        <tbody class="divide-y divide-stone-200 bg-white">
-                          <tr><td class="px-4 py-2.5 font-semibold">HC-SR04 Ultrasonic</td><td class="px-4 py-2.5">Measures distance (2 cm – 400 cm) with sound waves.</td><td class="px-4 py-2.5 font-mono text-xs">VCC, TRIG, ECHO, GND</td></tr>
-                          <tr><td class="px-4 py-2.5 font-semibold">IR Line / Obstacle</td><td class="px-4 py-2.5">Detects black tape vs. white floor or nearby objects.</td><td class="px-4 py-2.5 font-mono text-xs">VCC, GND, OUT (DO)</td></tr>
-                        </tbody>
-                      </table>
-                    </div>
-                  </div>
-                `
+            summary: "Sensors let a robot react to its surroundings. The HC-SR04 measures distance. An infrared sensor detects reflected light, which can help find an obstacle or follow a line.",
+            components: [
+              {
+                name: "HC-SR04 Ultrasonic Sensor",
+                photo: "hc-sr04.png",
+                description: "The sensor sends out a sound too high for people to hear and listens for the echo. The Arduino measures the round-trip time to estimate how far away an object is, like an echo in a large room.",
+                pins: [
+                  ["VCC", "Powers the standard 5 V HC-SR04.", "5V."],
+                  ["TRIG", "Receives a short pulse to start a measurement.", "D9 as an output."],
+                  ["ECHO", "Sends back a pulse whose length represents the sound’s round-trip time.", "D10 as an input on the 5 V Uno."],
+                  ["GND", "Ground reference and power return.", "GND."]
+                ],
+                note: "Start with a flat, hard target facing the sensor, at least 2 cm away. Cloth can absorb sound and an angled surface can bounce it away, so allow for a missing echo."
+              },
+              {
+                name: "IR Line / Obstacle Sensor",
+                photo: "ir-sensor.jpg",
+                description: "The sensor shines invisible infrared light and looks for the light that bounces back. A downward-facing line sensor can tell dark tape from a lighter floor. A forward-facing obstacle module can react when a nearby object reflects enough light.",
+                pins: [
+                  ["VCC", "Powers the sensor.", "5V if your module is rated for 5 V."],
+                  ["GND", "Ground reference and power return.", "GND."],
+                  ["OUT / DO", "Switches HIGH or LOW when reflected light crosses the set level.", "D2 as an input. Test which state means detection on your board."],
+                  ["AO (if present)", "Sends an analog signal that changes with the amount of reflected light.", "A0 if you want to measure the strength with analogRead()."]
+                ],
+                note: "Set the sensor at its actual working height or distance. Test it on the target and the background, then turn the blue potentiometer a little at a time until the indicator or digital reading consistently switches between them."
+              }
+            ]
           },
           {
             id: "gs-4-2",
-            code: "4.2",
+            code: "3.2",
             title: "Displays & Actuators: I2C LCD, Servos & L298N",
-            visualHtml: `
-                  <div class="space-y-4 text-stone-700 leading-relaxed">
-                    <p>Finally, here are the parts that show information or make your robot physically move:</p>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
-                      <div class="rounded-xl border border-stone-200 bg-cream p-2.5 text-center">
-                        <img src="assets/components/i2c-lcd.jpg" alt="16x2 I2C LCD" class="w-full h-28 object-contain mx-auto" onerror="this.parentElement.style.display='none'">
-                        <p class="text-[11px] font-bold text-ink mt-1">16x2 I2C LCD</p>
-                      </div>
-                      <div class="rounded-xl border border-stone-200 bg-cream p-2.5 text-center">
-                        <img src="assets/components/servo-motor.jpg" alt="Servo Motor" class="w-full h-28 object-contain mx-auto" onerror="this.parentElement.style.display='none'">
-                        <p class="text-[11px] font-bold text-ink mt-1">Servo Motor</p>
-                      </div>
-                      <div class="rounded-xl border border-stone-200 bg-cream p-2.5 text-center">
-                        <img src="assets/components/l298n.jpg" alt="L298N Motor Driver" class="w-full h-28 object-contain mx-auto" onerror="this.parentElement.style.display='none'">
-                        <p class="text-[11px] font-bold text-ink mt-1">L298N Motor Driver</p>
-                      </div>
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs sm:text-sm">
-                      <div class="rounded-2xl bg-cream border border-stone-200 p-4 space-y-1.5">
-                        <h4 class="font-extrabold text-ink">16x2 I2C LCD Display</h4>
-                        <p class="text-xs text-stone-600">A blue/green screen that prints 2 rows of 16 characters. The black <strong>I2C backpack</strong> on the back reduces 16 wires down to just 4:</p>
-                        <p class="font-mono text-[11px] bg-white p-2 rounded-lg border border-stone-200">GND -> GND | VCC -> 5V<br>SDA -> A4  | SCL -> A5</p>
-                      </div>
-
-                      <div class="rounded-2xl bg-cream border border-stone-200 p-4 space-y-1.5">
-                        <h4 class="font-extrabold text-ink">Servo Motor (SG90 / MG996R)</h4>
-                        <p class="text-xs text-stone-600">Rotates to an exact angle (0° to 180°) for grippers or steering. Uses a 3-wire flat plug:</p>
-                        <p class="font-mono text-[11px] bg-white p-2 rounded-lg border border-stone-200">Brown/Black -> GND<br>Red -> 5V | Orange -> Pin</p>
-                      </div>
-
-                      <div class="rounded-2xl bg-ink text-white p-4 space-y-1.5">
-                        <h4 class="font-extrabold text-gold">L298N Motor Driver</h4>
-                        <p class="text-xs text-stone-300"><strong>Never plug a DC motor directly into an Arduino pin!</strong> Motors pull too much current and will damage the board. The red L298N module takes battery power and safely drives 2 DC motors.</p>
-                      </div>
-                    </div>
-                  </div>
-                `
+            summary: "A display shows what the robot knows. A servo moves a part to a set position, and a motor driver lets the Arduino control motors using a separate power source.",
+            components: [
+              {
+                name: "16×2 I2C LCD",
+                photo: "i2c-lcd.jpg",
+                description: "This small screen shows two lines of up to 16 characters each. Use it for a distance reading or a message like Ready. The I2C adapter on the back lets the Arduino talk to the display using just two communication wires.",
+                pins: [
+                  ["GND", "Power return and shared ground.", "GND."],
+                  ["VCC", "Powers a typical 5 V LCD and its adapter.", "5V on a 5 V module."],
+                  ["SDA", "Carries the text and other data.", "A4 or the Uno R3 pin labeled SDA."],
+                  ["SCL", "Carries the timing signal for the data.", "A5 or the Uno R3 pin labeled SCL."]
+                ],
+                note: "If the backlight turns on but no text appears, adjust the contrast screw slowly. If the screen is still blank, use an I2C scanner sketch to check the address and match it in your code."
+              },
+              {
+                name: "Servo Motor (SG90 / MG996R)",
+                photo: "servo-motor.jpg",
+                description: "A standard positional servo turns its arm to a position you request and tries to hold it there. Use one to open a gripper or point a sensor. The SG90 is a small servo, while the MG996R is larger and typically needs more current.",
+                pins: [
+                  ["Signal (often orange, yellow or white)", "Receives the control pulses that tell it where to turn.", "D9 in a sketch using the Arduino Servo library."],
+                  ["Power + (usually red)", "Supplies current to the motor inside the servo.", "Use the positive terminal of a regulated external supply sized for the servo’s voltage and current."],
+                  ["Ground (usually brown or black)", "Returns motor current and provides the reference for control pulses.", "Connect to the external supply negative and Uno GND."]
+                ],
+                note: "Check your servo’s wire order and voltage rating. A moving or stalled servo can draw enough current to reset an Uno, especially with the MG996R. Use the separate supply and keep the grounds connected."
+              },
+              {
+                name: "L298N Motor Driver",
+                photo: "l298n.jpg",
+                description: "This board lets a small Arduino signal control the much larger current a DC motor needs. It can run two motors independently, reverse each motor and adjust speed. A two-wheel robot can use it to drive and steer.",
+                pins: [
+                  ["VS / +12V", "Motor power input. The label is not a required supply voltage.", "External motor supply positive. Size it for both the module and motors."],
+                  ["GND", "Shared ground for the driver, motor supply and control signals.", "External supply negative and Uno GND."],
+                  ["+5V", "Logic power terminal. On common modules it is an output with 5V-EN fitted and an input with it removed.", "Leave disconnected from the Uno when it is an output. With the jumper removed, supply regulated 5 V per the module documentation and share ground."],
+                  ["5V-EN jumper", "Selects whether the board’s onboard 5 V regulator is used.", "No Uno wire. Set the jumper according to your module’s supply limits."],
+                  ["ENA", "Enables motor A. PWM pulses let the code vary its speed.", "D5 for speed control. Remove the ENA jumper before wiring D5."],
+                  ["IN1", "First direction signal for motor A.", "D7 as an output."],
+                  ["IN2", "Second direction signal for motor A.", "D8 as an output."],
+                  ["OUT1", "First power terminal for motor A.", "One lead of motor A."],
+                  ["OUT2", "Second power terminal for motor A.", "The other lead of motor A."],
+                  ["ENB", "Enables motor B and accepts PWM for speed control.", "D6 for speed control. Remove the ENB jumper before wiring D6."],
+                  ["IN3", "First direction signal for motor B.", "D11 as an output."],
+                  ["IN4", "Second direction signal for motor B.", "D12 as an output."],
+                  ["OUT3", "First power terminal for motor B.", "One lead of motor B."],
+                  ["OUT4", "Second power terminal for motor B.", "The other lead of motor B."]
+                ],
+                note: "Keep both motor leads on the driver outputs. Starting or stalled motors draw far more current than an Uno pin can supply and can damage the board. Check each motor’s stall current against the driver’s limits before connecting power."
+              }
+            ]
           },
           {
             id: "gs-4-3",
-            code: "4.3",
+            code: "3.3",
             title: "Quick Check: Component & Pinout Quiz",
             summary: "Test whether you can match each common robotics component to its job and pins:",
             quiz: [
@@ -622,7 +575,7 @@ var ROADMAP_COURSES = [
                   "Brown / Black"
                 ],
                 "answerIndex": 2,
-                "feedback": "Correct! Brown/Black is GND, Red is 5V, and Orange/Yellow is the control signal."
+                "feedback": "Correct! Brown or black usually marks ground. Red is power, and orange or yellow usually carries the control signal."
               }
             ]
           }
@@ -634,7 +587,7 @@ var ROADMAP_COURSES = [
         lessons: [
           {
             id: "gs-3-0",
-            code: "3.0",
+            code: "4.0",
             title: "Software, Drivers & COM Ports Explained",
             visualHtml: `
                   <div class="space-y-4 text-stone-700 leading-relaxed">
@@ -663,7 +616,7 @@ var ROADMAP_COURSES = [
           },
           {
             id: "gs-3-1",
-            code: "3.1",
+            code: "4.1",
             title: "Skills You Will Gain in MRSP-UCC",
             visualHtml: `
                   <div class="space-y-4 text-stone-700 leading-relaxed">
@@ -700,7 +653,7 @@ var ROADMAP_COURSES = [
           },
           {
             id: "gs-3-2",
-            code: "3.2",
+            code: "4.2",
             title: "Activity: Your First LED Circuit & Kit Checkoff",
             visualHtml: `
                   <div class="space-y-5 text-stone-700 leading-relaxed">
@@ -747,7 +700,7 @@ void loop() {
           },
           {
             id: "gs-3-3",
-            code: "3.3",
+            code: "4.3",
             title: "Further Readings & References",
             visualHtml: `
                   <div class="space-y-4 text-stone-700 leading-relaxed">
@@ -1525,7 +1478,7 @@ var roadmapSelectedLevel = "all";
 var roadmapActiveCourseId = null;
 var roadmapActiveLessonId = null;
 var roadmapExpandedModules = {};
-var roadmapLessonAnimation = null;
+var roadmapActiveModuleId = null;
 
 function roadmapEscape(value) {
   return String(value).replace(/[&<>"']/g, function (character) {
@@ -1681,11 +1634,12 @@ function openRoadmapCourse(courseId) {
   var course = ROADMAP_COURSES.find(function (item) { return item.id === courseId; });
   if (!course) return;
 
-  var lessons = roadmapLessons(course);
+  var firstModule = course.modules[0];
   roadmapActiveCourseId = course.id;
-  roadmapActiveLessonId = lessons.length ? lessons[0].id : null;
+  roadmapActiveModuleId = firstModule ? firstModule.id : null;
+  roadmapActiveLessonId = firstModule && firstModule.lessons.length ? firstModule.lessons[0].id : null;
   roadmapExpandedModules = {};
-  if (course.modules.length) roadmapExpandedModules[course.modules[0].id] = true;
+  if (firstModule) roadmapExpandedModules[firstModule.id] = true;
 
   document.getElementById("roadmap-catalog-view").hidden = true;
   document.getElementById("v-roadmap").classList.add("course-open");
@@ -1693,8 +1647,8 @@ function openRoadmapCourse(courseId) {
   courseView.hidden = false;
   document.getElementById("roadmap-outline-search").value = "";
   setRoadmapTab("outline");
-  renderRoadmapCourse();
   setRoadmapSidebarExpanded(!roadmapCompactLayout.matches);
+  renderRoadmapCourse();
   startRoadmapCourseEntrance(courseView);
   window.scrollTo(0, 0);
   document.getElementById("roadmap-course-title").focus();
@@ -1705,7 +1659,7 @@ function startRoadmapCourseEntrance(courseView) {
   courseView.classList.remove("is-entering");
 
   var candidates = Array.prototype.slice.call(
-    courseView.querySelectorAll(".roadmap-module, .roadmap-lesson-row, .roadmap-lesson")
+    courseView.querySelectorAll(".roadmap-module, .roadmap-lesson-row, .roadmap-reading-inner")
   );
   var targets = candidates.filter(function (element) {
     return element.getClientRects().length > 0;
@@ -1752,24 +1706,25 @@ function startRoadmapCourseEntrance(courseView) {
 }
 
 function setRoadmapSidebarExpanded(expanded) {
-  var button = document.getElementById("roadmap-mobile-sidebar-toggle");
-  var content = document.getElementById("roadmap-sidebar-content");
-  var outlineButton = document.getElementById("roadmap-mobile-outline-open");
+  var button = document.getElementById("roadmap-sidebar-toggle");
+  var sidebar = document.getElementById("roadmap-sidebar");
   button.setAttribute("aria-expanded", String(expanded));
-  content.hidden = roadmapCompactLayout.matches && !expanded;
-  outlineButton.setAttribute("aria-expanded", String(expanded));
-  outlineButton.hidden = expanded;
+  document.getElementById("roadmap-sidebar-toggle-label").textContent =
+    expanded ? "Hide outline" : "Show outline";
+  if (!expanded && sidebar.contains(document.activeElement)) button.focus({ preventScroll: true });
+  sidebar.hidden = !expanded;
+  sidebar.parentElement.classList.toggle("is-sidebar-collapsed", !expanded);
+  document.getElementById("roadmap-reading-pane").inert = expanded && roadmapCompactLayout.matches;
 }
 
 function syncRoadmapSidebarLayout() {
-  if (roadmapActiveCourseId) {
-    setRoadmapSidebarExpanded(!roadmapCompactLayout.matches);
-  }
+  if (roadmapActiveCourseId) setRoadmapSidebarExpanded(!roadmapCompactLayout.matches);
 }
 
 function closeRoadmapCourse() {
   if (roadmapCourseEntryCleanup) roadmapCourseEntryCleanup();
   roadmapActiveCourseId = null;
+  roadmapActiveModuleId = null;
   roadmapActiveLessonId = null;
   document.getElementById("v-roadmap").classList.remove("course-open");
   document.getElementById("roadmap-course-view").hidden = true;
@@ -1811,8 +1766,8 @@ function renderRoadmapCourse() {
     return '<div class="roadmap-resource"><span>' + label +
       '</span><span class="roadmap-resource-type">' + type + "</span></div>";
   }).join("");
+  renderRoadmapModule(course);
   renderRoadmapOutline(course);
-  renderRoadmapLesson(course, false);
 }
 
 function renderRoadmapOutline(course) {
@@ -1876,12 +1831,11 @@ function renderRoadmapCourseProgress(course) {
   document.getElementById("roadmap-course-progress-label").textContent =
     stats.percent + "% (" + stats.completed + "/" + stats.total + ")";
   document.getElementById("roadmap-course-progress-bar").style.width = stats.percent + "%";
-  var activeCompleteButton = document.getElementById("roadmap-complete-button");
-  if (roadmapActiveLessonId) {
-    var activeLessonCompleted = roadmapProgress[roadmapActiveLessonId] === true;
-    activeCompleteButton.textContent = "Mark complete";
-    activeCompleteButton.setAttribute("aria-pressed", String(activeLessonCompleted));
-  }
+  document.querySelectorAll("#roadmap-module-content [data-complete-lesson]").forEach(function (button) {
+    var completed = roadmapProgress[button.getAttribute("data-complete-lesson")] === true;
+    button.textContent = completed ? "✓ Mark Complete" : "Mark Complete";
+    button.setAttribute("aria-pressed", String(completed));
+  });
 
   course.modules.forEach(function (module) {
     var moduleElement = Array.prototype.find.call(
@@ -1908,45 +1862,26 @@ function renderRoadmapCourseProgress(course) {
   });
 }
 
-function renderRoadmapLesson(course, animate) {
-  var lessons = roadmapLessons(course);
-  var activeIndex = lessons.findIndex(function (lesson) {
-    return lesson.id === roadmapActiveLessonId;
-  });
-  if (activeIndex < 0 && lessons.length) {
-    activeIndex = 0;
-    roadmapActiveLessonId = lessons[0].id;
-  }
+function renderRoadmapComponent(component) {
+  var name = roadmapEscape(component.name);
+  var rows = component.pins.map(function (pin) {
+    return '<tr><th scope="row">' + roadmapEscape(pin[0]) + '</th><td>' +
+      roadmapEscape(pin[1]) + '</td><td>' + roadmapEscape(pin[2]) + '</td></tr>';
+  }).join("");
+  return '<section class="roadmap-component">' +
+    '<div class="roadmap-component-intro"><img src="assets/components/' + roadmapEscape(component.photo) +
+    '" alt="' + name + '" loading="lazy" decoding="async"><div><h5>' + name +
+    '</h5><p>' + roadmapEscape(component.description) + '</p></div></div>' +
+    '<div class="roadmap-pin-table"><table><caption class="sr-only">' + name + ' Arduino Uno wiring</caption>' +
+    '<thead><tr><th scope="col">Pin</th><th scope="col">Function</th><th scope="col">Arduino Uno connection</th></tr></thead>' +
+    '<tbody>' + rows + '</tbody></table></div>' +
+    '<aside class="roadmap-tip"><strong>Watch out</strong><p>' + roadmapEscape(component.note) + '</p></aside></section>';
+}
 
-  var lesson = lessons[activeIndex];
-  var lessonTitle = document.getElementById("roadmap-lesson-title");
-  var lessonCode = document.getElementById("roadmap-lesson-code");
-  var completeButton = document.getElementById("roadmap-complete-button");
-  var previousButton = document.getElementById("roadmap-previous-button");
-  var nextButton = document.getElementById("roadmap-next-button");
-  if (!lesson) {
-    document.getElementById("roadmap-lesson-module").textContent = "";
-    lessonCode.textContent = "";
-    lessonTitle.textContent = "No lessons are available yet.";
-    document.getElementById("roadmap-lesson-content").textContent = "";
-    completeButton.hidden = true;
-    previousButton.disabled = true;
-    nextButton.disabled = true;
-    return;
-  }
-
-  completeButton.hidden = false;
-  document.getElementById("roadmap-lesson-module").textContent = lesson.moduleTitle;
-  lessonCode.textContent = "Lesson " + lesson.code;
-  lessonTitle.textContent = lesson.title;
-  completeButton.textContent = "Mark complete";
-  completeButton.setAttribute("aria-pressed", String(roadmapProgress[lesson.id] === true));
-  previousButton.disabled = activeIndex <= 0;
-  nextButton.disabled = false;
-  nextButton.textContent = activeIndex >= lessons.length - 1 ? "Complete course ✓" : "Next lesson →";
-
+function renderRoadmapLesson(lesson) {
   var lessonContent = lesson.summary ? "<p>" + roadmapEscape(lesson.summary) + "</p>" : "";
   if (lesson.visualHtml) lessonContent += lesson.visualHtml;
+  if (lesson.components) lessonContent += lesson.components.map(renderRoadmapComponent).join("");
   if (lesson.quiz && lesson.quiz.length) {
     lessonContent += '<div class="roadmap-quiz">' + lesson.quiz.map(function (item, questionIndex) {
       return '<div class="roadmap-quiz-item"><p class="roadmap-quiz-question">' + roadmapEscape(item.q) +
@@ -1964,46 +1899,64 @@ function renderRoadmapLesson(course, animate) {
   if (lesson.codeSnippet) {
     lessonContent += "<pre><code>" + roadmapEscape(lesson.codeSnippet) + "</code></pre>";
   }
-  document.getElementById("roadmap-lesson-content").innerHTML = lessonContent;
-
-  if (roadmapLessonAnimation) {
-    roadmapLessonAnimation.cancel();
-    roadmapLessonAnimation = null;
-  }
-  if (animate && !reduceMotion.matches) {
-    roadmapLessonAnimation = document.querySelector(".roadmap-lesson").animate(
-      [{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "translateY(0)" }],
-      { duration: 200, easing: "cubic-bezier(.22,.78,.24,1)" }
-    );
-    roadmapLessonAnimation.onfinish = function () {
-      roadmapLessonAnimation = null;
-    };
-  }
+  var id = roadmapEscape(lesson.id);
+  var title = roadmapEscape(lesson.title);
+  return '<article class="roadmap-lesson" id="roadmap-lesson-' + id +
+    '" data-roadmap-lesson="' + id + '" aria-labelledby="roadmap-title-' + id + '">' +
+    '<header class="roadmap-lesson-heading"><div class="roadmap-lesson-title-block">' +
+    '<p class="roadmap-lesson-code-label">Lesson ' + roadmapEscape(lesson.code) + '</p>' +
+    '<h4 id="roadmap-title-' + id + '" tabindex="-1">' + title + '</h4></div>' +
+    '<button class="roadmap-complete" type="button" data-complete-lesson="' + id +
+    '" aria-label="Mark complete: ' + title + '">Mark Complete</button></header>' +
+    '<div class="roadmap-lesson-content">' + lessonContent + '</div></article>';
 }
 
-function selectRoadmapLesson(lessonId, animate, selectedFromOutline) {
+function renderRoadmapModule(course) {
+  var activeIndex = course.modules.findIndex(function (module) {
+    return module.id === roadmapActiveModuleId;
+  });
+  var module = course.modules[activeIndex];
+  var finalModule = !!module && activeIndex === course.modules.length - 1;
+  var nextButton = document.getElementById("roadmap-next-button");
+  document.getElementById("roadmap-module-title").textContent =
+    module ? module.title : "No modules are available yet.";
+  document.getElementById("roadmap-module-content").innerHTML = module && module.lessons.length
+    ? module.lessons.map(renderRoadmapLesson).join("")
+    : "<p>No lessons are available yet.</p>";
+  document.getElementById("roadmap-previous-button").disabled = activeIndex <= 0;
+  nextButton.disabled = !module;
+  nextButton.classList.toggle("is-course-complete", finalModule);
+  nextButton.textContent = finalModule ? "Complete Course" : "Next Module →";
+  document.getElementById("roadmap-reading-pane").scrollTop = 0;
+}
+
+function selectRoadmapLesson(lessonId, course, module) {
+  var moduleChanged = roadmapActiveModuleId !== module.id;
+  roadmapActiveLessonId = lessonId;
+  roadmapActiveModuleId = module.id;
+  roadmapExpandedModules[module.id] = true;
+  if (moduleChanged) renderRoadmapModule(course);
+  renderRoadmapOutline(course);
+}
+
+function jumpRoadmapLesson(lessonId) {
   var course = ROADMAP_COURSES.find(function (item) { return item.id === roadmapActiveCourseId; });
   if (!course) return;
-  var lessonExists = roadmapLessons(course).some(function (lesson) { return lesson.id === lessonId; });
-  if (!lessonExists) return;
-
-  roadmapActiveLessonId = lessonId;
-  document.querySelectorAll("#roadmap-modules [data-select-lesson]").forEach(function (button) {
-    var selected = button.getAttribute("data-select-lesson") === lessonId;
-    button.setAttribute("aria-current", String(selected));
-    button.closest(".roadmap-lesson-row").classList.toggle("is-active", selected);
+  var module = course.modules.find(function (item) {
+    return item.lessons.some(function (lesson) { return lesson.id === lessonId; });
   });
-  renderRoadmapLesson(course, animate);
+  if (!module) return;
+  if (roadmapCourseEntryCleanup) roadmapCourseEntryCleanup();
+  if (roadmapCompactLayout.matches) setRoadmapSidebarExpanded(false);
+  selectRoadmapLesson(lessonId, course, module);
 
-  if (selectedFromOutline && roadmapCompactLayout.matches) {
-    setRoadmapSidebarExpanded(false);
-    var lessonPanel = document.querySelector(".roadmap-lesson");
-    document.getElementById("roadmap-lesson-title").focus({ preventScroll: true });
-    lessonPanel.scrollIntoView({
-      behavior: reduceMotion.matches ? "auto" : "smooth",
-      block: "start"
-    });
-  }
+  var pane = document.getElementById("roadmap-reading-pane");
+  var lesson = document.getElementById("roadmap-lesson-" + lessonId);
+  document.getElementById("roadmap-title-" + lessonId).focus({ preventScroll: true });
+  pane.scrollTo({
+    top: pane.scrollTop + lesson.getBoundingClientRect().top - pane.getBoundingClientRect().top,
+    behavior: reduceMotion.matches ? "auto" : "smooth"
+  });
 }
 
 function toggleRoadmapLesson(lessonId) {
@@ -2015,49 +1968,30 @@ function toggleRoadmapLesson(lessonId) {
   renderRoadmapCatalog();
 }
 
-function moveRoadmapLesson(offset) {
-  if (!roadmapActiveCourseId) return;
-  var course = ROADMAP_COURSES.find(function (item) {
-    return item.id === roadmapActiveCourseId;
-  });
-  var lessons = roadmapLessons(course);
-  var activeIndex = lessons.findIndex(function (lesson) {
-    return lesson.id === roadmapActiveLessonId;
-  });
-  var nextLesson = lessons[activeIndex + offset];
-  if (!nextLesson) {
-    if (offset > 0) openRoadmapComplete(course);
-    return;
-  }
-
-  roadmapExpandedModules[nextLesson.moduleId] = true;
-  var moduleElement = Array.prototype.find.call(
-    document.querySelectorAll("#roadmap-modules .roadmap-module"),
-    function (element) { return element.getAttribute("data-roadmap-module") === nextLesson.moduleId; }
-  );
-  if (moduleElement) {
-    moduleElement.querySelector("[data-toggle-module]").setAttribute("aria-expanded", "true");
-    moduleElement.querySelector(".roadmap-module-lessons").hidden = false;
-  }
-  selectRoadmapLesson(nextLesson.id, true, false);
-  document.getElementById("roadmap-lesson-title").focus();
-}
-
-function openRoadmapLessonById(lessonId) {
+function moveRoadmapModule(offset) {
   var course = ROADMAP_COURSES.find(function (item) { return item.id === roadmapActiveCourseId; });
   if (!course) return;
-  var target = roadmapLessons(course).find(function (lesson) { return lesson.id === lessonId; });
-  if (!target) return;
-  roadmapExpandedModules[target.moduleId] = true;
-  setRoadmapTab("outline");
-  renderRoadmapOutline(course);
-  selectRoadmapLesson(lessonId, true, true);
+  var activeIndex = course.modules.findIndex(function (module) {
+    return module.id === roadmapActiveModuleId;
+  });
+  if (activeIndex < 0) return;
+  var nextModule = course.modules[activeIndex + offset];
+  if (nextModule) {
+    var firstLesson = nextModule.lessons[0];
+    if (roadmapCourseEntryCleanup) roadmapCourseEntryCleanup();
+    selectRoadmapLesson(firstLesson ? firstLesson.id : null, course, nextModule);
+    document.getElementById("roadmap-module-title").focus({ preventScroll: true });
+  } else if (offset > 0) {
+    openRoadmapComplete(course);
+  }
 }
 
 function handleRoadmapQuizClick(button) {
   var course = ROADMAP_COURSES.find(function (item) { return item.id === roadmapActiveCourseId; });
   if (!course) return;
-  var lesson = roadmapLessons(course).find(function (item) { return item.id === roadmapActiveLessonId; });
+  var lessonId = button.closest("[data-roadmap-lesson]").getAttribute("data-roadmap-lesson");
+  var module = course.modules.find(function (item) { return item.id === roadmapActiveModuleId; });
+  var lesson = module && module.lessons.find(function (item) { return item.id === lessonId; });
   if (!lesson || !lesson.quiz) return;
   var questionIndex = Number(button.getAttribute("data-quiz-question"));
   var optionIndex = Number(button.getAttribute("data-quiz-option"));
@@ -2084,8 +2018,9 @@ function showRoadmapModalStep(step) {
   ["summary", "survey", "done"].forEach(function (name) {
     document.getElementById("roadmap-complete-" + name).hidden = name !== step;
   });
-  var focusTarget = document.querySelector("#roadmap-complete-" + step + " button, #roadmap-complete-" + step + " textarea");
-  if (focusTarget) focusTarget.focus();
+  var heading = document.querySelector("#roadmap-complete-" + step + " h2");
+  heading.closest('[role="dialog"]').setAttribute("aria-labelledby", heading.id);
+  heading.focus();
 }
 
 function resetRoadmapSurvey() {
@@ -2108,7 +2043,7 @@ function openRoadmapComplete(course) {
   var modal = document.getElementById("roadmap-complete-modal");
   modal.hidden = false;
   document.body.style.overflow = "hidden";
-  showRoadmapModalStep("summary");
+  showRoadmapModalStep("survey");
 }
 
 function closeRoadmapComplete(backToCatalog) {
@@ -2165,7 +2100,7 @@ function initializeRoadmapComplete() {
       if (!focusable.length) return;
       var first = focusable[0];
       var last = focusable[focusable.length - 1];
-      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      if (event.shiftKey && (document.activeElement === first || !focusable.includes(document.activeElement))) { event.preventDefault(); last.focus(); }
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     }
   });
@@ -2190,7 +2125,7 @@ function initializeRoadmap() {
       moduleButton.setAttribute("aria-expanded", String(expanded));
       moduleButton.closest(".roadmap-module").querySelector(".roadmap-module-lessons").hidden = !expanded;
     } else if (lessonButton && modulesContainer.contains(lessonButton)) {
-      selectRoadmapLesson(lessonButton.getAttribute("data-select-lesson"), true, true);
+      jumpRoadmapLesson(lessonButton.getAttribute("data-select-lesson"));
     } else if (completeButton && modulesContainer.contains(completeButton)) {
       toggleRoadmapLesson(completeButton.getAttribute("data-complete-lesson"));
     }
@@ -2210,18 +2145,21 @@ function initializeRoadmap() {
     renderRoadmapCatalog();
   });
   document.getElementById("roadmap-back-button").addEventListener("click", closeRoadmapCourse);
-  document.getElementById("roadmap-mobile-sidebar-toggle").addEventListener("click", function () {
+  document.getElementById("roadmap-sidebar-toggle").addEventListener("click", function () {
+    if (roadmapCourseEntryCleanup) roadmapCourseEntryCleanup();
     var expanded = this.getAttribute("aria-expanded") !== "true";
     setRoadmapSidebarExpanded(expanded);
+    if (expanded && roadmapCompactLayout.matches) {
+      document.querySelector('.roadmap-tabs button[aria-pressed="true"]').focus({ preventScroll: true });
+    }
   });
-  document.getElementById("roadmap-mobile-outline-open").addEventListener("click", function () {
-    setRoadmapSidebarExpanded(true);
-    var toggleButton = document.getElementById("roadmap-mobile-sidebar-toggle");
-    toggleButton.focus();
-    toggleButton.scrollIntoView({
-      behavior: reduceMotion.matches ? "auto" : "smooth",
-      block: "start"
-    });
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "Escape" || !roadmapCompactLayout.matches ||
+        document.getElementById("v-roadmap").hidden ||
+        !document.getElementById("roadmap-complete-modal").hidden ||
+        document.getElementById("roadmap-sidebar").hidden) return;
+    setRoadmapSidebarExpanded(false);
+    document.getElementById("roadmap-sidebar-toggle").focus({ preventScroll: true });
   });
   if (roadmapCompactLayout.addEventListener) {
     roadmapCompactLayout.addEventListener("change", syncRoadmapSidebarLayout);
@@ -2238,25 +2176,25 @@ function initializeRoadmap() {
     var course = ROADMAP_COURSES.find(function (item) { return item.id === roadmapActiveCourseId; });
     if (course) renderRoadmapOutline(course);
   });
-  document.getElementById("roadmap-complete-button").addEventListener("click", function () {
-    if (roadmapActiveLessonId) {
-      toggleRoadmapLesson(roadmapActiveLessonId);
-    }
-  });
   document.getElementById("roadmap-previous-button").addEventListener("click", function () {
-    moveRoadmapLesson(-1);
+    moveRoadmapModule(-1);
   });
   document.getElementById("roadmap-next-button").addEventListener("click", function () {
-    moveRoadmapLesson(1);
+    moveRoadmapModule(1);
   });
   document.getElementById("roadmap-resources").addEventListener("click", function (event) {
     if (!(event.target instanceof Element)) return;
     var jump = event.target.closest("[data-jump-lesson]");
-    if (jump) openRoadmapLessonById(jump.getAttribute("data-jump-lesson"));
+    if (jump) {
+      setRoadmapTab("outline");
+      jumpRoadmapLesson(jump.getAttribute("data-jump-lesson"));
+    }
   });
-  document.getElementById("roadmap-lesson-content").addEventListener("click", function (event) {
+  document.getElementById("roadmap-module-content").addEventListener("click", function (event) {
     if (!(event.target instanceof Element)) return;
+    var complete = event.target.closest("[data-complete-lesson]");
     var option = event.target.closest(".roadmap-quiz-option");
+    if (complete) toggleRoadmapLesson(complete.getAttribute("data-complete-lesson"));
     if (option) handleRoadmapQuizClick(option);
   });
   initializeRoadmapComplete();
@@ -2266,6 +2204,9 @@ function initializeRoadmap() {
 function route() {
   var h = (location.hash || "#home").slice(1);
   if (!document.getElementById("v-" + h)) h = "home";
+  if (h !== "roadmap" && !document.getElementById("roadmap-complete-modal").hidden) {
+    closeRoadmapComplete(false);
+  }
   document.querySelectorAll(".view").forEach(function (v) { v.hidden = v.id !== "v-" + h; });
   var activeView = document.getElementById("v-" + h);
   if (!firstRoute) {
@@ -2282,8 +2223,11 @@ function route() {
   setMenu(false);
   window.scrollTo(0, 0);
   if (!firstRoute) {
-    heading.tabIndex = -1;
-    heading.focus({ preventScroll: true });
+    var focusHeading = h === "roadmap" && roadmapActiveCourseId
+      ? document.getElementById("roadmap-course-title")
+      : heading;
+    focusHeading.tabIndex = -1;
+    focusHeading.focus({ preventScroll: true });
   }
   firstRoute = false;
 }

@@ -520,7 +520,7 @@
           <div id="roadmap-courses" class="roadmap-courses"></div>
         </section>
 
-        <section id="roadmap-course-view" class="roadmap-course-view" aria-label="Course details" hidden>
+        <section id="roadmap-course-view" class="roadmap-course-view" aria-labelledby="roadmap-course-title" hidden>
           <div class="roadmap-course-heading">
             <div>
               <button id="roadmap-back-button" class="roadmap-back" type="button">
@@ -540,11 +540,7 @@
           </div>
 
           <div class="roadmap-detail-grid">
-            <aside class="roadmap-sidebar">
-              <button id="roadmap-mobile-sidebar-toggle" class="roadmap-mobile-sidebar-toggle" type="button" aria-expanded="true" aria-controls="roadmap-sidebar-content">
-                Course outline &amp; resources
-                <span aria-hidden="true">⌄</span>
-              </button>
+            <aside id="roadmap-sidebar" class="roadmap-sidebar" aria-label="Course outline and resources">
               <div id="roadmap-sidebar-content">
                 <div class="roadmap-tabs" role="group" aria-label="Course information">
                   <button id="roadmap-outline-tab" type="button" aria-pressed="true" aria-controls="roadmap-outline-panel">Course outline</button>
@@ -562,24 +558,23 @@
               </div>
             </aside>
 
-            <article class="roadmap-lesson">
-              <button id="roadmap-mobile-outline-open" class="roadmap-mobile-outline-open" type="button" aria-expanded="false" aria-controls="roadmap-sidebar-content">
-                ← Course outline
+            <div class="roadmap-reading-toolbar">
+              <button id="roadmap-sidebar-toggle" class="roadmap-sidebar-toggle" type="button" aria-expanded="true" aria-controls="roadmap-sidebar">
+                <span aria-hidden="true">☰</span>
+                <span id="roadmap-sidebar-toggle-label">Hide outline</span>
               </button>
-              <p id="roadmap-lesson-module" class="roadmap-lesson-module"></p>
-              <div class="roadmap-lesson-heading">
-                <div class="roadmap-lesson-title-block">
-                  <p id="roadmap-lesson-code" class="roadmap-lesson-code-label"></p>
-                  <h3 id="roadmap-lesson-title" tabindex="-1"></h3>
-                </div>
-                <button id="roadmap-complete-button" class="roadmap-complete" type="button"></button>
+            </div>
+
+            <div id="roadmap-reading-pane" class="roadmap-reading-pane" role="region" aria-labelledby="roadmap-module-title" tabindex="0">
+              <div class="roadmap-reading-inner">
+                <h3 id="roadmap-module-title" tabindex="-1"></h3>
+                <div id="roadmap-module-content"></div>
+                <nav class="roadmap-module-nav" aria-label="Course module navigation">
+                  <button id="roadmap-previous-button" type="button">← Previous Module</button>
+                  <button id="roadmap-next-button" type="button">Next Module →</button>
+                </nav>
               </div>
-              <div id="roadmap-lesson-content" class="roadmap-lesson-content"></div>
-              <div class="roadmap-lesson-nav">
-                <button id="roadmap-previous-button" type="button">← Previous</button>
-                <button id="roadmap-next-button" type="button">Next lesson →</button>
-              </div>
-            </article>
+            </div>
           </div>
         </section>
         <p id="roadmap-status" class="roadmap-status" role="status" aria-live="polite"></p>
@@ -596,7 +591,7 @@
     </div>
   </main>
 
-  <footer>
+  <footer id="site-footer">
     <div class="wrap">
       <div>Mechatronics and Robotics Society of the Philippines – University of Caloocan City<br>College of Engineering,
         Bagong Silang Campus</div>
@@ -633,7 +628,7 @@
       <div id="roadmap-complete-summary" class="roadmap-modal-step">
         <div class="roadmap-modal-icon" aria-hidden="true">★</div>
         <p class="roadmap-eyebrow">Course completed</p>
-        <h2 id="roadmap-complete-heading"><span id="roadmap-complete-course"></span></h2>
+        <h2 id="roadmap-complete-heading" tabindex="-1"><span id="roadmap-complete-course"></span></h2>
         <p>Great job! You have completed all lessons in this course. Take a 10-second survey to help MRSP-UCC improve, or head back to the Roadmap.</p>
         <div class="roadmap-modal-actions">
           <button type="button" id="roadmap-complete-survey-open" class="roadmap-modal-secondary">Course survey</button>
@@ -642,8 +637,8 @@
       </div>
 
       <div id="roadmap-complete-survey" class="roadmap-modal-step" hidden>
-        <p class="roadmap-eyebrow">End of course survey</p>
-        <h2>How was this course?</h2>
+        <h2 id="roadmap-survey-heading" tabindex="-1">End of Course Survey</h2>
+        <p>How was this course?</p>
         <p class="roadmap-modal-label" id="roadmap-survey-rating-label">1. How easy was it to follow?</p>
         <div class="roadmap-rating" role="group" aria-labelledby="roadmap-survey-rating-label">
           <button type="button" data-survey-rate="1" aria-pressed="false">1</button>
@@ -663,7 +658,7 @@
 
       <div id="roadmap-complete-done" class="roadmap-modal-step" hidden>
         <div class="roadmap-modal-icon" aria-hidden="true">✓</div>
-        <h2>Thank you for your feedback!</h2>
+        <h2 id="roadmap-survey-done-heading" tabindex="-1">Thank you for your feedback!</h2>
         <p>Your response has been saved.</p>
         <div class="roadmap-modal-actions">
           <button type="button" id="roadmap-survey-done-back" class="roadmap-modal-primary">Back to Roadmap</button>
