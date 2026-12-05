@@ -1731,7 +1731,7 @@ function closeRoadmapCourse() {
   document.getElementById("roadmap-catalog-view").hidden = false;
   renderRoadmapCatalog();
   window.scrollTo(0, 0);
-  document.getElementById("roadmap-search").focus();
+  document.getElementById("roadmap-search").focus({ preventScroll: true });
 }
 
 function setRoadmapTab(tab) {
@@ -2159,6 +2159,10 @@ function initializeRoadmapImageLightbox() {
 
 function initializeRoadmap() {
   loadRoadmapProgress();
+  nav.querySelector('a[href="#roadmap"]').addEventListener("click", function () {
+    if (roadmapActiveCourseId) closeRoadmapCourse();
+    setMenu(false);
+  });
   document.getElementById("roadmap-search").addEventListener("input", renderRoadmapCatalog);
   var modulesContainer = document.getElementById("roadmap-modules");
   modulesContainer.addEventListener("click", function (event) {
@@ -2263,6 +2267,7 @@ function route() {
   }
   document.querySelectorAll(".view").forEach(function (v) { v.hidden = v.id !== "v-" + h; });
   var activeView = document.getElementById("v-" + h);
+  if (h === "roadmap" && roadmapActiveCourseId) closeRoadmapCourse();
   if (!firstRoute) {
     activeView.classList.remove("view-enter");
     void activeView.offsetWidth;
@@ -2277,11 +2282,8 @@ function route() {
   setMenu(false);
   window.scrollTo(0, 0);
   if (!firstRoute) {
-    var focusHeading = h === "roadmap" && roadmapActiveCourseId
-      ? document.getElementById("roadmap-course-title")
-      : heading;
-    focusHeading.tabIndex = -1;
-    focusHeading.focus({ preventScroll: true });
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
   }
   firstRoute = false;
 }
