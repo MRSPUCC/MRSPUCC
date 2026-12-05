@@ -724,7 +724,7 @@ function renderRoadmapCourseProgress(course) {
   var activeCompleteButton = document.getElementById("roadmap-complete-button");
   if (roadmapActiveLessonId) {
     var activeLessonCompleted = roadmapProgress[roadmapActiveLessonId] === true;
-    activeCompleteButton.textContent = activeLessonCompleted ? "✓ Completed" : "Mark complete";
+    activeCompleteButton.textContent = "Mark complete";
     activeCompleteButton.setAttribute("aria-pressed", String(activeLessonCompleted));
   }
 
@@ -784,9 +784,7 @@ function renderRoadmapLesson(course, animate) {
   document.getElementById("roadmap-lesson-module").textContent = lesson.moduleTitle;
   lessonCode.textContent = "Lesson " + lesson.code;
   lessonTitle.textContent = lesson.title;
-  completeButton.textContent = roadmapProgress[lesson.id] === true
-    ? "✓ Completed"
-    : "Mark complete";
+  completeButton.textContent = "Mark complete";
   completeButton.setAttribute("aria-pressed", String(roadmapProgress[lesson.id] === true));
   previousButton.disabled = activeIndex <= 0;
   nextButton.disabled = activeIndex >= lessons.length - 1;
