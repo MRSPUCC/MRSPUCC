@@ -2133,10 +2133,11 @@ function initializeRoadmapLightbox() {
   }
 
   document.getElementById("roadmap-module-content").addEventListener("click", function (event) {
-    if (!(event.target instanceof HTMLImageElement)) return;
-    imgEl.src = event.target.src;
-    imgEl.alt = event.target.alt || "Component image";
-    capEl.textContent = event.target.alt || "";
+    var clickedImg = event.target.closest ? event.target.closest("img") : null;
+    if (!clickedImg) return;
+    imgEl.src = clickedImg.src;
+    imgEl.alt = clickedImg.alt || "Component image";
+    capEl.textContent = clickedImg.alt || "";
     box.hidden = false;
     closeBtn.focus();
   });
