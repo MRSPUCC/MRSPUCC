@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roadmap | MRSP-UCC</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF9F5',
+            ink: '#141619',
+            gold: '#F4C424',
+            goldDark: '#DDA90B',
+            pine: '#0D2618',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF9F5;
+      color: #141619;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .course-card {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .course-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px -10px rgba(20, 22, 25, 0.14);
+      border-color: #D6D3C9;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-gold selection:text-ink">
+
+  <!-- MRSP-UCC Header -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur border-b border-stone-200/80">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <a href="#catalogView" id="logoHomeLink" class="flex items-center gap-2.5 group" aria-label="MRSP-UCC Roadmap">
+        <svg class="w-8 h-8 text-gold transition-transform group-hover:scale-105" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+          <path d="M8 14L28 28L24 38L10 26L8 14Z" />
+          <path d="M56 14L36 28L40 38L54 26L56 14Z" />
+          <path d="M26 20L32 10L38 20L32 30L26 20Z" />
+          <path d="M25 32L32 54L39 32L32 38L25 32Z" />
+          <path d="M16 32L24 41L22 49L14 39L16 32Z" />
+          <path d="M48 32L40 41L42 49L50 39L48 32Z" />
+        </svg>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm text-stone-600">
+        <a href="https://mrspucc.github.io/MRSPUCC/#home" class="hover:text-ink transition-colors">Home</a>
+        <a href="https://mrspucc.github.io/MRSPUCC/#projects" class="hover:text-ink transition-colors">Projects</a>
+        <a href="https://mrspucc.github.io/MRSPUCC/#team" class="hover:text-ink transition-colors">Team</a>
+        <a href="https://mrspucc.github.io/MRSPUCC/#events" class="hover:text-ink transition-colors">Events</a>
+        <a href="https://mrspucc.github.io/MRSPUCC/#merchandise" class="hover:text-ink transition-colors">Merchandise</a>
+        <button type="button" id="navRoadmapBtn" class="text-ink font-semibold border-b-2 border-gold pb-0.5">Roadmap</button>
+        <a href="https://mrspucc.github.io/MRSPUCC/#join" class="ml-1 px-5 py-2 rounded-full bg-gold hover:bg-goldDark text-ink font-semibold transition-colors shadow-sm">Join</a>
+      </nav>
+
+      <button id="mobileMenuBtn" type="button" class="md:hidden p-2 rounded-lg text-ink hover:bg-stone-200/60" aria-label="Toggle menu">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <div id="mobileMenu" class="hidden md:hidden border-t border-stone-200 bg-cream px-5 py-3 space-y-1.5 text-sm">
+      <a href="https://mrspucc.github.io/MRSPUCC/#home" class="block w-full text-left py-2 px-3 rounded-lg text-stone-600 hover:bg-stone-200/50">Home</a>
+      <a href="https://mrspucc.github.io/MRSPUCC/#projects" class="block w-full text-left py-2 px-3 rounded-lg text-stone-600 hover:bg-stone-200/50">Projects</a>
+      <a href="https://mrspucc.github.io/MRSPUCC/#team" class="block w-full text-left py-2 px-3 rounded-lg text-stone-600 hover:bg-stone-200/50">Team</a>
+      <a href="https://mrspucc.github.io/MRSPUCC/#events" class="block w-full text-left py-2 px-3 rounded-lg text-stone-600 hover:bg-stone-200/50">Events</a>
+      <a href="https://mrspucc.github.io/MRSPUCC/#merchandise" class="block w-full text-left py-2 px-3 rounded-lg text-stone-600 hover:bg-stone-200/50">Merchandise</a>
+      <button type="button" id="mobileRoadmapBtn" class="block w-full text-left py-2 px-3 rounded-lg bg-gold/20 font-semibold text-ink">Roadmap</button>
+      <a href="https://mrspucc.github.io/MRSPUCC/#join" class="block w-full text-center py-2 px-4 rounded-full bg-gold text-ink font-semibold mt-2">Join</a>
+    </div>
+  </header>
+
+
+
+  <!-- MAIN CONTENT -->
+  <main id="mainContainer" class="flex-1 max-w-6xl w-full mx-auto px-5 sm:px-8 py-12 sm:py-16">
+
+    <!-- CATALOG VIEW (Cisco "My Learning" style) -->
+    <div id="catalogView" class="space-y-8">
+      <!-- Page Title -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="space-y-2">
+          <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-ink">Roadmap</h1>
+          <p class="text-stone-600 text-base sm:text-lg max-w-2xl">
+            Self-paced robotics courses and hands-on modules for MRSP-UCC builders. Pick a course to view its modules and track your progress.
+          </p>
+        </div>
+        <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white border border-stone-200 text-xs font-medium text-stone-700 self-start md:self-auto">
+          <span class="w-2 h-2 rounded-full bg-gold"></span>
+          <span id="overallStatsText">0 / 0 lessons completed</span>
+        </div>
+      </div>
+
+      <!-- Filter & Search Bar (Cisco-style) -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2">
+        <div class="relative flex-1 max-w-sm">
+          <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input id="courseSearchInput" type="text" placeholder="Search course, training..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-stone-200 text-sm text-ink placeholder:text-stone-400 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/25" />
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <select id="levelFilterSelect" class="px-3.5 py-2.5 rounded-xl bg-white border border-stone-200 text-sm text-ink focus:outline-none focus:border-gold">
+            <option value="all">Level: All</option>
+            <option value="Beginner">Level: Beginner</option>
+            <option value="Intermediate">Level: Intermediate</option>
+          </select>
+
+          <div class="inline-flex rounded-xl border border-stone-200 bg-white p-1">
+            <button id="gridViewBtn" type="button" class="p-1.5 rounded-lg bg-ink text-white" aria-label="Grid view">
+              <i data-lucide="layout-grid" class="w-4 h-4"></i>
+            </button>
+            <button id="listViewBtn" type="button" class="p-1.5 rounded-lg text-stone-500 hover:text-ink" aria-label="List view">
+              <i data-lucide="list" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Course Grid / List -->
+      <div id="coursesContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+
+    <!-- COURSE DETAIL VIEW (Wide Cisco-style Workspace: Left Outline + Full Scrollable Module Reader) -->
+    <div id="courseDetailView" class="hidden space-y-5">
+      <!-- Top Course Header -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-stone-200">
+        <div class="space-y-1.5">
+          <button id="backToCatalogBtn" type="button" class="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-600 hover:text-ink transition-colors">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Roadmap Courses
+          </button>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <h1 id="detailCourseTitle" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-ink"></h1>
+            <span id="detailCourseVersion" class="px-2.5 py-0.5 rounded-full bg-gold/25 text-ink text-xs font-bold"></span>
+            <span id="detailCourseLevel" class="px-2.5 py-0.5 rounded-full bg-ink text-white text-[11px] font-bold uppercase tracking-wide"></span>
+            <span id="detailCourseCreator" class="text-xs font-semibold text-stone-500"></span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 self-start sm:self-auto">
+          <div class="text-right">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-stone-500">Course Progress</p>
+            <p id="detailProgressLabel" class="text-sm font-bold text-ink">0%</p>
+          </div>
+          <div class="w-32 h-2.5 rounded-full bg-stone-200 overflow-hidden">
+            <div id="detailProgressBar" class="h-full bg-gold transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wide Cisco Split Workspace -->
+      <div class="flex flex-col lg:flex-row gap-6 items-stretch">
+
+        <!-- Left Sidebar: Course Outline & Resources -->
+        <aside class="w-full lg:w-80 xl:w-96 shrink-0 bg-white border border-stone-200 rounded-2xl overflow-hidden shadow-sm lg:max-h-[78vh] flex flex-col">
+          <!-- Tabs -->
+          <div class="grid grid-cols-2 border-b border-stone-200 text-sm font-semibold shrink-0">
+            <button id="tabOutlineBtn" type="button" class="py-3 px-4 flex items-center justify-center gap-2 border-b-2 border-gold text-ink bg-cream/40">
+              <i data-lucide="book-open" class="w-4 h-4"></i> Course Outline
+            </button>
+            <button id="tabResourcesBtn" type="button" class="py-3 px-4 flex items-center justify-center gap-2 border-b-2 border-transparent text-stone-500 hover:text-ink">
+              <i data-lucide="file-text" class="w-4 h-4"></i> Resources
+            </button>
+          </div>
+
+          <!-- Outline Panel -->
+          <div id="outlinePanel" class="p-4 space-y-4 overflow-y-auto flex-1">
+            <div class="relative">
+              <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <input id="outlineSearchInput" type="text" placeholder="Search course outline" class="w-full pl-9 pr-3 py-2 rounded-xl bg-cream border border-stone-200 text-xs sm:text-sm text-ink placeholder:text-stone-400 focus:outline-none focus:border-gold" />
+            </div>
+
+            <div id="modulesAccordionContainer" class="space-y-3"></div>
+          </div>
+
+          <!-- Resources Panel -->
+          <div id="resourcesPanel" class="hidden p-5 space-y-3 overflow-y-auto flex-1">
+            <p class="text-xs font-bold uppercase tracking-wider text-stone-500">Included Downloads &amp; Links</p>
+            <div id="resourcesList" class="space-y-2.5 text-sm"></div>
+          </div>
+        </aside>
+
+        <!-- Right Panel: Large Scrollable Module Reader -->
+        <section id="moduleScrollContainer" class="flex-1 bg-white border border-stone-200 rounded-2xl shadow-sm lg:max-h-[78vh] overflow-y-auto flex flex-col">
+          <!-- Module Sticky Header -->
+          <div class="sticky top-0 z-10 bg-white/95 backdrop-blur border-b border-stone-200 px-6 sm:px-10 py-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-widest text-goldDark">Scroll to read module</p>
+              <h2 id="activeModuleHeading" class="text-lg sm:text-xl font-extrabold text-ink"></h2>
+            </div>
+            <span id="activeModuleCountBadge" class="px-3 py-1 rounded-full bg-cream border border-stone-200 text-xs font-bold text-stone-700"></span>
+          </div>
+
+          <!-- Stacked Lessons for the Active Module -->
+          <div id="activeModuleLessonsBody" class="px-6 sm:px-10 py-8 space-y-12 flex-1"></div>
+
+          <!-- Bottom Module Navigation -->
+          <div class="border-t border-stone-200 bg-cream/60 px-6 sm:px-10 py-5 flex items-center justify-between gap-3 mt-auto">
+            <button id="prevModuleBtn" type="button" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-stone-300 bg-white text-xs sm:text-sm font-semibold text-ink hover:bg-stone-100 disabled:opacity-40 disabled:pointer-events-none">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i> Previous Module
+            </button>
+            <button id="nextModuleBtn" type="button" class="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full bg-gold hover:bg-goldDark text-xs sm:text-sm font-bold text-ink disabled:opacity-40 disabled:pointer-events-none shadow-sm">
+              Next Module <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- MRSP-UCC Footer (matches screenshot) -->
+  <footer class="bg-pine text-stone-300 py-10 mt-auto">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div class="space-y-1 text-xs sm:text-sm">
+        <p class="font-semibold text-white">Mechatronics and Robotics Society of the Philippines - University of Caloocan City</p>
+        <p class="text-stone-300/80">College of Engineering, Bagong Silang Campus</p>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="https://www.facebook.com/mrspucc" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="p-2 rounded-full bg-white/5 hover:bg-white/15 text-stone-200 hover:text-white transition-colors">
+          <i data-lucide="facebook" class="w-4 h-4"></i>
+        </a>
+        <a href="https://www.instagram.com/mrspucc/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="p-2 rounded-full bg-white/5 hover:bg-white/15 text-stone-200 hover:text-white transition-colors">
+          <i data-lucide="instagram" class="w-4 h-4"></i>
+        </a>
+        <a href="mailto:mrspucc@gmail.com" aria-label="Email" class="p-2 rounded-full bg-white/5 hover:bg-white/15 text-stone-200 hover:text-white transition-colors">
+          <i data-lucide="mail" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Course data based on the user's Word outline + Cisco module structure
+    const COURSES = [
+      {
+        id: 'get-started',
+        title: 'Get Started',
+        level: 'Beginner',
+        version: 'Ver.1.0',
+        creator: 'John Paul Magdaraog',
+        icon: 'rocket',
+        accent: 'bg-ink text-gold',
+        description: 'Robotics 101, visual breadboard & wiring diagrams, safety mini-quiz, simulator fallback, and a Track Picker.',
+        resources: [
+          {
+            label: 'MRSP-UCC Workshop Safety Checklist',
+            type: 'Checklist',
+            jumpLessonId: 'gs-2-0',
+            url: null
+          },
+          {
+            label: 'Starter Kit Parts Inventory Checklist',
+            type: 'Interactive',
+            jumpLessonId: 'gs-3-2',
+            url: null
+          },
+          {
+            label: 'Wokwi Free Arduino Simulator (No Kit Needed)',
+            type: 'Web Tool',
+            jumpLessonId: null,
+            url: 'https://wokwi.com/'
+          },
+          {
+            label: 'Tinkercad Circuits Simulator (No Kit Needed)',
+            type: 'Web Tool',
+            jumpLessonId: null,
+            url: 'https://www.tinkercad.com/circuits'
+          }
+        ],
+        modules: [
+          {
+            id: 'gs-m1',
+            title: 'Module 1: Welcome to MRSP-UCC & Robotics 101',
+            lessons: [
+              {
+                id: 'gs-1-0',
+                code: '1.0',
+                title: 'Course Overview & How This Roadmap Works',
+                summary: 'Welcome to MRSP-UCC Learning! This handbook is built like a hands-on workshop: instead of reading pages of theory, each course breaks skills into short modules and ends with a real build or simulator checkoff.',
+                tip: 'No hardware kit at home yet? No problem—Lesson 3.2 includes a free browser simulator option so you can test everything right away.',
+                codeSnippet: null
+              },
+              {
+                id: 'gs-1-1',
+                code: '1.1',
+                title: 'How Every Robot Works: Sense -> Think -> Act',
+                summary: 'Every robot—from a LEGO SPIKE Line Follower to an Arduino Sumobot—runs the exact same 3-step loop: read a sensor, make a decision in code, and move a motor or light an LED.',
+                visualHtml: `
+                  <div class="rounded-2xl bg-cream border border-stone-200 p-4 sm:p-5">
+                    <p class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-3">Visual Diagram: The 3-Step Robot Loop</p>
+                    <svg viewBox="0 0 640 130" class="w-full h-auto" role="img" aria-label="Sense Think Act robot loop diagram">
+                      <rect x="10" y="20" width="170" height="86" rx="14" fill="#141619"/>
+                      <text x="95" y="52" text-anchor="middle" fill="#F4C424" font-size="16" font-weight="800">1. SENSE</text>
+                      <text x="95" y="74" text-anchor="middle" fill="#E7E5E4" font-size="11">Ultrasonic, IR, Color</text>
+                      <text x="95" y="90" text-anchor="middle" fill="#A8A29E" font-size="10">Reads the environment</text>
+
+                      <path d="M186 63 L222 63" stroke="#141619" stroke-width="3" stroke-linecap="round"/>
+                      <polygon points="222,57 234,63 222,69" fill="#141619"/>
+
+                      <rect x="235" y="20" width="170" height="86" rx="14" fill="#F4C424"/>
+                      <text x="320" y="52" text-anchor="middle" fill="#141619" font-size="16" font-weight="800">2. THINK</text>
+                      <text x="320" y="74" text-anchor="middle" fill="#141619" font-size="11">Arduino / SPIKE / Pi</text>
+                      <text x="320" y="90" text-anchor="middle" fill="#44403C" font-size="10">Runs your if/else code</text>
+
+                      <path d="M411 63 L447 63" stroke="#141619" stroke-width="3" stroke-linecap="round"/>
+                      <polygon points="447,57 459,63 447,69" fill="#141619"/>
+
+                      <rect x="460" y="20" width="170" height="86" rx="14" fill="#FFFFFF" stroke="#D6D3D1" stroke-width="2"/>
+                      <text x="545" y="52" text-anchor="middle" fill="#141619" font-size="16" font-weight="800">3. ACT</text>
+                      <text x="545" y="74" text-anchor="middle" fill="#44403C" font-size="11">Motors, LEDs, LCD</text>
+                      <text x="545" y="90" text-anchor="middle" fill="#78716C" font-size="10">Moves or shows output</text>
+                    </svg>
+                  </div>
+                `,
+                tip: 'Whenever a robot behaves weirdly, debug in that exact order: Check the sensor reading -> Check your code -> Check the motor wiring.',
+                codeSnippet: null
+              },
+              {
+                id: 'gs-1-2',
+                code: '1.2',
+                title: 'Hardware vs. Software: What Each Role Does',
+                summary: 'In MRSP-UCC, projects combine four skills: Hardware Design (frames, mounts, CAD), Circuit Building (wiring, power, soldering), Software Development (motor & sensor code), and Intelligent Computing (autonomous decisions & vision).',
+                tip: 'You do not have to master all four on day one—our courses let you start with one area and branch out.',
+                codeSnippet: null
+              }
+            ]
+          },
+          {
+            id: 'gs-m2',
+            title: 'Module 2: Workshop Safety & Visual Hardware Guide',
+            lessons: [
+              {
+                id: 'gs-2-0',
+                code: '2.0',
+                title: 'The 4 Golden Safety Rules',
+                summary: 'Before touching any real electronics, memorize these four habits that protect both you and your club hardware:',
+                visualHtml: `
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="rounded-xl bg-cream border border-stone-200 p-3.5">
+                      <p class="font-bold text-xs text-ink">1. Unplug Before Wiring</p>
+                      <p class="text-xs text-stone-600 mt-1">Never move jumper wires while USB or a battery is plugged in.</p>
+                    </div>
+                    <div class="rounded-xl bg-cream border border-stone-200 p-3.5">
+                      <p class="font-bold text-xs text-ink">2. Check 5V &amp; GND Polarity</p>
+                      <p class="text-xs text-stone-600 mt-1">Connecting power backward can overheat and fry a sensor or board.</p>
+                    </div>
+                    <div class="rounded-xl bg-cream border border-stone-200 p-3.5">
+                      <p class="font-bold text-xs text-ink">3. Wheels Up for First Test</p>
+                      <p class="text-xs text-stone-600 mt-1">Prop your robot on a box/block so it doesn't drive off the table.</p>
+                    </div>
+                    <div class="rounded-xl bg-cream border border-stone-200 p-3.5">
+                      <p class="font-bold text-xs text-ink">4. Heat = Unplug Immediately</p>
+                      <p class="text-xs text-stone-600 mt-1">If anything smells hot or feels warm, pull the power cable right away.</p>
+                    </div>
+                  </div>
+                `,
+                tip: 'In doubt? Ask an MRSP-UCC officer to double-check your power wires before plugging in the USB.',
+                codeSnippet: null
+              },
+              {
+                id: 'gs-2-1',
+                code: '2.1',
+                title: 'Breadboards, Jumper Wires, VCC & GND Explained',
+                summary: 'Zero electronics background? Here is what every wiring term actually means, plus how a breadboard connects holes underneath the plastic:',
+                visualHtml: `
+                  <div class="space-y-4">
+                    <!-- Plain-English Glossary -->
+                    <div class="rounded-2xl bg-cream border border-stone-200 p-4 space-y-2.5">
+                      <p class="text-xs font-bold uppercase tracking-wider text-stone-500">Plain-English Glossary</p>
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                        <div class="bg-white rounded-xl p-3 border border-stone-200/80">
+                          <span class="font-bold text-ink">VCC / 5V (Power In):</span>
+                          <span class="text-stone-600"> Voltage Common Collector—the "+" wire that supplies electrical power to a sensor or LED.</span>
+                        </div>
+                        <div class="bg-white rounded-xl p-3 border border-stone-200/80">
+                          <span class="font-bold text-ink">GND (Ground):</span>
+                          <span class="text-stone-600"> The "-" return path back to the battery/board. Electricity needs a complete loop from VCC back to GND to flow!</span>
+                        </div>
+                        <div class="bg-white rounded-xl p-3 border border-stone-200/80">
+                          <span class="font-bold text-ink">220Ω Resistor:</span>
+                          <span class="text-stone-600"> Slows down electrical current like a speed bump so an LED shines brightly without burning out.</span>
+                        </div>
+                        <div class="bg-white rounded-xl p-3 border border-stone-200/80">
+                          <span class="font-bold text-ink">M-M vs. M-F Jumper Wires:</span>
+                          <span class="text-stone-600"> <strong>Male (M)</strong> has a metal pin sticking out (plugs into holes). <strong>Female (F)</strong> has a socket (slides onto sensor pins).</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Breadboard & LED SVG Diagram -->
+                    <div class="rounded-2xl bg-white border border-stone-200 p-4">
+                      <p class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-3">Visual Diagram: How a Breadboard Connects Underneath</p>
+                      <svg viewBox="0 0 640 190" class="w-full h-auto" role="img" aria-label="Breadboard internal connections and LED polarity diagram">
+                        <!-- Breadboard outline -->
+                        <rect x="10" y="15" width="380" height="160" rx="12" fill="#FAF9F5" stroke="#D6D3D1" stroke-width="2"/>
+                        <!-- Top + and - rails -->
+                        <line x1="28" y1="36" x2="372" y2="36" stroke="#DC2626" stroke-width="3" stroke-dasharray="6,4"/>
+                        <text x="18" y="40" fill="#DC2626" font-size="12" font-weight="800">+</text>
+                        <line x1="28" y1="54" x2="372" y2="54" stroke="#2563EB" stroke-width="3" stroke-dasharray="6,4"/>
+                        <text x="18" y="58" fill="#2563EB" font-size="12" font-weight="800">-</text>
+                        <text x="200" y="28" text-anchor="middle" fill="#57534E" font-size="10" font-weight="700">Power Rails: Connected LENGTHWISE (left to right)</text>
+
+                        <!-- Middle gap -->
+                        <rect x="24" y="92" width="352" height="10" rx="3" fill="#E7E5E4"/>
+                        <text x="200" y="100" text-anchor="middle" fill="#78716C" font-size="8" font-weight="700">CENTER GAP (separates top &amp; bottom)</text>
+
+                        <!-- Vertical 5-hole strips -->
+                        <g stroke="#16A34A" stroke-width="4" stroke-linecap="round">
+                          <line x1="60" y1="68" x2="60" y2="86"/>
+                          <line x1="90" y1="68" x2="90" y2="86"/>
+                          <line x1="120" y1="68" x2="120" y2="86"/>
+                          <line x1="150" y1="68" x2="150" y2="86"/>
+                          <line x1="60" y1="108" x2="60" y2="128"/>
+                          <line x1="90" y1="108" x2="90" y2="128"/>
+                          <line x1="120" y1="108" x2="120" y2="128"/>
+                          <line x1="150" y1="108" x2="150" y2="128"/>
+                        </g>
+                        <text x="275" y="122" text-anchor="middle" fill="#15803D" font-size="10" font-weight="700">Green strips = 5 holes connected</text>
+                        <text x="275" y="135" text-anchor="middle" fill="#57534E" font-size="9">Plug parts across different columns!</text>
+
+                        <!-- Bottom rail -->
+                        <line x1="28" y1="154" x2="372" y2="154" stroke="#141619" stroke-width="2" stroke-dasharray="4,4"/>
+                        <text x="200" y="168" text-anchor="middle" fill="#57534E" font-size="9">Bottom Power Rail (- = GND)</text>
+
+                        <!-- LED Polarity Box -->
+                        <rect x="410" y="15" width="220" height="160" rx="12" fill="#141619"/>
+                        <text x="520" y="38" text-anchor="middle" fill="#F4C424" font-size="12" font-weight="800">LED &amp; Jumper Pins</text>
+                        <!-- LED bulb -->
+                        <path d="M475 82 C475 62, 505 62, 505 82 L505 92 L475 92 Z" fill="#EF4444"/>
+                        <line x1="482" y1="92" x2="482" y2="132" stroke="#F4C424" stroke-width="3"/>
+                        <line x1="498" y1="92" x2="498" y2="118" stroke="#A8A29E" stroke-width="3"/>
+                        <text x="455" y="128" fill="#F4C424" font-size="9" font-weight="700">+ Long</text>
+                        <text x="512" y="116" fill="#D6D3D1" font-size="9" font-weight="700">- Short</text>
+                        <!-- M-M / M-F -->
+                        <text x="520" y="152" text-anchor="middle" fill="#E7E5E4" font-size="9">Male = Pin out | Female = Socket hole</text>
+                        <text x="520" y="165" text-anchor="middle" fill="#A8A29E" font-size="9">Long LED leg -> Pin + 220Ω | Short -> GND</text>
+                      </svg>
+                    </div>
+                  </div>
+                `,
+                tip: 'Stick to color-coding your jumper wires: Red = 5V/VCC, Black = GND, Yellow/Blue = Sensor/LED Signal.',
+                codeSnippet: null
+              },
+              {
+                id: 'gs-2-2',
+                code: '2.2',
+                title: 'Microcontrollers at a Glance',
+                summary: 'A microcontroller is simply a tiny, low-cost computer chip on a board that reads sensors and controls motors—think of it as the robot’s brain. Here are the four brains used across MRSP-UCC:',
+                visualHtml: `
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                    <div class="rounded-xl bg-gold/15 border border-gold/40 p-3.5">
+                      <p class="font-bold text-ink">LEGO SPIKE Prime Hub</p>
+                      <p class="text-stone-700 mt-1">Uses visual Scratch Word Blocks. Motors and sensors plug in with snap cables—best for absolute beginners.</p>
+                    </div>
+                    <div class="rounded-xl bg-cream border border-stone-200 p-3.5">
+                      <p class="font-bold text-ink">Arduino Uno / Nano</p>
+                      <p class="text-stone-600 mt-1">Programmed in C++. Uses breadboards and jumper wires—great for line followers, sumobots, and custom sensors.</p>
+                    </div>
+                    <div class="rounded-xl bg-cream border border-stone-200 p-3.5">
+                      <p class="font-bold text-ink">BBC micro:bit (Felta AISTEAM)</p>
+                      <p class="text-stone-600 mt-1">Slots into an expansion hub and uses AIcode blocks + an AI Camera for color and object tracking.</p>
+                    </div>
+                    <div class="rounded-xl bg-cream border border-stone-200 p-3.5">
+                      <p class="font-bold text-ink">Raspberry Pi</p>
+                      <p class="text-stone-600 mt-1">A full mini Linux computer that runs Python for advanced camera vision and AI projects.</p>
+                    </div>
+                  </div>
+                `,
+                tip: 'Not all USB cables are equal! Some cheap phone cables only carry charging power and cannot send code. Always use a data USB cable.',
+                codeSnippet: null
+              },
+              {
+                id: 'gs-2-3',
+                code: '2.3',
+                title: 'Quick Check: Safety & Wiring Mini-Quiz',
+                summary: 'Before moving to software and hardware checkoffs, test yourself on these 3 quick questions to make sure your wiring instincts are solid:',
+                quiz: [
+                  {
+                    q: '1. Which wire is the return path back to the power source (-)?',
+                    options: ['VCC (5V)', 'GND (Ground)', 'SDA'],
+                    answerIndex: 1,
+                    feedback: 'Correct! GND (Ground) completes the electrical loop back to the board.'
+                  },
+                  {
+                    q: '2. What should you ALWAYS do before changing jumper wires on a breadboard?',
+                    options: ['Keep the battery plugged in', 'Unplug USB and battery power first', 'Touch the microcontroller chip'],
+                    answerIndex: 1,
+                    feedback: 'Correct! Unplugging power first prevents accidental short circuits.'
+                  },
+                  {
+                    q: '3. How do the inner 5-hole terminal strips on a breadboard connect?',
+                    options: ['Sideways across the 5 holes in that column', 'Lengthwise all the way from left to right', 'They are not connected at all'],
+                    answerIndex: 0,
+                    feedback: 'Correct! Each 5-hole strip connects together—and the outer + / - rails run lengthwise.'
+                  }
+                ],
+                tip: 'Got 3/3? You are ready to set up your software and run your first test!',
+                codeSnippet: null
+              }
+            ]
+          },
+          {
+            id: 'gs-m3',
+            title: 'Module 3: Software Setup, Track Picker & Checkoff',
+            lessons: [
+              {
+                id: 'gs-3-0',
+                code: '3.0',
+                title: 'Software, Drivers & COM Ports Explained',
+                summary: 'When you plug an Arduino into your laptop, Windows/Mac needs a small translator program called a USB Driver (many budget Arduino clones use the CH340 driver) so it knows how to talk to the board. Once installed, your board shows up as a numbered COM Port (like COM3 or COM4) inside Arduino IDE.',
+                tip: 'Only install the software for the course you plan to take next—you do not need all five programs on day one.',
+                codeSnippet: null
+              },
+              {
+                id: 'gs-3-1',
+                code: '3.1',
+                title: 'Which Course Fits You? (Track Picker)',
+                summary: 'Use this guide to pick your next MRSP-UCC course right after finishing Get Started:',
+                visualHtml: `
+                  <div class="space-y-2.5 text-xs">
+                    <div class="rounded-xl bg-gold/15 border border-gold/40 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                      <div>
+                        <p class="font-bold text-ink">Zero coding experience &amp; want visual blocks?</p>
+                        <p class="text-stone-700">Drag-and-drop Scratch blocks, fast LEGO builds, Line Follower project.</p>
+                      </div>
+                      <span class="px-3 py-1 rounded-full bg-ink text-gold font-bold shrink-0 self-start">-> SPIKE Prime</span>
+                    </div>
+                    <div class="rounded-xl bg-cream border border-stone-200 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                      <div>
+                        <p class="font-bold text-ink">Want to wire real sensors, LEDs, LCDs &amp; Sumobots?</p>
+                        <p class="text-stone-600">Learn Arduino C++ basics (HIGH/LOW, bool) + Smart Proximity prototype.</p>
+                      </div>
+                      <span class="px-3 py-1 rounded-full bg-gold text-ink font-bold shrink-0 self-start">-> C++ for Beginners</span>
+                    </div>
+                    <div class="rounded-xl bg-cream border border-stone-200 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                      <div>
+                        <p class="font-bold text-ink">Interested in Raspberry Pi, software, or AI vision?</p>
+                        <p class="text-stone-600">Clean syntax, functions, loops, and decision-making logic.</p>
+                      </div>
+                      <span class="px-3 py-1 rounded-full bg-ink text-white font-bold shrink-0 self-start">-> Python for Beginners</span>
+                    </div>
+                    <div class="rounded-xl bg-cream border border-stone-200 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                      <div>
+                        <p class="font-bold text-ink">Want to design robot frames &amp; 3D-printed mounts?</p>
+                        <p class="text-stone-600">Draft millimeter-accurate chassis plates and export DXF/STL.</p>
+                      </div>
+                      <span class="px-3 py-1 rounded-full bg-ink text-gold font-bold shrink-0 self-start">-> AutoCAD for Beginners</span>
+                    </div>
+                    <div class="rounded-xl bg-cream border border-stone-200 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                      <div>
+                        <p class="font-bold text-ink">Using the Felta AISTEAM 101S (micro:bit) kit?</p>
+                        <p class="text-stone-600">Hub slot, P1/P2 camera port mapping, and AIcode color tracking.</p>
+                      </div>
+                      <span class="px-3 py-1 rounded-full bg-gold text-ink font-bold shrink-0 self-start">-> Felta: AI Steam 101S</span>
+                    </div>
+                  </div>
+                `,
+                tip: 'Most MRSP-UCC competition builders follow: Get Started -> C++ for Beginners (or SPIKE Prime) -> AutoCAD for Beginners.',
+                codeSnippet: null
+              },
+              {
+                id: 'gs-3-2',
+                code: '3.2',
+                title: 'Activity: Kit Checkoff (Or Browser Simulator at Home)',
+                summary: 'Complete either Option A (if you are at home without a physical kit yet) or Option B (if you are at an MRSP-UCC workshop with a kit) to finish Get Started:',
+                visualHtml: `
+                  <div class="space-y-4">
+                    <div class="rounded-2xl bg-gold/15 border border-gold/40 p-4 space-y-2 text-xs sm:text-sm">
+                      <p class="font-bold text-ink">Option A: No Kit at Home? Use a Free Browser Simulator (2 mins)</p>
+                      <p class="text-stone-700">Open <a href="https://wokwi.com/projects/new/arduino-uno" target="_blank" rel="noopener noreferrer" class="underline font-bold text-ink">Wokwi Arduino Simulator</a> or <a href="https://www.tinkercad.com/circuits" target="_blank" rel="noopener noreferrer" class="underline font-bold text-ink">Tinkercad Circuits</a>, add an Arduino Uno + LED + 220Ω resistor, and click Start Simulation to watch the LED blink virtually!</p>
+                    </div>
+
+                    <div class="rounded-2xl bg-cream border border-stone-200 p-4 space-y-2.5 text-xs">
+                      <p class="font-bold text-ink text-sm">Option B: Physical Starter Kit Inventory Checklist (For Workshop Meetups)</p>
+                      <label class="flex items-center gap-2 text-stone-700"><input type="checkbox" class="rounded accent-amber-500"> Microcontroller (Arduino Uno/Nano, micro:bit, or SPIKE Hub)</label>
+                      <label class="flex items-center gap-2 text-stone-700"><input type="checkbox" class="rounded accent-amber-500"> Data-capable USB cable (tested &amp; recognized by laptop)</label>
+                      <label class="flex items-center gap-2 text-stone-700"><input type="checkbox" class="rounded accent-amber-500"> Breadboard + M-M &amp; M-F Jumper Wires</label>
+                      <label class="flex items-center gap-2 text-stone-700"><input type="checkbox" class="rounded accent-amber-500"> LEDs + 220Ω Resistors</label>
+                      <label class="flex items-center gap-2 text-stone-700"><input type="checkbox" class="rounded accent-amber-500"> At least 1 Sensor (HC-SR04 Ultrasonic, IR, or Color Sensor)</label>
+                    </div>
+                  </div>
+                `,
+                tip: 'Physical kit checkoffs also happen during MRSP-UCC org workshop hours—so do not worry if you only have your laptop today!',
+                codeSnippet: null
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'cpp-beginners',
+        title: 'C++ for Beginners',
+        level: 'Beginner',
+        version: 'Ver.1.0',
+        creator: 'John Paul Magdaraog',
+        icon: 'cpu',
+        accent: 'bg-gold text-ink',
+        description: 'Learn Arduino C/C++ basics (bool, HIGH/LOW, loops), wire LEDs, sensors, and I2C LCDs, and build a prototype.',
+        resources: [
+          { label: 'Arduino IDE Download & Setup', type: 'Software' },
+          { label: 'LiquidCrystal_I2C Library Guide', type: 'Library' }
+        ],
+        modules: [
+          {
+            id: 'cpp-m1',
+            title: 'Module 1: C++ Fundamentals for Robotics',
+            lessons: [
+              {
+                id: 'cpp-1-0',
+                code: '1.0',
+                title: 'Course Overview & Arduino IDE',
+                summary: 'Install Arduino IDE, select your board (Arduino Uno/Nano), and pick the right COM port.',
+                tip: 'Every Arduino sketch has two main blocks: setup() runs once, loop() repeats forever.',
+                codeSnippet: 'void setup() {\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(13, HIGH); // ON\n  delay(500);\n  digitalWrite(13, LOW);  // OFF\n  delay(500);\n}'
+              },
+              {
+                id: 'cpp-1-1',
+                code: '1.1',
+                title: 'Variables, bool, HIGH & LOW',
+                summary: 'Use int for numbers (like motor speed), bool for true/false states, and HIGH/LOW to turn pins ON or OFF.',
+                tip: 'Always end C++ statements with a semicolon (;).',
+                codeSnippet: 'int motorSpeed = 180;\nbool obstacleDetected = false;\n\nif (obstacleDetected == true) {\n  digitalWrite(13, HIGH);\n} else {\n  digitalWrite(13, LOW);\n}'
+              }
+            ]
+          },
+          {
+            id: 'cpp-m2',
+            title: 'Module 2: LEDs, Sensors & I2C LCD',
+            lessons: [
+              {
+                id: 'cpp-2-0',
+                code: '2.0',
+                title: 'Wiring an LED + 220Ω Resistor',
+                summary: 'Connect the long leg (anode +) through a 220-ohm resistor to Pin 13, and the short leg (cathode -) to GND.',
+                tip: 'Never connect an LED directly to 5V without a resistor.',
+                codeSnippet: null
+              },
+              {
+                id: 'cpp-2-1',
+                code: '2.1',
+                title: 'Reading HC-SR04 & I2C LCD (SDA/SCL)',
+                summary: 'Wire HC-SR04 (TRIG -> Pin 9, ECHO -> Pin 10) and the 16x2 I2C LCD (SDA -> A4, SCL -> A5) to display live distance in cm.',
+                tip: 'Most I2C LCD modules use address 0x27 or 0x3F.',
+                codeSnippet: '#include <Wire.h>\n#include <LiquidCrystal_I2C.h>\nLiquidCrystal_I2C lcd(0x27, 16, 2);\n\nvoid setup() {\n  lcd.init();\n  lcd.backlight();\n  lcd.print("MRSP-UCC Ready!");\n}'
+              },
+              {
+                id: 'cpp-2-2',
+                code: '2.2',
+                title: 'Activity: Smart Proximity Alert Prototype',
+                summary: 'Build a prototype using an LED, HC-SR04 sensor, and I2C LCD: print live distance in cm and turn ON the LED whenever an object is closer than 15 cm. Write or prompt your own code!',
+                tip: 'Search keywords: "HC-SR04 pulseIn distance cm" and "LiquidCrystal_I2C setCursor".',
+                codeSnippet: null
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'python-beginners',
+        title: 'Python for Beginners',
+        level: 'Beginner',
+        version: 'Ver.1.0',
+        creator: 'John Paul Magdaraog',
+        icon: 'terminal',
+        accent: 'bg-ink text-white',
+        description: 'Master Python basics—variables, lists, functions, and loops—for Raspberry Pi robotics and computer vision.',
+        resources: [
+          { label: 'Python 3 & VS Code Setup', type: 'Software' },
+          { label: 'Python Robotics Cheat Sheet', type: 'Reference' }
+        ],
+        modules: [
+          {
+            id: 'py-m1',
+            title: 'Module 1: Python Syntax Essentials',
+            lessons: [
+              {
+                id: 'py-1-0',
+                code: '1.0',
+                title: 'Variables, Types & Print',
+                summary: 'Python uses clean indentation instead of curly braces {}. Store sensor readings in variables and print them for debugging.',
+                tip: 'Use descriptive names like left_sensor instead of x.',
+                codeSnippet: 'robot_name = "MRSP-Bot"\nspeed = 65\nis_running = True\n\nprint(f"{robot_name} speed: {speed}%")'
+              },
+              {
+                id: 'py-1-1',
+                code: '1.1',
+                title: 'Conditionals, Loops & Functions',
+                summary: 'Write reusable functions for motor movement and use while loops to keep checking sensors.',
+                tip: 'Always include a small sleep delay inside infinite loops so the CPU stays cool.',
+                codeSnippet: 'def check_distance(cm):\n    if cm < 15:\n        return "STOP"\n    return "GO"\n\nfor d in [30, 12, 20]:\n    print(d, "cm ->", check_distance(d))'
+              }
+            ]
+          },
+          {
+            id: 'py-m2',
+            title: 'Module 2: Activity — Robot Logic Simulator',
+            lessons: [
+              {
+                id: 'py-2-0',
+                code: '2.0',
+                title: 'Hands-On: Autonomous Decision Script',
+                summary: 'Write a Python script that takes simulated left/right sensor inputs and prints whether the robot should go Forward, Turn Left, Turn Right, or Stop.',
+                tip: 'Try extending it with a loop so it reacts to a list of 5 sensor readings.',
+                codeSnippet: null
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'spike-prime',
+        title: 'SPIKE Prime',
+        level: 'Beginner',
+        version: 'Ver.1.0',
+        creator: 'John Paul Magdaraog',
+        icon: 'blocks',
+        accent: 'bg-gold text-ink',
+        description: 'Build and program LEGO SPIKE Prime robots using Scratch Word Blocks, motor ports, and color sensors.',
+        resources: [
+          { label: 'LEGO Education SPIKE App', type: 'Software' },
+          { label: 'Line Follower Calibration Guide', type: 'Guide' }
+        ],
+        modules: [
+          {
+            id: 'sp-m1',
+            title: 'Module 1: Hub, Motors & Sensors',
+            lessons: [
+              {
+                id: 'sp-1-0',
+                code: '1.0',
+                title: 'SPIKE Hub & Word Blocks Overview',
+                summary: 'Connect your Large Hub via USB or Bluetooth and learn the key Scratch block categories: Events, Control, Movement, and Sensors.',
+                tip: 'Always set your movement motors (e.g., A and B) at the top of your program.',
+                codeSnippet: null
+              },
+              {
+                id: 'sp-1-1',
+                code: '1.1',
+                title: 'Calibrating the Color Sensor',
+                summary: 'Read reflected light intensity (%) over white floor vs. black tape so you can pick a clean threshold (usually around 45–50%).',
+                tip: 'Mount the color sensor 1–2 studs above the mat for consistent readings.',
+                codeSnippet: null
+              }
+            ]
+          },
+          {
+            id: 'sp-m2',
+            title: 'Module 2: Project — Line Following Robot',
+            lessons: [
+              {
+                id: 'sp-2-0',
+                code: '2.0',
+                title: 'Step-by-Step Build & Scratch Logic',
+                summary: 'Assemble a 2-wheel differential drive base with the color sensor in front. Use a Forever loop + If-Else block to steer left on black and right on white.',
+                tip: 'Start at 30–40% speed until your robot follows tight curves smoothly, then tune up.',
+                codeSnippet: '# Word Blocks Logic:\nwhen program starts\nset movement motors to A + B\nforever:\n  if (reflection < 50%):\n    turn left (steer -30)\n  else:\n    turn right (steer +30)'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'autocad-beginners',
+        title: 'AutoCAD for Beginners',
+        level: 'Beginner',
+        version: 'Ver.1.0',
+        creator: 'John Paul Magdaraog',
+        icon: 'ruler',
+        accent: 'bg-ink text-gold',
+        description: 'Design robot chassis plates, motor brackets, and competition frames with exact millimeter dimensions.',
+        resources: [
+          { label: 'Autodesk Student Education Access', type: 'License' },
+          { label: 'Standard M3 Screw & Motor Hole Sizes', type: 'Reference' }
+        ],
+        modules: [
+          {
+            id: 'cad-m1',
+            title: 'Module 1: 2D Sketching & Dimensions',
+            lessons: [
+              {
+                id: 'cad-1-0',
+                code: '1.0',
+                title: 'Units, Grids & Basic Commands',
+                summary: 'Set drawing units to Millimeters (mm) and practice LINE (L), RECTANGLE (REC), CIRCLE (C), and TRIM (TR).',
+                tip: 'Always design robotics parts in millimeters—standard M3 screws use 3.2 mm clearance holes.',
+                codeSnippet: null
+              },
+              {
+                id: 'cad-1-1',
+                code: '1.1',
+                title: 'Offsets, Fillets & Mounting Holes',
+                summary: 'Use OFFSET and FILLET to round sharp chassis corners and place symmetrical mounting slots for motors and battery packs.',
+                tip: 'Rounded corners prevent acrylic or 3D-printed chassis plates from cracking on impact.',
+                codeSnippet: null
+              }
+            ]
+          },
+          {
+            id: 'cad-m2',
+            title: 'Module 2: Activity — Mini Sumobot Chassis',
+            lessons: [
+              {
+                id: 'cad-2-0',
+                code: '2.0',
+                title: 'Hands-On: 10x10 cm Baseplate Draft',
+                summary: 'Draft a 100 mm x 100 mm Mini Sumobot baseplate with wheel cutouts, two motor bracket holes, and a front scoop mounting edge.',
+                tip: 'Export as DXF if sending to a laser cutter.',
+                codeSnippet: null
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'felta-aisteam',
+        title: 'Felta: AI Steam 101S',
+        level: 'Intermediate',
+        version: 'Ver.1.0',
+        creator: 'John Paul Magdaraog',
+        icon: 'eye',
+        accent: 'bg-gold text-ink',
+        description: 'Set up the Felta / Nashenbot AISTEAM 101S (micro:bit edition), map AI Camera ports, and program AIcode blocks.',
+        resources: [
+          { label: 'AIcode Desktop Software Guide', type: 'Software' },
+          { label: 'AISTEAM 101S Port & USB Map', type: 'Reference' }
+        ],
+        modules: [
+          {
+            id: 'ai-m1',
+            title: 'Module 1: Hardware & Port Mapping',
+            lessons: [
+              {
+                id: 'ai-1-0',
+                code: '1.0',
+                title: 'micro:bit & Expansion Hub Setup',
+                summary: 'Seat the BBC micro:bit firmly into the top edge slot (0 1 2 3V GND) of the gray expansion hub.',
+                tip: 'Know the 3 USB ports: Hub USB = charging only; AI Camera USB-C = live video/color calibration; micro:bit micro-USB = uploading code via Download.',
+                codeSnippet: null
+              },
+              {
+                id: 'ai-1-1',
+                code: '1.1',
+                title: 'AI Camera Port Mapping (P1 vs P2)',
+                summary: 'Connect the AI Camera flat cable to port P2 on the gray hub—this maps to "top vision" in AIcode ("front vision" maps to P1).',
+                tip: 'If the camera feed is blank in code, verify whether you plugged into P1 or P2.',
+                codeSnippet: null
+              }
+            ]
+          },
+          {
+            id: 'ai-m2',
+            title: 'Module 2: AIcode Blocks & Activity',
+            lessons: [
+              {
+                id: 'ai-2-0',
+                code: '2.0',
+                title: 'Main, Repeat, Vision & Motion Blocks',
+                summary: 'Use Main to start, Repeat (with no number) as a forever loop, Motion -> Ordinary motor (green) for M1/M2, and Interaction for the 5x5 LED matrix.',
+                tip: 'Vision blocks return oval numbers—place them inside an Operate comparison block before putting them into an If block.',
+                codeSnippet: null
+              },
+              {
+                id: 'ai-2-1',
+                code: '2.1',
+                title: 'Activity: Color-Tracking AI Bot',
+                summary: 'Calibrate a target color on the AI Camera over USB-C, then upload an AIcode program to the micro:bit that drives M1/M2 toward the target and shows an arrow on the 5x5 LED.',
+                tip: 'Test with wheels lifted first to verify M1 and M2 spin forward.',
+                codeSnippet: null
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // State
+    let completedLessons = {};
+    try {
+      completedLessons = JSON.parse(localStorage.getItem('mrsp_roadmap_progress') || '{}');
+    } catch (e) {
+      completedLessons = {};
+    }
+
+    let currentViewMode = 'grid';
+    let activeCourseId = null;
+    let activeModuleId = null;
+    let activeLessonId = null;
+    let expandedModules = {};
+
+    function saveProgress() {
+      try {
+        localStorage.setItem('mrsp_roadmap_progress', JSON.stringify(completedLessons));
+      } catch (e) {
+        // ignore storage errors in restricted environments
+      }
+    }
+
+    function getCourseLessons(course) {
+      return course.modules.flatMap((m) => m.lessons.map((l) => ({ ...l, moduleId: m.id, moduleTitle: m.title })));
+    }
+
+    function getCourseStats(course) {
+      const all = getCourseLessons(course);
+      const done = all.filter((l) => completedLessons[l.id]).length;
+      const pct = all.length ? Math.round((done / all.length) * 100) : 0;
+      return { total: all.length, done, pct };
+    }
+
+    function updateOverallStats() {
+      let total = 0;
+      let done = 0;
+      COURSES.forEach((c) => {
+        const s = getCourseStats(c);
+        total += s.total;
+        done += s.done;
+      });
+      document.getElementById('overallStatsText').textContent = `${done} / ${total} lessons completed`;
+    }
+
+    function renderCatalog() {
+      const search = document.getElementById('courseSearchInput').value.trim().toLowerCase();
+      const level = document.getElementById('levelFilterSelect').value;
+      const container = document.getElementById('coursesContainer');
+
+      const filtered = COURSES.filter((c) => {
+        const matchesSearch =
+          !search ||
+          c.title.toLowerCase().includes(search) ||
+          c.description.toLowerCase().includes(search);
+        const matchesLevel = level === 'all' || c.level === level;
+        return matchesSearch && matchesLevel;
+      });
+
+      container.className =
+        currentViewMode === 'grid'
+          ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'
+          : 'flex flex-col gap-4';
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full rounded-2xl bg-white border border-stone-200 p-10 text-center space-y-2">
+            <p class="font-bold text-ink">No matching courses found</p>
+            <p class="text-sm text-stone-500">Try clearing your search or switching the level filter.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered
+        .map((c) => {
+          const stats = getCourseStats(c);
+          const levelBadge =
+            c.level === 'Beginner'
+              ? 'bg-gold text-ink'
+              : 'bg-ink text-white';
+
+          if (currentViewMode === 'list') {
+            return `
+              <div class="course-card rounded-2xl bg-white border border-stone-200 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer" data-open-course="${c.id}">
+                <div class="flex items-start sm:items-center gap-4">
+                  <div class="w-14 h-14 rounded-2xl ${c.accent} flex items-center justify-center shrink-0">
+                    <i data-lucide="${c.icon}" class="w-6 h-6"></i>
+                  </div>
+                  <div class="space-y-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider ${levelBadge}">${c.level}</span>
+                      <span class="px-2 py-0.5 rounded bg-stone-100 text-stone-700 text-[10px] font-bold">${c.version}</span>
+                      <span class="text-xs text-stone-500">${c.modules.length} Modules</span>
+                    </div>
+                    <h2 class="text-lg font-bold text-ink">${c.title}</h2>
+                    <p class="text-[11px] font-semibold text-stone-500">By: ${c.creator}</p>
+                    <p class="text-xs sm:text-sm text-stone-600">${c.description}</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-4 shrink-0">
+                  <span class="text-xs font-semibold text-stone-600">${stats.pct}% done</span>
+                  <span class="px-4 py-2 rounded-full bg-gold text-ink text-xs font-bold">Open</span>
+                </div>
+              </div>
+            `;
+          }
+
+          return `
+            <article class="course-card rounded-2xl bg-white border border-stone-200 overflow-hidden flex flex-col cursor-pointer" data-open-course="${c.id}">
+              <!-- Top Visual Banner (Cisco card thumbnail style in MRSP-UCC colors) -->
+              <div class="relative h-32 ${c.accent} p-4 flex flex-col justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded bg-white/95 text-ink text-[10px] font-extrabold uppercase tracking-wider shadow-sm">${c.level}</span>
+                  <span class="px-2.5 py-0.5 rounded bg-white/90 text-ink text-[10px] font-bold">${c.version}</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-semibold opacity-80">MRSP-UCC Learning</span>
+                  <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
+                    <i data-lucide="${c.icon}" class="w-5 h-5"></i>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card Body -->
+              <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                <div class="space-y-2">
+                  <div class="flex items-center gap-1.5 text-xs text-stone-500 font-medium">
+                    <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+                    <span>Course | Self-paced</span>
+                  </div>
+                  <h2 class="text-lg font-extrabold text-ink leading-snug">${c.title}</h2>
+                  <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">${c.description}</p>
+                </div>
+
+                <div class="pt-3 border-t border-stone-100 space-y-2.5">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="text-stone-500 font-medium">${stats.done}/${stats.total} lessons</span>
+                    <span class="font-bold text-ink">${stats.pct}%</span>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full bg-stone-100 overflow-hidden">
+                    <div class="h-full bg-gold transition-all duration-300" style="width: ${stats.pct}%"></div>
+                  </div>
+                  <p class="text-[11px] font-semibold text-stone-500 pt-0.5">By: ${c.creator}</p>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      container.querySelectorAll('[data-open-course]').forEach((card) => {
+        card.addEventListener('click', () => openCourse(card.dataset.openCourse));
+      });
+
+      lucide.createIcons();
+      updateOverallStats();
+    }
+
+    function openCourse(courseId) {
+      const course = COURSES.find((c) => c.id === courseId);
+      if (!course) return;
+
+      activeCourseId = course.id;
+      activeModuleId = course.modules[0]?.id || null;
+      activeLessonId = course.modules[0]?.lessons[0]?.id || null;
+      course.modules.forEach((m, idx) => {
+        expandedModules[m.id] = idx === 0;
+      });
+
+      const mainEl = document.getElementById('mainContainer');
+      mainEl.className = 'flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-8 sm:py-10';
+
+      document.getElementById('catalogView').classList.add('hidden');
+      document.getElementById('courseDetailView').classList.remove('hidden');
+      document.getElementById('outlineSearchInput').value = '';
+      switchSidebarTab('outline');
+      renderCourseDetail();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function backToCatalog() {
+      activeCourseId = null;
+      activeModuleId = null;
+      const mainEl = document.getElementById('mainContainer');
+      mainEl.className = 'flex-1 max-w-6xl w-full mx-auto px-5 sm:px-8 py-12 sm:py-16';
+
+      document.getElementById('courseDetailView').classList.add('hidden');
+      document.getElementById('catalogView').classList.remove('hidden');
+      renderCatalog();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function switchSidebarTab(tab) {
+      const outlineBtn = document.getElementById('tabOutlineBtn');
+      const resourcesBtn = document.getElementById('tabResourcesBtn');
+      const outlinePanel = document.getElementById('outlinePanel');
+      const resourcesPanel = document.getElementById('resourcesPanel');
+
+      if (tab === 'outline') {
+        outlineBtn.className = 'py-3 px-4 flex items-center justify-center gap-2 border-b-2 border-gold text-ink bg-cream/40';
+        resourcesBtn.className = 'py-3 px-4 flex items-center justify-center gap-2 border-b-2 border-transparent text-stone-500 hover:text-ink';
+        outlinePanel.classList.remove('hidden');
+        resourcesPanel.classList.add('hidden');
+      } else {
+        resourcesBtn.className = 'py-3 px-4 flex items-center justify-center gap-2 border-b-2 border-gold text-ink bg-cream/40';
+        outlineBtn.className = 'py-3 px-4 flex items-center justify-center gap-2 border-b-2 border-transparent text-stone-500 hover:text-ink';
+        resourcesPanel.classList.remove('hidden');
+        outlinePanel.classList.add('hidden');
+      }
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function renderCourseDetail(scrollToLessonId = null) {
+      const course = COURSES.find((c) => c.id === activeCourseId);
+      if (!course) return;
+
+      const stats = getCourseStats(course);
+      document.getElementById('detailCourseTitle').textContent = course.title;
+      document.getElementById('detailCourseVersion').textContent = course.version;
+      document.getElementById('detailCourseLevel').textContent = course.level;
+      document.getElementById('detailCourseCreator').textContent = `By: ${course.creator}`;
+      document.getElementById('detailProgressLabel').textContent = `${stats.pct}% (${stats.done}/${stats.total})`;
+      document.getElementById('detailProgressBar').style.width = `${stats.pct}%`;
+
+      // Resources
+      document.getElementById('resourcesList').innerHTML = course.resources
+        .map((r) => {
+          if (r.url) {
+            return `
+              <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-cream hover:bg-gold/15 border border-stone-200 flex items-center justify-between gap-3 transition-colors">
+                <span class="font-medium text-ink underline decoration-stone-300">${r.label}</span>
+                <span class="px-2 py-0.5 rounded bg-ink text-white text-[11px] font-bold shrink-0">${r.type} ↗</span>
+              </a>
+            `;
+          }
+          if (r.jumpLessonId) {
+            return `
+              <button type="button" data-jump-lesson="${r.jumpLessonId}" class="w-full text-left p-3 rounded-xl bg-cream hover:bg-gold/15 border border-stone-200 flex items-center justify-between gap-3 transition-colors">
+                <span class="font-medium text-ink">${r.label}</span>
+                <span class="px-2 py-0.5 rounded bg-gold/30 text-ink text-[11px] font-bold shrink-0">Open ${r.type} -></span>
+              </button>
+            `;
+          }
+          return `
+            <div class="p-3 rounded-xl bg-cream border border-stone-200 flex items-center justify-between gap-3">
+              <span class="font-medium text-ink">${r.label}</span>
+              <span class="px-2 py-0.5 rounded bg-gold/25 text-ink text-[11px] font-bold">${r.type}</span>
+            </div>
+          `;
+        })
+        .join('');
+
+      document.querySelectorAll('[data-jump-lesson]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.dataset.jumpLesson;
+          const match = getCourseLessons(course).find((l) => l.id === targetId);
+          if (match) {
+            activeModuleId = match.moduleId;
+            activeLessonId = match.id;
+            expandedModules[match.moduleId] = true;
+            switchSidebarTab('outline');
+            renderCourseDetail(targetId);
+          }
+        });
+      });
+
+      // Modules Accordion
+      const q = document.getElementById('outlineSearchInput').value.trim().toLowerCase();
+      const accContainer = document.getElementById('modulesAccordionContainer');
+
+      accContainer.innerHTML = course.modules
+        .map((mod) => {
+          const matchingLessons = mod.lessons.filter(
+            (l) => !q || l.title.toLowerCase().includes(q) || l.code.includes(q)
+          );
+          if (q && matchingLessons.length === 0) return '';
+
+          const modDone = mod.lessons.filter((l) => completedLessons[l.id]).length;
+          const modPct = mod.lessons.length ? Math.round((modDone / mod.lessons.length) * 100) : 0;
+          const isOpen = q ? true : !!expandedModules[mod.id];
+          const isModActive = mod.id === activeModuleId;
+
+          return `
+            <div class="border ${isModActive ? 'border-gold' : 'border-stone-200'} rounded-xl overflow-hidden">
+              <button type="button" data-toggle-mod="${mod.id}" class="w-full p-3.5 ${isModActive ? 'bg-gold/20' : 'bg-gold/10 hover:bg-gold/20'} text-left transition-colors space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-bold text-xs sm:text-sm text-ink">${mod.title}</span>
+                  <span class="w-6 h-6 rounded-md bg-gold text-ink flex items-center justify-center shrink-0">
+                    <i data-lucide="${isOpen ? 'chevron-up' : 'chevron-down'}" class="w-4 h-4"></i>
+                  </span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <div class="flex-1 h-1.5 rounded-full bg-white/80 overflow-hidden">
+                    <div class="h-full bg-goldDark transition-all" style="width: ${modPct}%"></div>
+                  </div>
+                  <span class="text-[11px] font-bold text-stone-700">${modPct}%</span>
+                </div>
+              </button>
+
+              <div class="${isOpen ? 'block' : 'hidden'} divide-y divide-stone-100 bg-white">
+                ${matchingLessons
+                  .map((l) => {
+                    const isActive = l.id === activeLessonId;
+                    const isDone = !!completedLessons[l.id];
+                    return `
+                      <div class="flex items-center gap-2.5 px-3.5 py-2.5 text-xs sm:text-sm cursor-pointer transition-colors ${isActive ? 'bg-gold/15 font-semibold text-ink' : 'hover:bg-stone-50 text-stone-700'}" data-select-lesson="${l.id}" data-select-mod="${mod.id}">
+                        <button type="button" data-check-lesson="${l.id}" aria-label="Toggle lesson complete" class="w-5 h-5 rounded-full flex items-center justify-center shrink-0 border transition-colors ${isDone ? 'bg-gold border-gold text-ink' : 'border-stone-300 text-transparent hover:border-gold'}">
+                          <i data-lucide="check" class="w-3 h-3"></i>
+                        </button>
+                        <span class="flex-1">${l.code}. ${l.title}</span>
+                      </div>
+                    `;
+                  })
+                  .join('')}
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      accContainer.querySelectorAll('[data-toggle-mod]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.toggleMod;
+          expandedModules[id] = !expandedModules[id];
+          if (expandedModules[id] && activeModuleId !== id) {
+            activeModuleId = id;
+            const modObj = course.modules.find((m) => m.id === id);
+            activeLessonId = modObj?.lessons[0]?.id || null;
+          }
+          renderCourseDetail();
+        });
+      });
+
+      accContainer.querySelectorAll('[data-select-lesson]').forEach((row) => {
+        row.addEventListener('click', (e) => {
+          if (e.target.closest('[data-check-lesson]')) return;
+          activeModuleId = row.dataset.selectMod;
+          activeLessonId = row.dataset.selectLesson;
+          renderCourseDetail(activeLessonId);
+        });
+      });
+
+      accContainer.querySelectorAll('[data-check-lesson]').forEach((chk) => {
+        chk.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const id = chk.dataset.checkLesson;
+          completedLessons[id] = !completedLessons[id];
+          saveProgress();
+          renderCourseDetail();
+        });
+      });
+
+      // Render ALL lessons of the active module stacked in one scrollable page
+      const modIdx = Math.max(0, course.modules.findIndex((m) => m.id === activeModuleId));
+      const activeMod = course.modules[modIdx];
+
+      if (activeMod) {
+        document.getElementById('activeModuleHeading').textContent = activeMod.title;
+        const modDoneCount = activeMod.lessons.filter((l) => completedLessons[l.id]).length;
+        document.getElementById('activeModuleCountBadge').textContent = `${modDoneCount} / ${activeMod.lessons.length} completed`;
+
+        const bodyEl = document.getElementById('activeModuleLessonsBody');
+        bodyEl.innerHTML = activeMod.lessons
+          .map((lesson, lIdx) => {
+            const isDone = !!completedLessons[lesson.id];
+            const btnClass = isDone
+              ? 'inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold bg-gold text-ink border border-gold'
+              : 'inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-ink border border-stone-300 hover:bg-stone-100';
+            const btnLabel = isDone
+              ? '<i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Completed'
+              : '<i data-lucide="circle" class="w-3.5 h-3.5"></i> Mark Complete';
+
+            let quizHtml = '';
+            if (lesson.quiz && lesson.quiz.length) {
+              quizHtml = `
+                <div class="space-y-3 pt-1">
+                  ${lesson.quiz
+                    .map(
+                      (qItem, qi) => `
+                      <div class="rounded-2xl bg-cream border border-stone-200 p-4 space-y-2.5">
+                        <p class="font-bold text-xs sm:text-sm text-ink">${qItem.q}</p>
+                        <div class="space-y-1.5">
+                          ${qItem.options
+                            .map(
+                              (opt, oi) => `
+                              <button type="button" data-quiz-lesson="${lesson.id}" data-quiz-q="${qi}" data-quiz-opt="${oi}" class="w-full text-left px-3.5 py-2 rounded-xl bg-white border border-stone-200 hover:border-gold text-xs sm:text-sm text-ink transition-colors">
+                                ${opt}
+                              </button>
+                            `
+                            )
+                            .join('')}
+                        </div>
+                        <p class="hidden text-xs font-semibold pt-1" data-quiz-feedback="${lesson.id}-${qi}"></p>
+                      </div>
+                    `
+                    )
+                    .join('')}
+                </div>
+              `;
+            }
+
+            return `
+              <article id="lesson-${lesson.id}" class="${lIdx > 0 ? 'pt-10 border-t border-stone-200' : ''} space-y-4 scroll-mt-24">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <h3 class="text-xl sm:text-2xl font-extrabold text-ink">${lesson.code}. ${lesson.title}</h3>
+                  <button type="button" data-toggle-done="${lesson.id}" class="${btnClass}">${btnLabel}</button>
+                </div>
+
+                <p class="text-sm sm:text-base text-stone-700 leading-relaxed">${lesson.summary}</p>
+                ${lesson.visualHtml || ''}
+                ${quizHtml}
+                ${
+                  lesson.tip
+                    ? `<div class="rounded-2xl bg-gold/15 border border-gold/40 p-4 text-xs sm:text-sm text-ink space-y-1">
+                        <p class="font-bold flex items-center gap-1.5"><i data-lucide="lightbulb" class="w-4 h-4 text-goldDark"></i> Beginner Tip</p>
+                        <p class="text-stone-700">${lesson.tip}</p>
+                      </div>`
+                    : ''
+                }
+                ${
+                  lesson.codeSnippet
+                    ? `<div class="rounded-2xl bg-ink text-stone-100 p-4 overflow-x-auto text-xs font-mono leading-relaxed">
+                        <pre><code>${escapeHtml(lesson.codeSnippet)}</code></pre>
+                      </div>`
+                    : ''
+                }
+              </article>
+            `;
+          })
+          .join('');
+
+        // Attach Mark Complete handlers
+        bodyEl.querySelectorAll('[data-toggle-done]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.toggleDone;
+            completedLessons[id] = !completedLessons[id];
+            saveProgress();
+            renderCourseDetail();
+          });
+        });
+
+        // Attach Quiz handlers
+        bodyEl.querySelectorAll('[data-quiz-opt]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const lid = btn.dataset.quizLesson;
+            const qi = Number(btn.dataset.quizQ);
+            const oi = Number(btn.dataset.quizOpt);
+            const lessonObj = activeMod.lessons.find((l) => l.id === lid);
+            if (!lessonObj || !lessonObj.quiz) return;
+            const qData = lessonObj.quiz[qi];
+            const fb = bodyEl.querySelector(`[data-quiz-feedback="${lid}-${qi}"]`);
+            bodyEl.querySelectorAll(`[data-quiz-lesson="${lid}"][data-quiz-q="${qi}"]`).forEach((b) => {
+              b.className = 'w-full text-left px-3.5 py-2 rounded-xl bg-white border border-stone-200 text-xs sm:text-sm text-stone-500 transition-colors';
+            });
+            if (oi === qData.answerIndex) {
+              btn.className = 'w-full text-left px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-500 font-semibold text-xs sm:text-sm text-emerald-900 transition-colors';
+              fb.textContent = qData.feedback;
+              fb.className = 'text-xs font-semibold pt-1 text-emerald-700';
+            } else {
+              btn.className = 'w-full text-left px-3.5 py-2 rounded-xl bg-rose-50 border border-rose-400 font-semibold text-xs sm:text-sm text-rose-900 transition-colors';
+              fb.textContent = 'Not quite—try another option!';
+              fb.className = 'text-xs font-semibold pt-1 text-rose-700';
+            }
+          });
+        });
+
+        document.getElementById('prevModuleBtn').disabled = modIdx === 0;
+        document.getElementById('nextModuleBtn').disabled = modIdx === course.modules.length - 1;
+      }
+
+      lucide.createIcons();
+      if (scrollToLessonId) {
+        const targetEl = document.getElementById('lesson-' + scrollToLessonId);
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    }
+
+    // Event Listeners
+    document.getElementById('courseSearchInput').addEventListener('input', renderCatalog);
+    document.getElementById('levelFilterSelect').addEventListener('change', renderCatalog);
+
+    document.getElementById('gridViewBtn').addEventListener('click', () => {
+      currentViewMode = 'grid';
+      document.getElementById('gridViewBtn').className = 'p-1.5 rounded-lg bg-ink text-white';
+      document.getElementById('listViewBtn').className = 'p-1.5 rounded-lg text-stone-500 hover:text-ink';
+      renderCatalog();
+    });
+
+    document.getElementById('listViewBtn').addEventListener('click', () => {
+      currentViewMode = 'list';
+      document.getElementById('listViewBtn').className = 'p-1.5 rounded-lg bg-ink text-white';
+      document.getElementById('gridViewBtn').className = 'p-1.5 rounded-lg text-stone-500 hover:text-ink';
+      renderCatalog();
+    });
+
+    document.getElementById('backToCatalogBtn').addEventListener('click', backToCatalog);
+    document.getElementById('logoHomeLink').addEventListener('click', (e) => {
+      e.preventDefault();
+      backToCatalog();
+    });
+    document.getElementById('navRoadmapBtn').addEventListener('click', backToCatalog);
+    document.getElementById('mobileRoadmapBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.add('hidden');
+      backToCatalog();
+    });
+
+    document.getElementById('tabOutlineBtn').addEventListener('click', () => switchSidebarTab('outline'));
+    document.getElementById('tabResourcesBtn').addEventListener('click', () => switchSidebarTab('resources'));
+    document.getElementById('outlineSearchInput').addEventListener('input', renderCourseDetail);
+
+    document.getElementById('prevModuleBtn').addEventListener('click', () => {
+      const course = COURSES.find((c) => c.id === activeCourseId);
+      if (!course) return;
+      const idx = course.modules.findIndex((m) => m.id === activeModuleId);
+      if (idx > 0) {
+        const prevMod = course.modules[idx - 1];
+        activeModuleId = prevMod.id;
+        activeLessonId = prevMod.lessons[0]?.id || null;
+        expandedModules[prevMod.id] = true;
+        renderCourseDetail();
+        document.getElementById('moduleScrollContainer').scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+
+    document.getElementById('nextModuleBtn').addEventListener('click', () => {
+      const course = COURSES.find((c) => c.id === activeCourseId);
+      if (!course) return;
+      const idx = course.modules.findIndex((m) => m.id === activeModuleId);
+      if (idx >= 0 && idx < course.modules.length - 1) {
+        const nextMod = course.modules[idx + 1];
+        activeModuleId = nextMod.id;
+        activeLessonId = nextMod.lessons[0]?.id || null;
+        expandedModules[nextMod.id] = true;
+        renderCourseDetail();
+        document.getElementById('moduleScrollContainer').scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+
+
+
+    // Init
+    renderCatalog();
+  </script>
+</body>
+</html>
