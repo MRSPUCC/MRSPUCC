@@ -574,7 +574,7 @@ body:has(#v-roadmap.course-open:not([hidden])) > #site-footer{display:none}
   .roadmap-toolbar{align-items:stretch;flex-direction:column}
   .roadmap-search{width:100%;max-width:none}
   .roadmap-controls{justify-content:space-between}
-  .roadmap-courses{grid-template-columns:1fr}
+  .roadmap-courses:not(.roadmap-list){grid-template-columns:1fr}
   .roadmap-list .roadmap-course-card{flex-direction:row}
   .roadmap-list .roadmap-card-banner{width:124px;min-height:0;flex:none;padding:.6rem}
   .roadmap-list .roadmap-card-badges .roadmap-badge:not(.roadmap-version){max-width:100%;padding-inline:.35rem;font-size:.65rem;letter-spacing:0}
