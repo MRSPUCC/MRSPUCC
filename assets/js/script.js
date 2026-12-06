@@ -100,7 +100,7 @@ var ROADMAP_COURSES = [
                         <li><strong>Module 4:</strong> Software setup, MRSP-UCC club skills, and your first LED circuit checkoff (with a browser simulator option).</li>
                       </ul>
                     </div>
-                    <p>Use the <strong>Course Outline</strong> to jump between lessons. When you finish a lesson, choose <strong>Complete &amp; Continue</strong>. Quiz lessons unlock continuation after you answer every question correctly.</p>
+                    <p>Lecture lessons complete automatically when you reach or scroll past the end. Quiz lessons require every question to be correct, while activities are completed manually when you finish them.</p>
                   </div>
                 `
           },
@@ -654,6 +654,7 @@ var ROADMAP_COURSES = [
           },
           {
             id: "gs-3-2",
+            type: "activity",
             code: "4.2",
             title: "Activity: Your First LED Circuit & Kit Checkoff",
             visualHtml: `
@@ -1161,6 +1162,7 @@ void loop() {
           },
           {
             id: "cpp-4-2",
+            type: "activity",
             code: "4.2",
             title: "Activity: Smart Proximity Alert Prototype",
             visualHtml: `
@@ -1303,6 +1305,7 @@ for d in [30, 12, 20]:
         lessons: [
           {
             id: "py-2-0",
+            type: "activity",
             code: "2.0",
             title: "Hands-On: Autonomous Decision Script",
             summary: "Write a Python script that takes simulated left/right sensor inputs and prints whether the robot should go Forward, Turn Left, Turn Right, or Stop.",
@@ -1351,6 +1354,7 @@ for d in [30, 12, 20]:
         lessons: [
           {
             id: "sp-2-0",
+            type: "activity",
             code: "2.0",
             title: "Step-by-Step Build & Scratch Logic",
             summary: "Assemble a 2-wheel differential drive base with the color sensor in front. Use a Forever loop + If-Else block to steer left on black and right on white.",
@@ -1407,6 +1411,7 @@ forever:
         lessons: [
           {
             id: "cad-2-0",
+            type: "activity",
             code: "2.0",
             title: "Hands-On: 10x10 cm Baseplate Draft",
             summary: "Draft a 100 mm x 100 mm Mini Sumobot baseplate with wheel cutouts, two motor bracket holes, and a front scoop mounting edge.",
@@ -1462,6 +1467,7 @@ forever:
           },
           {
             id: "ai-2-1",
+            type: "activity",
             code: "2.1",
             title: "Activity: Color-Tracking AI Bot",
             summary: "Calibrate a target color on the AI Camera over USB-C, then upload an AIcode program to the micro:bit that drives M1/M2 toward the target and shows an arrow on the 5x5 LED.",
@@ -1481,6 +1487,9 @@ var roadmapActiveCourseId = null;
 var roadmapActiveLessonId = null;
 var roadmapExpandedModules = {};
 var roadmapActiveModuleId = null;
+var roadmapCompletionObserver = null;
+var roadmapCompletionTimers = {};
+var roadmapCompletionScrollHandler = null;
 
 function roadmapEscape(value) {
   return String(value).replace(/[&<>"']/g, function (character) {
@@ -1503,6 +1512,7 @@ function roadmapLessons(course) {
         title: lesson.title,
         summary: lesson.summary,
         tip: lesson.tip,
+        type: lesson.type,
         visualHtml: lesson.visualHtml,
         quiz: lesson.quiz,
         codeSnippet: lesson.codeSnippet,
@@ -1535,6 +1545,12 @@ function roadmapQuizPassed(lesson) {
     lesson.quiz.every(function (_, questionIndex) {
       return roadmapQuizQuestionPassed(lesson.id, questionIndex);
     });
+}
+
+function roadmapLessonType(lesson) {
+  if (lesson.quiz && lesson.quiz.length) return "quiz";
+  if (lesson.type === "activity") return "activity";
+  return "lecture";
 }
 
 function roadmapOverallStats() {
@@ -1778,6 +1794,7 @@ function syncRoadmapSidebarLayout() {
 
 function closeRoadmapCourse() {
   if (roadmapCourseEntryCleanup) roadmapCourseEntryCleanup();
+  clearRoadmapCompletionTracking();
   roadmapActiveCourseId = null;
   roadmapActiveModuleId = null;
   roadmapActiveLessonId = null;
@@ -1892,16 +1909,26 @@ function renderRoadmapCourseProgress(course) {
       return item.id === button.getAttribute("data-continue-lesson");
     });
     if (!lesson) return;
-    var quizPassed = roadmapQuizPassed(lesson);
-    button.disabled = !!(lesson.quiz && lesson.quiz.length && !quizPassed);
-    button.textContent = finalLesson && lesson.id === finalLesson.id
-      ? "Finish Course"
-      : roadmapProgress[lesson.id] ? "Continue to next lesson" : "Complete & Continue";
-    var quizGate = button.parentElement.querySelector("[data-quiz-gate]");
-    if (quizGate) {
-      quizGate.hidden = quizPassed;
-      if (quizPassed) button.removeAttribute("aria-describedby");
-    }
+    button.textContent = roadmapProgress[lesson.id] === true
+      ? finalLesson && lesson.id === finalLesson.id ? "Finish Course" : "Continue to next lesson"
+      : finalLesson && lesson.id === finalLesson.id
+        ? "Mark complete & finish course"
+        : "Mark complete & continue";
+  });
+  document.querySelectorAll("#roadmap-module-content [data-quiz-gate]").forEach(function (gate) {
+    var lesson = lessons.find(function (item) {
+      return item.id === gate.getAttribute("data-quiz-gate");
+    });
+    if (lesson) gate.hidden = roadmapQuizPassed(lesson);
+  });
+  document.querySelectorAll("#roadmap-module-content [data-activity-gate]").forEach(function (gate) {
+    gate.hidden = roadmapProgress[gate.getAttribute("data-activity-gate")] === true;
+  });
+  document.querySelectorAll("#roadmap-module-content [data-roadmap-complete-chip]").forEach(function (chip) {
+    var lesson = lessons.find(function (item) {
+      return item.id === chip.getAttribute("data-roadmap-complete-chip");
+    });
+    if (lesson) chip.hidden = roadmapProgress[lesson.id] !== true;
   });
 
   course.modules.forEach(function (module) {
@@ -1984,25 +2011,135 @@ function renderRoadmapLesson(lesson, course) {
   var finalLesson = lessons[lessons.length - 1];
   var isFinalLesson = finalLesson && finalLesson.id === lesson.id;
   var quizPassed = roadmapQuizPassed(lesson);
-  var quizGateId = "roadmap-quiz-gate-" + id;
+  var lessonType = roadmapLessonType(lesson);
   var isComplete = roadmapProgress[lesson.id] === true;
+  var actions = "";
+  if (lessonType === "activity") {
+    actions = '<footer class="roadmap-lesson-actions"><button class="roadmap-continue" type="button" data-continue-lesson="' +
+      id + '">' + (isComplete
+        ? isFinalLesson ? "Finish Course" : "Continue to next lesson"
+        : isFinalLesson ? "Mark complete &amp; finish course" : "Mark complete &amp; continue") +
+      '</button><p class="roadmap-quiz-gate" data-activity-gate="' + id + '"' +
+      (isComplete ? " hidden" : "") +
+      '>Finish this activity before marking it complete.</p></footer>';
+  } else if (lessonType === "quiz") {
+    actions = '<footer class="roadmap-lesson-actions"><p class="roadmap-quiz-gate" data-quiz-gate="' +
+      id + '"' + (quizPassed ? " hidden" : "") +
+      '>Answer every quiz question correctly to complete this lesson.</p></footer>';
+  }
   return '<article class="roadmap-lesson" id="roadmap-lesson-' + id +
-    '" data-roadmap-lesson="' + id + '" aria-labelledby="roadmap-title-' + id + '">' +
+    '" data-roadmap-lesson="' + id + '" data-roadmap-lesson-type="' + lessonType +
+    '" aria-labelledby="roadmap-title-' + id + '">' +
     '<header class="roadmap-lesson-heading"><div class="roadmap-lesson-title-block">' +
     '<p class="roadmap-lesson-code-label">Lesson ' + roadmapEscape(lesson.code) + '</p>' +
-    '<h4 id="roadmap-title-' + id + '" tabindex="-1">' + title + '</h4></div></header>' +
+    '<h4 id="roadmap-title-' + id + '" tabindex="-1">' + title + '</h4></div>' +
+    '<span class="roadmap-completion-chip" data-roadmap-complete-chip="' + id + '"' +
+    (isComplete ? "" : " hidden") + '>✓ Completed</span></header>' +
     '<div class="roadmap-lesson-content">' + lessonContent + '</div>' +
-    '<footer class="roadmap-lesson-actions"><button class="roadmap-continue" type="button" data-continue-lesson="' +
-    id + '"' + (lesson.quiz && lesson.quiz.length && !quizPassed
-      ? ' disabled aria-describedby="' + roadmapEscape(quizGateId) + '"' : "") + ">" +
-    (isFinalLesson ? "Finish Course" : isComplete ? "Continue to next lesson" : "Complete &amp; Continue") +
-    '</button>' +
-    (lesson.quiz && lesson.quiz.length
-      ? '<p class="roadmap-quiz-gate" id="' + roadmapEscape(quizGateId) +
-        '" data-quiz-gate' + (quizPassed ? " hidden" : "") +
-        '>Answer every quiz question correctly to continue.</p>'
-      : "") +
-    "</footer></article>";
+    actions + '<span class="roadmap-lesson-end" data-roadmap-lesson-end aria-hidden="true"></span>' +
+    "</article>";
+}
+
+function clearRoadmapCompletionTracking() {
+  if (roadmapCompletionObserver) {
+    roadmapCompletionObserver.disconnect();
+    roadmapCompletionObserver = null;
+  }
+  var pane = document.getElementById("roadmap-reading-pane");
+  if (roadmapCompletionScrollHandler) {
+    pane.removeEventListener("scroll", roadmapCompletionScrollHandler);
+    roadmapCompletionScrollHandler = null;
+  }
+  Object.keys(roadmapCompletionTimers).forEach(function (lessonId) {
+    window.clearTimeout(roadmapCompletionTimers[lessonId]);
+  });
+  roadmapCompletionTimers = {};
+}
+
+function completeRoadmapLesson(lesson, course, manualActivity) {
+  var type = roadmapLessonType(lesson);
+  if ((type === "quiz" && !roadmapQuizPassed(lesson)) ||
+      (type === "activity" && !manualActivity) ||
+      roadmapProgress[lesson.id] === true) return false;
+
+  roadmapProgress[lesson.id] = true;
+  window.clearTimeout(roadmapCompletionTimers[lesson.id]);
+  delete roadmapCompletionTimers[lesson.id];
+  saveRoadmapProgress();
+  renderRoadmapCourseProgress(course);
+  renderRoadmapCatalog();
+  document.getElementById("roadmap-status").textContent =
+    "Lesson " + lesson.code + " completed.";
+  return true;
+}
+
+function observeRoadmapLessonEnds(course, module) {
+  clearRoadmapCompletionTracking();
+  var pane = document.getElementById("roadmap-reading-pane");
+  if (!window.IntersectionObserver) return;
+
+  roadmapCompletionObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      var article = entry.target.closest("[data-roadmap-lesson]");
+      if (!article) return;
+      var lessonId = article.getAttribute("data-roadmap-lesson");
+      var lesson = module.lessons.find(function (item) { return item.id === lessonId; });
+      if (!lesson || roadmapLessonType(lesson) !== "lecture" ||
+          roadmapProgress[lessonId] === true) return;
+
+      if (!entry.isIntersecting) {
+        window.clearTimeout(roadmapCompletionTimers[lessonId]);
+        delete roadmapCompletionTimers[lessonId];
+        return;
+      }
+      if (roadmapCompletionTimers[lessonId]) return;
+
+      roadmapCompletionTimers[lessonId] = window.setTimeout(function () {
+        delete roadmapCompletionTimers[lessonId];
+        var markerRect = entry.target.getBoundingClientRect();
+        var paneRect = pane.getBoundingClientRect();
+        var stillVisible = markerRect.bottom > paneRect.top &&
+          markerRect.top < paneRect.bottom;
+        if (stillVisible && roadmapActiveCourseId === course.id &&
+            !document.getElementById("v-roadmap").hidden) {
+          completeRoadmapLesson(lesson, course, false);
+        }
+      }, 2000);
+    });
+  }, { root: pane, threshold: 0 });
+
+  pane.querySelectorAll("[data-roadmap-lesson-end]").forEach(function (marker) {
+    var lessonId = marker.closest("[data-roadmap-lesson]").getAttribute("data-roadmap-lesson");
+    var lesson = module.lessons.find(function (item) { return item.id === lessonId; });
+    if (lesson && roadmapLessonType(lesson) === "lecture" &&
+        roadmapProgress[lesson.id] !== true) {
+      roadmapCompletionObserver.observe(marker);
+    }
+  });
+
+  var previousScrollTop = pane.scrollTop;
+  roadmapCompletionScrollHandler = function () {
+    var currentScrollTop = pane.scrollTop;
+    if (currentScrollTop > previousScrollTop) {
+      var paneTop = pane.getBoundingClientRect().top;
+      var passedLessons = [];
+      module.lessons.forEach(function (lesson) {
+        if (roadmapLessonType(lesson) !== "lecture" ||
+            roadmapProgress[lesson.id] === true) return;
+        var marker = pane.querySelector(
+          '[data-roadmap-lesson="' + lesson.id + '"] [data-roadmap-lesson-end]'
+        );
+        if (marker && marker.getBoundingClientRect().bottom <= paneTop) {
+          passedLessons.push(lesson);
+        }
+      });
+      passedLessons.forEach(function (lesson) {
+        completeRoadmapLesson(lesson, course, false);
+      });
+    }
+    previousScrollTop = currentScrollTop;
+  };
+  pane.addEventListener("scroll", roadmapCompletionScrollHandler, { passive: true });
 }
 
 function renderRoadmapModule(course) {
@@ -2020,6 +2157,7 @@ function renderRoadmapModule(course) {
       return renderRoadmapLesson(lesson, course);
     }).join("")
     : "<p>No lessons are available yet.</p>";
+  if (module) observeRoadmapLessonEnds(course, module);
   content.querySelectorAll("img").forEach(function (image) {
     var zoom = document.createElement("button");
     zoom.type = "button";
@@ -2073,11 +2211,8 @@ function continueRoadmapLesson(lessonId) {
   var lesson = lessons[lessonIndex];
   if (!lesson) return;
   if (lesson.quiz && lesson.quiz.length && !roadmapQuizPassed(lesson)) return;
-
-  roadmapProgress[lesson.id] = true;
-  saveRoadmapProgress();
-  renderRoadmapCourseProgress(course);
-  renderRoadmapCatalog();
+  if (!completeRoadmapLesson(lesson, course, roadmapLessonType(lesson) === "activity") &&
+      roadmapProgress[lesson.id] !== true) return;
 
   var nextLesson = lessons[lessonIndex + 1];
   if (nextLesson) {
@@ -2117,6 +2252,13 @@ function moveRoadmapModule(offset) {
     return module.id === roadmapActiveModuleId;
   });
   if (activeIndex < 0) return;
+  if (offset > 0) {
+    course.modules[activeIndex].lessons.forEach(function (lesson) {
+      if (roadmapLessonType(lesson) === "lecture") {
+        completeRoadmapLesson(lesson, course, false);
+      }
+    });
+  }
   var nextModule = course.modules[activeIndex + offset];
   if (nextModule) {
     var firstLesson = nextModule.lessons[0];
@@ -2163,11 +2305,8 @@ function handleRoadmapQuizClick(button) {
     roadmapQuizProgress[lessonId][questionIndex] = true;
     saveRoadmapQuizProgress();
     if (roadmapQuizPassed(lesson)) {
-      roadmapProgress[lessonId] = true;
-      saveRoadmapProgress();
-      feedback.textContent += " Quiz passed. You can continue to the next lesson.";
-      renderRoadmapCourseProgress(course);
-      renderRoadmapCatalog();
+      completeRoadmapLesson(lesson, course, false);
+      feedback.textContent += " Quiz passed. This lesson is complete.";
     }
   }
 }

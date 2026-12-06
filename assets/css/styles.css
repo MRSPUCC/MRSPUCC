@@ -528,8 +528,11 @@ body:has(#v-roadmap.course-open:not([hidden])) > #site-footer{display:none}
 .roadmap-lesson-title-block{display:grid;gap:.35rem}
 .roadmap-lesson-code-label{margin:0;color:var(--muted);font:800 .7rem var(--head);letter-spacing:.08em;text-transform:uppercase}
 .roadmap-lesson-heading h4{margin:0;color:var(--ink);font-family:var(--head);line-height:1.2;font-size:clamp(1.25rem,3vw,1.8rem)}
+.roadmap-completion-chip{flex:none;padding:.35rem .65rem;border-radius:999px;background:#dcfce7;color:#166534;font:800 .72rem var(--head);white-space:nowrap}
 .roadmap-lesson-content{padding:1.2rem 0;color:var(--muted);font-size:.98rem;line-height:1.65}
-.roadmap-lesson-actions{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:1rem;border-top:1px solid var(--line)}
+.roadmap-lesson-actions{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 0 0;border-top:1px solid var(--line);background:transparent;color:inherit;font-size:inherit}
+#roadmap-course-view .roadmap-lesson-actions{background:transparent}
+.roadmap-lesson-end{display:block;height:2px}
 .roadmap-continue{min-height:44px;padding:.65rem 1.1rem;border:0;border-radius:999px;background:var(--gold);color:var(--ink);font:700 .82rem var(--head);cursor:pointer}
 .roadmap-continue:hover{background:var(--gold2)}
 .roadmap-continue:disabled{opacity:.55;cursor:not-allowed}
